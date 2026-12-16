@@ -124,6 +124,7 @@ const bgLegalNameInput = document.getElementById("bgLegalName");
 const bgJurisdictionInput = document.getElementById("bgJurisdiction");
 const bgExperienceNoteInput = document.getElementById("bgExperienceNote");
 const bgConsentCheckbox = document.getElementById("bgConsentCheckbox");
+const fillVerificationSampleBtn = document.getElementById("fillVerificationSampleBtn");
 
 let activeFilter = "all";
 let selectedProfileId = profiles[0].id;
@@ -275,6 +276,50 @@ function formatFileSummary(inputEl, fallbackText) {
   return `${file.name} (${sizeKb} KB)`;
 }
 
+function renderPitchVerificationPacket({ idLabel, credsLabel }) {
+  const name = document.getElementById("pitchName").value.trim() || "Sample Mentor / Teacher";
+  const roleType = document.getElementById("pitchRoleType").value;
+  const whyText = pitchWhy.value.trim() || "Sample teaching motivation preview.";
+  const sentenceCount = countSentences(whyText);
+  const recordingChoice = document.getElementById("pitchRecording").value;
+  const videoUrl = document.getElementById("pitchVideoUrl").value.trim();
+
+  const successItems = (document.getElementById("pitchSuccess").value || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (sentenceCount > MAX_SENTENCES) {
+    updateSentenceCounter();
+    pitchWhy.focus();
+    return;
+  }
+
+  const legalName = (bgLegalNameInput && bgLegalNameInput.value.trim()) || "Not provided in demo";
+  const jurisdiction = (bgJurisdictionInput && bgJurisdictionInput.value.trim()) || "Not specified";
+  const expNote = (bgExperienceNoteInput && bgExperienceNoteInput.value.trim()) || "None entered";
+  const consented = Boolean(bgConsentCheckbox && bgConsentCheckbox.checked);
+
+  pitchPreviewOutput.hidden = false;
+  pitchPreviewOutput.innerHTML = `
+    <strong>Demo Pitch &amp; Verification Packet for ${name}</strong> (${roleType} • ${sentenceCount}/${MAX_SENTENCES} sentences)<br />
+    <p style="margin: 8px 0;">${whyText}</p>
+    <ul class="verification-summary-list">
+      <li><strong>How I Help Students Succeed:</strong> ${
+        successItems.length ? successItems.join(" • ") : "Structured steps & check-ins"
+      }</li>
+      <li><strong>Recordings / Recaps:</strong> ${recordingChoice}</li>
+      <li><strong>Profile Video:</strong> ${videoUrl ? videoUrl : "None added (optional)"}</li>
+      <li><strong>ID File (Demo):</strong> ${idLabel}</li>
+      <li><strong>Credentials File (Demo):</strong> ${credsLabel}</li>
+      <li><strong>Background Check Info (Demo):</strong> Legal name: ${legalName} • Jurisdiction: ${jurisdiction} • Notes: ${expNote}</li>
+      <li><strong>Background Check Consent:</strong> ${
+        consented ? "Consent checked (Demo pending review)" : "Consent not checked yet"
+      }</li>
+    </ul>
+  `;
+}
+
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     filterButtons.forEach((b) => b.classList.remove("active"));
@@ -339,51 +384,66 @@ if (credentialsUploadInput && credentialsFileStatus) {
 
 pitchForm.addEventListener("submit", (event) => {
   event.preventDefault();
-
-  const name = document.getElementById("pitchName").value.trim() || "Sample Mentor / Teacher";
-  const roleType = document.getElementById("pitchRoleType").value;
-  const whyText = pitchWhy.value.trim() || "Sample teaching motivation preview.";
-  const sentenceCount = countSentences(whyText);
-  const recordingChoice = document.getElementById("pitchRecording").value;
-  const videoUrl = document.getElementById("pitchVideoUrl").value.trim();
-
-  const successItems = (document.getElementById("pitchSuccess").value || "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-
-  if (sentenceCount > MAX_SENTENCES) {
-    updateSentenceCounter();
-    pitchWhy.focus();
-    return;
-  }
-
-  const idSummary = formatFileSummary(idUploadInput, "Not uploaded (demo optional)");
-  const credsSummary = formatFileSummary(credentialsUploadInput, "Not uploaded (demo optional)");
-  const legalName = (bgLegalNameInput && bgLegalNameInput.value.trim()) || "Not provided in demo";
-  const jurisdiction = (bgJurisdictionInput && bgJurisdictionInput.value.trim()) || "Not specified";
-  const expNote = (bgExperienceNoteInput && bgExperienceNoteInput.value.trim()) || "None entered";
-  const consented = Boolean(bgConsentCheckbox && bgConsentCheckbox.checked);
-
-  pitchPreviewOutput.hidden = false;
-  pitchPreviewOutput.innerHTML = `
-    <strong>Demo Pitch &amp; Verification Packet for ${name}</strong> (${roleType} • ${sentenceCount}/${MAX_SENTENCES} sentences)<br />
-    <p style="margin: 8px 0;">${whyText}</p>
-    <ul class="verification-summary-list">
-      <li><strong>How I Help Students Succeed:</strong> ${
-        successItems.length ? successItems.join(" • ") : "Structured steps & check-ins"
-      }</li>
-      <li><strong>Recordings / Recaps:</strong> ${recordingChoice}</li>
-      <li><strong>Profile Video:</strong> ${videoUrl ? videoUrl : "None added (optional)"}</li>
-      <li><strong>ID File (Demo):</strong> ${idSummary}</li>
-      <li><strong>Credentials File (Demo):</strong> ${credsSummary}</li>
-      <li><strong>Background Check Info (Demo):</strong> Legal name: ${legalName} • Jurisdiction: ${jurisdiction} • Notes: ${expNote}</li>
-      <li><strong>Background Check Consent:</strong> ${
-        consented ? "Consent checked (Demo pending review)" : "Consent not checked yet"
-      }</li>
-    </ul>
-  `;
+  renderPitchVerificationPacket({
+    idLabel: formatFileSummary(idUploadInput, "Not uploaded (demo optional)"),
+    credsLabel: formatFileSummary(credentialsUploadInput, "Not uploaded (demo optional)")
+  });
 });
+
+if (fillVerificationSampleBtn) {
+  fillVerificationSampleBtn.addEventListener("click", () => {
+    const pitchNameEl = document.getElementById("pitchName");
+    const pitchRoleTypeEl = document.getElementById("pitchRoleType");
+    const pitchSuccessEl = document.getElementById("pitchSuccess");
+    const pitchRecordingEl = document.getElementById("pitchRecording");
+    const pitchVideoUrlEl = document.getElementById("pitchVideoUrl");
+
+    if (pitchNameEl) pitchNameEl.value = "Ms. Elena V. (Demo)";
+    if (pitchRoleTypeEl) {
+      pitchRoleTypeEl.value = "Independent Teacher (Homeschool & Online)";
+    }
+    if (pitchWhy) {
+      pitchWhy.value =
+        "Teaching independently lets me tailor explanations to how an individual child thinks. I love watching structured sentences and clear reasoning click into place. Guiding students step by step builds real pride in their work. Calm routines help learners stay focused without stress. Every small breakthrough moves them forward.";
+    }
+    if (pitchSuccessEl) {
+      pitchSuccessEl.value =
+        "Break big topics into small steps, Check understanding out loud, Build weekly routine";
+    }
+    if (pitchRecordingEl) {
+      pitchRecordingEl.value = "Approved recordings & session recaps on request";
+    }
+    if (pitchVideoUrlEl) {
+      pitchVideoUrlEl.value = "https://www.youtube.com/watch?v=ysz5S6PUM-U";
+    }
+
+    if (idUploadInput) idUploadInput.value = "";
+    if (credentialsUploadInput) credentialsUploadInput.value = "";
+
+    const sampleIdLabel = "sample-photo-id-demo.jpg (148 KB • Demo placeholder)";
+    const sampleCredsLabel = "sample-teaching-credential-demo.pdf (312 KB • Demo placeholder)";
+
+    if (idFileStatus) {
+      idFileStatus.textContent = `Selected: ${sampleIdLabel}`;
+    }
+    if (credentialsFileStatus) {
+      credentialsFileStatus.textContent = `Selected: ${sampleCredsLabel}`;
+    }
+
+    if (bgLegalNameInput) bgLegalNameInput.value = "Elena Vance (Demo Record)";
+    if (bgJurisdictionInput) bgJurisdictionInput.value = "North Carolina / Online";
+    if (bgExperienceNoteInput) {
+      bgExperienceNoteInput.value = "Sample Teaching Certificate & Youth Mentoring Reference (Demo)";
+    }
+    if (bgConsentCheckbox) bgConsentCheckbox.checked = true;
+
+    updateSentenceCounter();
+    renderPitchVerificationPacket({
+      idLabel: sampleIdLabel,
+      credsLabel: sampleCredsLabel
+    });
+  });
+}
 
 /* Teacher Demo Sign In / Sign Up, Customization, Grades & Specialties */
 const TEACHER_STORAGE_KEY = "mentorbridge_teacher_demo_v2";
