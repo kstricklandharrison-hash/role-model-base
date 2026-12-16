@@ -15,7 +15,7 @@ const profiles = [
       "Builds a calm 20-minute daily review habit"
     ],
     recordingOption: "Online session recordings or written recap notes (with family permission)",
-    introVideoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    introVideoUrl: "https://www.youtube.com/embed/ysz5S6PUM-U",
     introVideoLabel: "60-second mentoring style intro (sample placeholder)"
   },
   {
@@ -121,13 +121,71 @@ const credentialsUploadInput = document.getElementById("credentialsUploadInput")
 const idFileStatus = document.getElementById("idFileStatus");
 const credentialsFileStatus = document.getElementById("credentialsFileStatus");
 const bgLegalNameInput = document.getElementById("bgLegalName");
+const bgDobInput = document.getElementById("bgDob");
 const bgJurisdictionInput = document.getElementById("bgJurisdiction");
+const bgAddressHistoryInput = document.getElementById("bgAddressHistory");
 const bgExperienceNoteInput = document.getElementById("bgExperienceNote");
 const bgConsentCheckbox = document.getElementById("bgConsentCheckbox");
 const fillVerificationSampleBtn = document.getElementById("fillVerificationSampleBtn");
 
+const pitchVideoModeEl = document.getElementById("pitchVideoMode");
+const videoUrlPanelEl = document.getElementById("videoUrlPanel");
+const videoUploadPanelEl = document.getElementById("videoUploadPanel");
+const videoRecordPanelEl = document.getElementById("videoRecordPanel");
+const pitchVideoFileInputEl = document.getElementById("pitchVideoFileInput");
+const pitchVideoFileStatusEl = document.getElementById("pitchVideoFileStatus");
+const startRecordVideoBtnEl = document.getElementById("startRecordVideoBtn");
+const stopRecordVideoBtnEl = document.getElementById("stopRecordVideoBtn");
+const clearRecordedVideoBtnEl = document.getElementById("clearRecordedVideoBtn");
+const recordVideoStatusEl = document.getElementById("recordVideoStatus");
+const pitchRecordedVideoPreviewEl = document.getElementById("pitchRecordedVideoPreview");
+
+const idSourceModeEl = document.getElementById("idSourceMode");
+const idUploadPanelEl = document.getElementById("idUploadPanel");
+const idCameraPanelEl = document.getElementById("idCameraPanel");
+const startIdCameraBtnEl = document.getElementById("startIdCameraBtn");
+const captureIdPhotoBtnEl = document.getElementById("captureIdPhotoBtn");
+const clearIdSourceBtnEl = document.getElementById("clearIdSourceBtn");
+const idCameraLiveVideoEl = document.getElementById("idCameraLiveVideo");
+const idCapturedImagePreviewEl = document.getElementById("idCapturedImagePreview");
+
+const credentialsSourceModeEl = document.getElementById("credentialsSourceMode");
+const credentialsUploadPanelEl = document.getElementById("credentialsUploadPanel");
+const credentialsCameraPanelEl = document.getElementById("credentialsCameraPanel");
+const credentialsRecordPanelEl = document.getElementById("credentialsRecordPanel");
+const startCredCameraBtnEl = document.getElementById("startCredCameraBtn");
+const captureCredPhotoBtnEl = document.getElementById("captureCredPhotoBtn");
+const clearCredSourceBtnEl = document.getElementById("clearCredSourceBtn");
+const credCameraLiveVideoEl = document.getElementById("credCameraLiveVideo");
+const credCapturedImagePreviewEl = document.getElementById("credCapturedImagePreview");
+const startCredRecordBtnEl = document.getElementById("startCredRecordBtn");
+const stopCredRecordBtnEl = document.getElementById("stopCredRecordBtn");
+const clearCredRecordBtnEl = document.getElementById("clearCredRecordBtn");
+const credRecordedVideoPreviewEl = document.getElementById("credRecordedVideoPreview");
+
 let activeFilter = "all";
 let selectedProfileId = profiles[0].id;
+
+let mediaRecorder = null;
+let recordedChunks = [];
+let activeStream = null;
+let activeVideoObjectUrl = "";
+let activeVideoSummary = "";
+
+let idStream = null;
+let idCapturedSummary = "";
+
+let credStream = null;
+let credRecorder = null;
+let credChunks = [];
+let credVideoUrl = "";
+let credCapturedSummary = "";
+
+function stopStream(streamRef) {
+  if (streamRef) {
+    streamRef.getTracks().forEach((track) => track.stop());
+  }
+}
 
 function countSentences(text) {
   const cleaned = text.trim();
@@ -276,13 +334,43 @@ function formatFileSummary(inputEl, fallbackText) {
   return `${file.name} (${sizeKb} KB)`;
 }
 
-function renderPitchVerificationPacket({ idLabel, credsLabel }) {
+function getCurrentVideoSummary() {
+  const mode = pitchVideoModeEl ? pitchVideoModeEl.value : "url";
+  if (mode === "url") {
+    const urlVal = document.getElementById("pitchVideoUrl").value.trim();
+    return urlVal || "None added (optional)";
+  }
+  if (mode === "upload") {
+    const file = pitchVideoFileInputEl && pitchVideoFileInputEl.files && pitchVideoFileInputEl.files[0];
+    if (!file) return "No video file selected yet";
+    const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+    return `Uploaded file: ${file.name} (${sizeMb} MB • session preview)`;
+  }
+  return activeVideoSummary || "No recorded video yet";
+}
+
+function getActiveIdSummary() {
+  const mode = idSourceModeEl ? idSourceModeEl.value : "upload";
+  if (mode === "upload") {
+    return formatFileSummary(idUploadInput, "Not uploaded (demo optional)");
+  }
+  return idCapturedSummary || "No camera ID photo captured yet";
+}
+
+function getActiveCredentialsSummary() {
+  const mode = credentialsSourceModeEl ? credentialsSourceModeEl.value : "upload";
+  if (mode === "upload") {
+    return formatFileSummary(credentialsUploadInput, "Not uploaded (demo optional)");
+  }
+  return credCapturedSummary || "No camera photo or clip captured yet";
+}
+
+function renderPitchVerificationPacket({ idLabel, credsLabel } = {}) {
   const name = document.getElementById("pitchName").value.trim() || "Sample Mentor / Teacher";
   const roleType = document.getElementById("pitchRoleType").value;
   const whyText = pitchWhy.value.trim() || "Sample teaching motivation preview.";
   const sentenceCount = countSentences(whyText);
   const recordingChoice = document.getElementById("pitchRecording").value;
-  const videoUrl = document.getElementById("pitchVideoUrl").value.trim();
 
   const successItems = (document.getElementById("pitchSuccess").value || "")
     .split(",")
@@ -295,8 +383,15 @@ function renderPitchVerificationPacket({ idLabel, credsLabel }) {
     return;
   }
 
+  const finalIdLabel = idLabel || getActiveIdSummary();
+  const finalCredsLabel = credsLabel || getActiveCredentialsSummary();
+  const videoLine = getCurrentVideoSummary();
   const legalName = (bgLegalNameInput && bgLegalNameInput.value.trim()) || "Not provided in demo";
-  const jurisdiction = (bgJurisdictionInput && bgJurisdictionInput.value.trim()) || "Not specified";
+  const dobValue = (bgDobInput && bgDobInput.value) || "Not entered (demo)";
+  const jurisdiction =
+    (bgJurisdictionInput && bgJurisdictionInput.value.trim()) || "Not selected";
+  const addressHistory =
+    (bgAddressHistoryInput && bgAddressHistoryInput.value.trim()) || "Not entered (demo)";
   const expNote = (bgExperienceNoteInput && bgExperienceNoteInput.value.trim()) || "None entered";
   const consented = Boolean(bgConsentCheckbox && bgConsentCheckbox.checked);
 
@@ -309,15 +404,60 @@ function renderPitchVerificationPacket({ idLabel, credsLabel }) {
         successItems.length ? successItems.join(" • ") : "Structured steps & check-ins"
       }</li>
       <li><strong>Recordings / Recaps:</strong> ${recordingChoice}</li>
-      <li><strong>Profile Video:</strong> ${videoUrl ? videoUrl : "None added (optional)"}</li>
-      <li><strong>ID File (Demo):</strong> ${idLabel}</li>
-      <li><strong>Credentials File (Demo):</strong> ${credsLabel}</li>
-      <li><strong>Background Check Info (Demo):</strong> Legal name: ${legalName} • Jurisdiction: ${jurisdiction} • Notes: ${expNote}</li>
+      <li><strong>Profile Video:</strong> ${videoLine}</li>
+      <li><strong>ID File (Demo):</strong> ${finalIdLabel}</li>
+      <li><strong>Credentials File (Demo):</strong> ${finalCredsLabel}</li>
+      <li><strong>Background Check Info (Demo — Not Saved):</strong> Legal name: ${legalName} • DOB: ${dobValue} • State/Region: ${jurisdiction} • Address/History: ${addressHistory} • Notes: ${expNote}</li>
       <li><strong>Background Check Consent:</strong> ${
-        consented ? "Consent checked (Demo pending review)" : "Consent not checked yet"
+        consented ? "Consent checked (Demo pending review — not saved)" : "Consent not checked yet"
       }</li>
     </ul>
   `;
+}
+
+function setActiveVideoObjectUrl(blobOrFile, labelText) {
+  if (activeVideoObjectUrl) {
+    URL.revokeObjectURL(activeVideoObjectUrl);
+    activeVideoObjectUrl = "";
+  }
+
+  if (!blobOrFile) {
+    activeVideoSummary = "";
+    if (pitchRecordedVideoPreviewEl) {
+      pitchRecordedVideoPreviewEl.pause();
+      pitchRecordedVideoPreviewEl.removeAttribute("src");
+      pitchRecordedVideoPreviewEl.hidden = true;
+    }
+    return;
+  }
+
+  activeVideoObjectUrl = URL.createObjectURL(blobOrFile);
+  activeVideoSummary = labelText;
+
+  if (pitchRecordedVideoPreviewEl) {
+    pitchRecordedVideoPreviewEl.src = activeVideoObjectUrl;
+    pitchRecordedVideoPreviewEl.hidden = false;
+  }
+}
+
+function syncVideoSourcePanels() {
+  const mode = pitchVideoModeEl ? pitchVideoModeEl.value : "url";
+  if (videoUrlPanelEl) videoUrlPanelEl.hidden = mode !== "url";
+  if (videoUploadPanelEl) videoUploadPanelEl.hidden = mode !== "upload";
+  if (videoRecordPanelEl) videoRecordPanelEl.hidden = mode !== "record";
+}
+
+function syncIdPanels() {
+  const mode = idSourceModeEl ? idSourceModeEl.value : "upload";
+  if (idUploadPanelEl) idUploadPanelEl.hidden = mode !== "upload";
+  if (idCameraPanelEl) idCameraPanelEl.hidden = mode !== "camera";
+}
+
+function syncCredPanels() {
+  const mode = credentialsSourceModeEl ? credentialsSourceModeEl.value : "upload";
+  if (credentialsUploadPanelEl) credentialsUploadPanelEl.hidden = mode !== "upload";
+  if (credentialsCameraPanelEl) credentialsCameraPanelEl.hidden = mode !== "camera";
+  if (credentialsRecordPanelEl) credentialsRecordPanelEl.hidden = mode !== "record";
 }
 
 filterButtons.forEach((btn) => {
@@ -367,26 +507,372 @@ bookingForm.addEventListener("submit", (event) => {
 
 pitchWhy.addEventListener("input", updateSentenceCounter);
 
+if (pitchVideoModeEl) {
+  pitchVideoModeEl.addEventListener("change", syncVideoSourcePanels);
+}
+
+if (pitchVideoFileInputEl) {
+  pitchVideoFileInputEl.addEventListener("change", () => {
+    const file = pitchVideoFileInputEl.files && pitchVideoFileInputEl.files[0];
+    if (!file) {
+      setActiveVideoObjectUrl(null, "");
+      if (pitchVideoFileStatusEl) {
+        pitchVideoFileStatusEl.textContent = "No video file selected yet";
+      }
+      return;
+    }
+    const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+    const summary = `Uploaded file: ${file.name} (${sizeMb} MB • session preview)`;
+    setActiveVideoObjectUrl(file, summary);
+    if (pitchVideoFileStatusEl) {
+      pitchVideoFileStatusEl.textContent = `Selected: ${file.name} (${sizeMb} MB)`;
+    }
+  });
+}
+
+if (startRecordVideoBtnEl) {
+  startRecordVideoBtnEl.addEventListener("click", async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (recordVideoStatusEl) {
+        recordVideoStatusEl.textContent =
+          "Camera recording is not supported in this browser context.";
+      }
+      return;
+    }
+
+    try {
+      stopStream(activeStream);
+      activeStream = await navigator.mediaDevices.getUserMedia({
+        video: true,
+        audio: true
+      });
+      recordedChunks = [];
+
+      if (pitchRecordedVideoPreviewEl) {
+        pitchRecordedVideoPreviewEl.srcObject = activeStream;
+        pitchRecordedVideoPreviewEl.muted = true;
+        pitchRecordedVideoPreviewEl.hidden = false;
+        await pitchRecordedVideoPreviewEl.play().catch(() => {});
+      }
+
+      mediaRecorder = new MediaRecorder(activeStream);
+      mediaRecorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) {
+          recordedChunks.push(event.data);
+        }
+      };
+
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(recordedChunks, {
+          type: mediaRecorder && mediaRecorder.mimeType ? mediaRecorder.mimeType : "video/webm"
+        });
+        const sizeMb = (blob.size / (1024 * 1024)).toFixed(2);
+        if (pitchRecordedVideoPreviewEl) {
+          pitchRecordedVideoPreviewEl.srcObject = null;
+          pitchRecordedVideoPreviewEl.muted = false;
+        }
+        setActiveVideoObjectUrl(
+          blob,
+          `Recorded from device (${sizeMb} MB • session preview)`
+        );
+        stopStream(activeStream);
+        activeStream = null;
+        if (startRecordVideoBtnEl) startRecordVideoBtnEl.disabled = false;
+        if (stopRecordVideoBtnEl) stopRecordVideoBtnEl.disabled = true;
+        if (recordVideoStatusEl) {
+          recordVideoStatusEl.textContent = `Recording ready (${sizeMb} MB). Play preview below or submit packet.`;
+        }
+      };
+
+      mediaRecorder.start();
+      if (startRecordVideoBtnEl) startRecordVideoBtnEl.disabled = true;
+      if (stopRecordVideoBtnEl) stopRecordVideoBtnEl.disabled = false;
+      if (recordVideoStatusEl) {
+        recordVideoStatusEl.textContent = "Recording in progress... Click Stop Recording when finished.";
+      }
+    } catch {
+      if (recordVideoStatusEl) {
+        recordVideoStatusEl.textContent =
+          "Camera or microphone permission was denied or unavailable on this device.";
+      }
+    }
+  });
+}
+
+if (stopRecordVideoBtnEl) {
+  stopRecordVideoBtnEl.addEventListener("click", () => {
+    if (mediaRecorder && mediaRecorder.state !== "inactive") {
+      mediaRecorder.stop();
+    }
+  });
+}
+
+if (clearRecordedVideoBtnEl) {
+  clearRecordedVideoBtnEl.addEventListener("click", () => {
+    if (mediaRecorder && mediaRecorder.state !== "inactive") {
+      mediaRecorder.stop();
+    }
+    stopStream(activeStream);
+    activeStream = null;
+    if (pitchVideoFileInputEl) pitchVideoFileInputEl.value = "";
+    setActiveVideoObjectUrl(null, "");
+    if (pitchVideoFileStatusEl) {
+      pitchVideoFileStatusEl.textContent = "No video file selected yet";
+    }
+    if (startRecordVideoBtnEl) startRecordVideoBtnEl.disabled = false;
+    if (stopRecordVideoBtnEl) stopRecordVideoBtnEl.disabled = true;
+    if (recordVideoStatusEl) {
+      recordVideoStatusEl.textContent = "Cleared. Ready to record when you click Start Camera Recording.";
+    }
+  });
+}
+
+if (idSourceModeEl) idSourceModeEl.addEventListener("change", syncIdPanels);
+if (credentialsSourceModeEl) credentialsSourceModeEl.addEventListener("change", syncCredPanels);
+
 if (idUploadInput && idFileStatus) {
   idUploadInput.addEventListener("change", () => {
-    idFileStatus.textContent = `Selected: ${formatFileSummary(idUploadInput, "No ID file selected yet")}`;
+    idCapturedSummary = "";
+    if (idCapturedImagePreviewEl) {
+      idCapturedImagePreviewEl.removeAttribute("src");
+      idCapturedImagePreviewEl.hidden = true;
+    }
+    idFileStatus.textContent = `Selected: ${formatFileSummary(idUploadInput, "No ID file or capture selected yet")}`;
   });
 }
 
 if (credentialsUploadInput && credentialsFileStatus) {
   credentialsUploadInput.addEventListener("change", () => {
+    credCapturedSummary = "";
+    if (credCapturedImagePreviewEl) {
+      credCapturedImagePreviewEl.removeAttribute("src");
+      credCapturedImagePreviewEl.hidden = true;
+    }
     credentialsFileStatus.textContent = `Selected: ${formatFileSummary(
       credentialsUploadInput,
-      "No credentials file selected yet"
+      "No credentials file or capture selected yet"
     )}`;
+  });
+}
+
+if (startIdCameraBtnEl) {
+  startIdCameraBtnEl.addEventListener("click", async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    try {
+      stopStream(idStream);
+      idStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      if (idCameraLiveVideoEl) {
+        idCameraLiveVideoEl.srcObject = idStream;
+        idCameraLiveVideoEl.hidden = false;
+        await idCameraLiveVideoEl.play().catch(() => {});
+      }
+      if (captureIdPhotoBtnEl) captureIdPhotoBtnEl.disabled = false;
+      if (idFileStatus) idFileStatus.textContent = "Camera active—align ID and click Capture ID Photo.";
+    } catch {
+      if (idFileStatus) idFileStatus.textContent = "Camera permission denied or unavailable.";
+    }
+  });
+}
+
+if (captureIdPhotoBtnEl) {
+  captureIdPhotoBtnEl.addEventListener("click", () => {
+    if (!idCameraLiveVideoEl || !idCameraLiveVideoEl.videoWidth) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = idCameraLiveVideoEl.videoWidth;
+    canvas.height = idCameraLiveVideoEl.videoHeight;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.drawImage(idCameraLiveVideoEl, 0, 0, canvas.width, canvas.height);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+    if (idCapturedImagePreviewEl) {
+      idCapturedImagePreviewEl.src = dataUrl;
+      idCapturedImagePreviewEl.hidden = false;
+    }
+    idCapturedSummary = "Camera photo capture (session preview • demo only)";
+    if (idFileStatus) idFileStatus.textContent = `Captured: ${idCapturedSummary}`;
+    stopStream(idStream);
+    idStream = null;
+    if (idCameraLiveVideoEl) {
+      idCameraLiveVideoEl.srcObject = null;
+      idCameraLiveVideoEl.hidden = true;
+    }
+    captureIdPhotoBtnEl.disabled = true;
+  });
+}
+
+if (clearIdSourceBtnEl) {
+  clearIdSourceBtnEl.addEventListener("click", () => {
+    stopStream(idStream);
+    idStream = null;
+    idCapturedSummary = "";
+    if (idUploadInput) idUploadInput.value = "";
+    if (idCameraLiveVideoEl) {
+      idCameraLiveVideoEl.srcObject = null;
+      idCameraLiveVideoEl.hidden = true;
+    }
+    if (idCapturedImagePreviewEl) {
+      idCapturedImagePreviewEl.removeAttribute("src");
+      idCapturedImagePreviewEl.hidden = true;
+    }
+    if (captureIdPhotoBtnEl) captureIdPhotoBtnEl.disabled = true;
+    if (idFileStatus) idFileStatus.textContent = "No ID file or capture selected yet";
+  });
+}
+
+if (startCredCameraBtnEl) {
+  startCredCameraBtnEl.addEventListener("click", async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    try {
+      stopStream(credStream);
+      credStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      if (credCameraLiveVideoEl) {
+        credCameraLiveVideoEl.srcObject = credStream;
+        credCameraLiveVideoEl.hidden = false;
+        await credCameraLiveVideoEl.play().catch(() => {});
+      }
+      if (captureCredPhotoBtnEl) captureCredPhotoBtnEl.disabled = false;
+      if (credentialsFileStatus) {
+        credentialsFileStatus.textContent = "Camera active—click Capture Credential Photo.";
+      }
+    } catch {
+      if (credentialsFileStatus) {
+        credentialsFileStatus.textContent = "Camera permission denied or unavailable.";
+      }
+    }
+  });
+}
+
+if (captureCredPhotoBtnEl) {
+  captureCredPhotoBtnEl.addEventListener("click", () => {
+    if (!credCameraLiveVideoEl || !credCameraLiveVideoEl.videoWidth) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = credCameraLiveVideoEl.videoWidth;
+    canvas.height = credCameraLiveVideoEl.videoHeight;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.drawImage(credCameraLiveVideoEl, 0, 0, canvas.width, canvas.height);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+    if (credCapturedImagePreviewEl) {
+      credCapturedImagePreviewEl.src = dataUrl;
+      credCapturedImagePreviewEl.hidden = false;
+    }
+    credCapturedSummary = "Camera credential photo (session preview • demo only)";
+    if (credentialsFileStatus) credentialsFileStatus.textContent = `Captured: ${credCapturedSummary}`;
+    stopStream(credStream);
+    credStream = null;
+    if (credCameraLiveVideoEl) {
+      credCameraLiveVideoEl.srcObject = null;
+      credCameraLiveVideoEl.hidden = true;
+    }
+    captureCredPhotoBtnEl.disabled = true;
+  });
+}
+
+if (clearCredSourceBtnEl) {
+  clearCredSourceBtnEl.addEventListener("click", () => {
+    stopStream(credStream);
+    credStream = null;
+    credCapturedSummary = "";
+    if (credentialsUploadInput) credentialsUploadInput.value = "";
+    if (credCameraLiveVideoEl) {
+      credCameraLiveVideoEl.srcObject = null;
+      credCameraLiveVideoEl.hidden = true;
+    }
+    if (credCapturedImagePreviewEl) {
+      credCapturedImagePreviewEl.removeAttribute("src");
+      credCapturedImagePreviewEl.hidden = true;
+    }
+    if (captureCredPhotoBtnEl) captureCredPhotoBtnEl.disabled = true;
+    if (credentialsFileStatus) {
+      credentialsFileStatus.textContent = "No credentials file or capture selected yet";
+    }
+  });
+}
+
+if (startCredRecordBtnEl) {
+  startCredRecordBtnEl.addEventListener("click", async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    try {
+      stopStream(credStream);
+      credStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      credChunks = [];
+      if (credRecordedVideoPreviewEl) {
+        credRecordedVideoPreviewEl.srcObject = credStream;
+        credRecordedVideoPreviewEl.muted = true;
+        credRecordedVideoPreviewEl.hidden = false;
+        await credRecordedVideoPreviewEl.play().catch(() => {});
+      }
+      credRecorder = new MediaRecorder(credStream);
+      credRecorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) credChunks.push(event.data);
+      };
+      credRecorder.onstop = () => {
+        const blob = new Blob(credChunks, {
+          type: credRecorder && credRecorder.mimeType ? credRecorder.mimeType : "video/webm"
+        });
+        if (credVideoUrl) URL.revokeObjectURL(credVideoUrl);
+        credVideoUrl = URL.createObjectURL(blob);
+        if (credRecordedVideoPreviewEl) {
+          credRecordedVideoPreviewEl.srcObject = null;
+          credRecordedVideoPreviewEl.muted = false;
+          credRecordedVideoPreviewEl.src = credVideoUrl;
+          credRecordedVideoPreviewEl.hidden = false;
+        }
+        const sizeMb = (blob.size / (1024 * 1024)).toFixed(2);
+        credCapturedSummary = `Recorded credential clip (${sizeMb} MB • session preview)`;
+        if (credentialsFileStatus) credentialsFileStatus.textContent = `Recorded: ${credCapturedSummary}`;
+        stopStream(credStream);
+        credStream = null;
+        if (startCredRecordBtnEl) startCredRecordBtnEl.disabled = false;
+        if (stopCredRecordBtnEl) stopCredRecordBtnEl.disabled = true;
+      };
+      credRecorder.start();
+      startCredRecordBtnEl.disabled = true;
+      if (stopCredRecordBtnEl) stopCredRecordBtnEl.disabled = false;
+      if (credentialsFileStatus) credentialsFileStatus.textContent = "Recording credential clip...";
+    } catch {
+      if (credentialsFileStatus) {
+        credentialsFileStatus.textContent = "Camera or microphone permission denied.";
+      }
+    }
+  });
+}
+
+if (stopCredRecordBtnEl) {
+  stopCredRecordBtnEl.addEventListener("click", () => {
+    if (credRecorder && credRecorder.state !== "inactive") credRecorder.stop();
+  });
+}
+
+if (clearCredRecordBtnEl) {
+  clearCredRecordBtnEl.addEventListener("click", () => {
+    if (credRecorder && credRecorder.state !== "inactive") credRecorder.stop();
+    stopStream(credStream);
+    credStream = null;
+    if (credVideoUrl) {
+      URL.revokeObjectURL(credVideoUrl);
+      credVideoUrl = "";
+    }
+    credCapturedSummary = "";
+    if (credRecordedVideoPreviewEl) {
+      credRecordedVideoPreviewEl.pause();
+      credRecordedVideoPreviewEl.srcObject = null;
+      credRecordedVideoPreviewEl.removeAttribute("src");
+      credRecordedVideoPreviewEl.hidden = true;
+    }
+    if (startCredRecordBtnEl) startCredRecordBtnEl.disabled = false;
+    if (stopCredRecordBtnEl) stopCredRecordBtnEl.disabled = true;
+    if (credentialsFileStatus) {
+      credentialsFileStatus.textContent = "No credentials file or capture selected yet";
+    }
   });
 }
 
 pitchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   renderPitchVerificationPacket({
-    idLabel: formatFileSummary(idUploadInput, "Not uploaded (demo optional)"),
-    credsLabel: formatFileSummary(credentialsUploadInput, "Not uploaded (demo optional)")
+    idLabel: getActiveIdSummary(),
+    credsLabel: getActiveCredentialsSummary()
   });
 });
 
@@ -398,7 +884,20 @@ if (fillVerificationSampleBtn) {
     const pitchRecordingEl = document.getElementById("pitchRecording");
     const pitchVideoUrlEl = document.getElementById("pitchVideoUrl");
 
-    if (pitchNameEl) pitchNameEl.value = "Ms. Elena V. (Demo)";
+    if (pitchVideoModeEl) {
+      pitchVideoModeEl.value = "url";
+      syncVideoSourcePanels();
+    }
+    if (idSourceModeEl) {
+      idSourceModeEl.value = "upload";
+      syncIdPanels();
+    }
+    if (credentialsSourceModeEl) {
+      credentialsSourceModeEl.value = "upload";
+      syncCredPanels();
+    }
+
+    if (pitchNameEl) pitchNameEl.value = "Jordan Taylor (Demo)";
     if (pitchRoleTypeEl) {
       pitchRoleTypeEl.value = "Independent Teacher (Homeschool & Online)";
     }
@@ -408,13 +907,13 @@ if (fillVerificationSampleBtn) {
     }
     if (pitchSuccessEl) {
       pitchSuccessEl.value =
-        "Break big topics into small steps, Check understanding out loud, Build weekly routine";
+        "Model worked examples first, Have students explain steps in their own words, Use quick error-check warm-ups";
     }
     if (pitchRecordingEl) {
       pitchRecordingEl.value = "Approved recordings & session recaps on request";
     }
     if (pitchVideoUrlEl) {
-      pitchVideoUrlEl.value = "https://www.youtube.com/watch?v=ysz5S6PUM-U";
+      pitchVideoUrlEl.value = "https://www.youtube.com/embed/ysz5S6PUM-U";
     }
 
     if (idUploadInput) idUploadInput.value = "";
@@ -430,10 +929,15 @@ if (fillVerificationSampleBtn) {
       credentialsFileStatus.textContent = `Selected: ${sampleCredsLabel}`;
     }
 
-    if (bgLegalNameInput) bgLegalNameInput.value = "Elena Vance (Demo Record)";
-    if (bgJurisdictionInput) bgJurisdictionInput.value = "North Carolina / Online";
+    if (bgLegalNameInput) bgLegalNameInput.value = "Jordan Taylor (Demo Record)";
+    if (bgDobInput) bgDobInput.value = "1992-04-15";
+    if (bgJurisdictionInput) bgJurisdictionInput.value = "North Carolina";
+    if (bgAddressHistoryInput) {
+      bgAddressHistoryInput.value = "123 Sample Oak St, Charlotte, NC • Prior 5-yr check: NC / GA (Demo)";
+    }
     if (bgExperienceNoteInput) {
-      bgExperienceNoteInput.value = "Sample Teaching Certificate & Youth Mentoring Reference (Demo)";
+      bgExperienceNoteInput.value =
+        "State teaching credential & youth mentoring certificate (Demo sample), ready for onboarding review";
     }
     if (bgConsentCheckbox) bgConsentCheckbox.checked = true;
 
@@ -743,3 +1247,6 @@ renderProfileDetail(selectedProfileId, false);
 populateBookingDropdown();
 renderTeacherAccountView();
 updateSentenceCounter();
+syncVideoSourcePanels();
+syncIdPanels();
+syncCredPanels();

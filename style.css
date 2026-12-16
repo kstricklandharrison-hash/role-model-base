@@ -325,6 +325,28 @@ body {
   border-radius: 8px;
 }
 
+.video-source-panel {
+  margin-top: 8px;
+}
+
+.record-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.doc-camera-preview,
+.doc-image-preview {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  margin-bottom: 8px;
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -378,6 +400,7 @@ body {
 
 input[type="text"],
 input[type="url"],
+input[type="date"],
 select,
 textarea {
   width: 100%;

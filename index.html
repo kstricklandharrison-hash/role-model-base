@@ -344,46 +344,186 @@
           </div>
 
           <div class="field">
-            <label for="pitchVideoUrl">Optional Profile Intro Video URL (YouTube / MP4 demo link)</label>
-            <input
-              type="url"
-              id="pitchVideoUrl"
-              name="pitchVideoUrl"
-              placeholder="Optional: https://www.youtube.com/watch?v=..."
-            />
+            <label for="pitchVideoMode">Optional Profile Intro Video Source</label>
+            <select id="pitchVideoMode" name="pitchVideoMode">
+              <option value="url">Paste URL (YouTube / MP4 demo link)</option>
+              <option value="upload">Upload Video File from Device</option>
+              <option value="record">Record Video from Device (Camera &amp; Mic)</option>
+            </select>
+
+            <div id="videoUrlPanel" class="video-source-panel">
+              <input
+                type="url"
+                id="pitchVideoUrl"
+                name="pitchVideoUrl"
+                placeholder="Optional: https://www.youtube.com/watch?v=..."
+              />
+            </div>
+
+            <div id="videoUploadPanel" class="video-source-panel" hidden>
+              <input type="file" id="pitchVideoFileInput" name="pitchVideoFileInput" accept="video/*" />
+              <span class="hint" id="pitchVideoFileStatus">No video file selected yet</span>
+            </div>
+
+            <div id="videoRecordPanel" class="video-source-panel" hidden>
+              <div class="record-controls">
+                <button type="button" id="startRecordVideoBtn" class="btn">Start Camera Recording</button>
+                <button type="button" id="stopRecordVideoBtn" class="btn" disabled>Stop Recording</button>
+                <button type="button" id="clearRecordedVideoBtn" class="btn">Clear Video</button>
+              </div>
+              <span class="hint" id="recordVideoStatus">Ready to record when you click Start Camera Recording.</span>
+              <video id="pitchRecordedVideoPreview" class="video-frame" controls playsinline hidden></video>
+            </div>
           </div>
         </div>
 
         <hr class="teacher-divider" />
 
-        <h3 class="sub-section-title">ID, Credentials &amp; Background Check Information (Demo)</h3>
+        <h3 class="sub-section-title">ID, Credentials &amp; Background Check Information (Demo — Not Saved)</h3>
         <p class="muted demo-privacy-note">
-          Demo concept only: use sample files or placeholder details for testing. Do not submit real SSNs or sensitive ID numbers in this browser demo.
+          Demo concept only: screening fields below mirror real onboarding questions for testing and are never saved to localStorage or sent to a server. Do not enter real SSNs or sensitive personal data.
         </p>
 
         <div class="form-grid">
           <div class="field">
-            <label for="idUploadInput">Upload Photo / Government ID (PDF, JPG, PNG)</label>
-            <input type="file" id="idUploadInput" name="idUploadInput" accept=".pdf,.jpg,.jpeg,.png" />
-            <span class="hint" id="idFileStatus">No ID file selected yet</span>
+            <label for="idSourceMode">Photo / Government ID Source</label>
+            <select id="idSourceMode" name="idSourceMode">
+              <option value="upload">Upload File (PDF, JPG, PNG)</option>
+              <option value="camera">Capture Photo from Device Camera</option>
+            </select>
+
+            <div id="idUploadPanel" class="video-source-panel">
+              <input type="file" id="idUploadInput" name="idUploadInput" accept=".pdf,.jpg,.jpeg,.png" />
+            </div>
+
+            <div id="idCameraPanel" class="video-source-panel" hidden>
+              <div class="record-controls">
+                <button type="button" id="startIdCameraBtn" class="btn">Start Camera</button>
+                <button type="button" id="captureIdPhotoBtn" class="btn" disabled>Capture ID Photo</button>
+                <button type="button" id="clearIdSourceBtn" class="btn">Clear</button>
+              </div>
+              <video id="idCameraLiveVideo" class="doc-camera-preview" autoplay playsinline muted hidden></video>
+              <img id="idCapturedImagePreview" class="doc-image-preview" alt="Captured ID demo preview" hidden />
+            </div>
+
+            <span class="hint" id="idFileStatus">No ID file or capture selected yet</span>
           </div>
 
           <div class="field">
-            <label for="credentialsUploadInput">Upload Teaching / Mentoring Credentials (PDF, JPG, PNG)</label>
-            <input type="file" id="credentialsUploadInput" name="credentialsUploadInput" accept=".pdf,.jpg,.jpeg,.png" />
-            <span class="hint" id="credentialsFileStatus">No credentials file selected yet</span>
+            <label for="credentialsSourceMode">Teaching / Mentoring Credentials Source</label>
+            <select id="credentialsSourceMode" name="credentialsSourceMode">
+              <option value="upload">Upload File (PDF, JPG, PNG)</option>
+              <option value="camera">Capture Photo from Device Camera</option>
+              <option value="record">Record Short Clip from Device</option>
+            </select>
+
+            <div id="credentialsUploadPanel" class="video-source-panel">
+              <input type="file" id="credentialsUploadInput" name="credentialsUploadInput" accept=".pdf,.jpg,.jpeg,.png" />
+            </div>
+
+            <div id="credentialsCameraPanel" class="video-source-panel" hidden>
+              <div class="record-controls">
+                <button type="button" id="startCredCameraBtn" class="btn">Start Camera</button>
+                <button type="button" id="captureCredPhotoBtn" class="btn" disabled>Capture Credential Photo</button>
+                <button type="button" id="clearCredSourceBtn" class="btn">Clear</button>
+              </div>
+              <video id="credCameraLiveVideo" class="doc-camera-preview" autoplay playsinline muted hidden></video>
+              <img id="credCapturedImagePreview" class="doc-image-preview" alt="Captured credential demo preview" hidden />
+            </div>
+
+            <div id="credentialsRecordPanel" class="video-source-panel" hidden>
+              <div class="record-controls">
+                <button type="button" id="startCredRecordBtn" class="btn">Start Recording</button>
+                <button type="button" id="stopCredRecordBtn" class="btn" disabled>Stop Recording</button>
+                <button type="button" id="clearCredRecordBtn" class="btn">Clear Clip</button>
+              </div>
+              <video id="credRecordedVideoPreview" class="doc-camera-preview" controls playsinline hidden></video>
+            </div>
+
+            <span class="hint" id="credentialsFileStatus">No credentials file or capture selected yet</span>
           </div>
         </div>
 
         <div class="form-grid">
           <div class="field">
-            <label for="bgLegalName">Full Legal Name (For Background Check)</label>
-            <input type="text" id="bgLegalName" name="bgLegalName" placeholder="Example: Elena Vance (Demo)" />
+            <label for="bgLegalName">Full Legal Name (For Background Check — Demo)</label>
+            <input type="text" id="bgLegalName" name="bgLegalName" placeholder="Example: Jordan Taylor (Demo)" />
+          </div>
+
+          <div class="field">
+            <label for="bgDob">Date of Birth (Demo — Not Saved)</label>
+            <input type="date" id="bgDob" name="bgDob" />
           </div>
 
           <div class="field">
             <label for="bgJurisdiction">State / Region for Screening</label>
-            <input type="text" id="bgJurisdiction" name="bgJurisdiction" placeholder="Example: North Carolina / Online" />
+            <select id="bgJurisdiction" name="bgJurisdiction">
+              <option value="">Select a state or region</option>
+              <option value="Online / Remote Only">Online / Remote Only</option>
+              <option value="Alabama">Alabama</option>
+              <option value="Alaska">Alaska</option>
+              <option value="Arizona">Arizona</option>
+              <option value="Arkansas">Arkansas</option>
+              <option value="California">California</option>
+              <option value="Colorado">Colorado</option>
+              <option value="Connecticut">Connecticut</option>
+              <option value="Delaware">Delaware</option>
+              <option value="District of Columbia">District of Columbia</option>
+              <option value="Florida">Florida</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Hawaii">Hawaii</option>
+              <option value="Idaho">Idaho</option>
+              <option value="Illinois">Illinois</option>
+              <option value="Indiana">Indiana</option>
+              <option value="Iowa">Iowa</option>
+              <option value="Kansas">Kansas</option>
+              <option value="Kentucky">Kentucky</option>
+              <option value="Louisiana">Louisiana</option>
+              <option value="Maine">Maine</option>
+              <option value="Maryland">Maryland</option>
+              <option value="Massachusetts">Massachusetts</option>
+              <option value="Michigan">Michigan</option>
+              <option value="Minnesota">Minnesota</option>
+              <option value="Mississippi">Mississippi</option>
+              <option value="Missouri">Missouri</option>
+              <option value="Montana">Montana</option>
+              <option value="Nebraska">Nebraska</option>
+              <option value="Nevada">Nevada</option>
+              <option value="New Hampshire">New Hampshire</option>
+              <option value="New Jersey">New Jersey</option>
+              <option value="New Mexico">New Mexico</option>
+              <option value="New York">New York</option>
+              <option value="North Carolina">North Carolina</option>
+              <option value="North Dakota">North Dakota</option>
+              <option value="Ohio">Ohio</option>
+              <option value="Oklahoma">Oklahoma</option>
+              <option value="Oregon">Oregon</option>
+              <option value="Pennsylvania">Pennsylvania</option>
+              <option value="Rhode Island">Rhode Island</option>
+              <option value="South Carolina">South Carolina</option>
+              <option value="South Dakota">South Dakota</option>
+              <option value="Tennessee">Tennessee</option>
+              <option value="Texas">Texas</option>
+              <option value="Utah">Utah</option>
+              <option value="Vermont">Vermont</option>
+              <option value="Virginia">Virginia</option>
+              <option value="Washington">Washington</option>
+              <option value="West Virginia">West Virginia</option>
+              <option value="Wisconsin">Wisconsin</option>
+              <option value="Wyoming">Wyoming</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="bgAddressHistory">Current Address &amp; Prior Screening Region (Demo — Not Saved)</label>
+            <input
+              type="text"
+              id="bgAddressHistory"
+              name="bgAddressHistory"
+              placeholder="Example: 123 Sample Oak St, Charlotte, NC • Prior 5-yr check: NC / GA (Demo)"
+            />
           </div>
 
           <div class="field">
