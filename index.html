@@ -5,254 +5,238 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MentorBridge — Role Models &amp; Independent Teachers</title>
   <link rel="stylesheet" href="style.css" />
-  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="container nav-row">
-      <a href="#" class="logo">MentorBridge</a>
-      <nav class="nav-links">
-        <a href="#how-it-works">How It Works</a>
-        <a href="#mentors">Role Models</a>
-        <a href="#teachers">Teachers</a>
-        <a href="#readiness-check">Readiness Check</a>
-        <a href="#join" class="btn btn-small">Early Access</a>
+    <div class="container header-inner">
+      <a class="brand" href="#">MentorBridge</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#profiles">Role Models</a>
+        <a href="#teachers">Independent Teachers</a>
+        <a href="#booking">Book Session</a>
+        <a href="#pitch">Join / Pitch</a>
       </nav>
+    </div>
+    <div class="demo-banner" role="note">
+      Concept Demo • Placeholder Profiles, Intro Videos &amp; Booking Flow Only (No live payments or background checks active)
     </div>
   </header>
 
-  <main>
-    <!-- Hero Section -->
+  <main class="container">
     <section class="hero">
-      <div class="container hero-grid">
+      <p class="eyebrow">Structured Mentorship &amp; Independent Teaching</p>
+      <h1>Show why you love teaching, how kids succeed, and book directly</h1>
+      <p class="hero-sub">
+        Mentors and independent teachers can share up to 5 focused sentences on why they love teaching,
+        highlight practical habits that help students succeed, add an optional intro video, offer session
+        recordings where appropriate, and let families request a booking right on the page.
+      </p>
+    </section>
+
+    <section id="profiles" class="section">
+      <div class="section-head">
         <div>
-          <span class="eyebrow">Concept Demo • Placeholder Profiles</span>
-          <h1>Everyday role models &amp; independent teachers built on trust and standards.</h1>
-          <p class="lead">
-            A family-focused platform connecting kids with vetted everyday role models and
-            independent homeschool/online teachers—with clear profiles, background-check
-            status, and strong expectations around behavior, attitude, discipline, and effort.
-          </p>
-          <div class="hero-actions">
-            <a href="#mentors" class="btn btn-primary">Explore Role Models</a>
-            <a href="#readiness-check" class="btn btn-secondary">Student Readiness Check</a>
-          </div>
+          <h2>Sample Role-Model Profiles</h2>
+          <p class="muted">Filter by verification status or open a profile to view intro video details and book.</p>
         </div>
-        <div class="hero-card">
-          <h2>What Families &amp; Teachers See First</h2>
-          <ul class="checklist">
-            <li><strong>Role-Model Story:</strong> Why this person shows up reliably and leads by example</li>
-            <li><strong>Verification Status:</strong> Clear badge showing background check progress</li>
-            <li><strong>Core Standards:</strong> Strong emphasis on behavior, attitude, discipline, and effort</li>
-          </ul>
+        <div class="filter-group" role="group" aria-label="Filter role models">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="verified">Verified Only</button>
+          <button type="button" class="filter-btn" data-filter="screening">Screening</button>
         </div>
       </div>
+
+      <div id="roleModelGrid" class="card-grid"></div>
     </section>
 
-    <!-- How It Works -->
-    <section id="how-it-works" class="section">
-      <div class="container">
-        <h2>How the Base Flow Works</h2>
-        <div class="steps-grid">
-          <article class="card">
-            <span class="step-num">01</span>
-            <h3>Create Profile</h3>
-            <p>Everyday mentors and homeschool/online teachers share their story, skills, and standards.</p>
-          </article>
-          <article class="card">
-            <span class="step-num">02</span>
-            <h3>Screen &amp; Check Readiness</h3>
-            <p>Mentors complete screening, and students take a camera-verified behavioral readiness check.</p>
-          </article>
-          <article class="card">
-            <span class="step-num">03</span>
-            <h3>Connect &amp; Learn Safely</h3>
-            <p>Families review verified profiles, set expectations, and book structured sessions or classes.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sample Role-Model Profiles -->
-    <section id="mentors" class="section section-muted">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Sample Role-Model Profiles</h2>
-            <p class="muted">Example cards for your demo presentation (sample data only).</p>
-          </div>
-          <div class="hero-actions" style="margin-top: 0.85rem;">
-            <button type="button" class="btn btn-small btn-secondary btn-primary" data-filter="all">
-              All
-            </button>
-            <button type="button" class="btn btn-small btn-secondary" data-filter="verified">
-              Verified Only
-            </button>
-            <button type="button" class="btn btn-small btn-secondary" data-filter="pending">
-              Screening
-            </button>
-          </div>
-        </div>
-
-        <div id="mentor-grid" class="mentor-grid"></div>
-      </div>
-    </section>
-
-    <!-- Independent Teachers: Homeschool & Online Classes -->
     <section id="teachers" class="section">
-      <div class="container">
-        <h2>Independent Teachers: Homeschool &amp; Online</h2>
-        <p class="muted">
-          Teachers who love teaching outside the traditional school system—focused on behavior,
-          attitude, discipline, and effort.
-        </p>
+      <div class="section-head">
+        <div>
+          <h2>Independent Teachers: Homeschool &amp; Online</h2>
+          <p class="muted">Clear teaching approach, recording options, and direct booking.</p>
+        </div>
+      </div>
 
-        <div class="steps-grid">
-          <article class="card">
-            <span class="step-num">TEACHER</span>
-            <h3>Coach / Ms. Elena V.</h3>
-            <p class="role-tag">Homeschool Math &amp; Structured Writing • Online &amp; Local</p>
-            <p class="why-box">
-              <strong>Standards:</strong> Respectful behavior, growth attitude, daily routine
-              discipline, and full effort on tough problems.
-            </p>
-          </article>
+      <div id="teacherGrid" class="card-grid"></div>
+    </section>
 
-          <article class="card">
-            <span class="step-num">TEACHER</span>
-            <h3>Mr. Marcus H.</h3>
-            <p class="role-tag">Online Science, Reading &amp; Study Habits</p>
-            <p class="why-box">
-              <strong>Standards:</strong> Cameras on for assessments, polite communication,
-              consistent follow-through, and trying before asking for shortcuts.
-            </p>
-          </article>
+    <section id="profileDetail" class="section detail-panel" aria-live="polite">
+      <div class="detail-header">
+        <div>
+          <span class="badge" id="detailStatus">Profile Preview</span>
+          <h2 id="detailName">Select a Role Model or Teacher</h2>
+          <p id="detailRole" class="muted">Click "Preview Profile" or "Book With" on any card above.</p>
+        </div>
+        <button type="button" id="jumpToBookingBtn" class="btn btn-primary">Book This Person</button>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-block">
+          <h3>Why I Love Teaching / Mentoring (Up to 5 Sentences)</h3>
+          <p id="detailWhy" class="prose-block"></p>
+        </div>
+
+        <div class="detail-block">
+          <h3>How I Help Your Child Succeed</h3>
+          <ul id="detailSuccessList" class="clean-list"></ul>
+        </div>
+
+        <div class="detail-meta-row">
+          <div class="meta-box">
+            <strong>Session Recordings</strong>
+            <p id="detailRecording"></p>
+          </div>
+          <div class="meta-box">
+            <strong>Optional Intro Video</strong>
+            <p id="detailVideoInfo"></p>
+            <div id="detailVideoPreview" class="video-preview-box" hidden></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Child Behavioral Readiness Check + Camera Preview -->
-    <section id="readiness-check" class="section section-muted">
-      <div class="container form-wrap">
-        <h2>Student Behavioral Readiness Check (Completed by Child)</h2>
-        <p class="muted">
-          Students must complete this check themselves with their camera enabled to show readiness
-          in behavior, attitude, discipline, and effort.
-        </p>
-
-        <form id="assessment-form" class="card form-card">
-          <div class="field">
-            <label for="student-name">Student First Name</label>
-            <input id="student-name" type="text" placeholder="Student's first name" required />
-          </div>
-
-          <div class="field">
-            <label for="q-behavior">Behavior: When given a rule or correction in class, how do you respond?</label>
-            <select id="q-behavior" required>
-              <option value="">Choose an answer...</option>
-              <option value="pass">Listen calmly, follow the rule, and fix my mistake</option>
-              <option value="needs-work">Argue or ignore instructions</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="q-attitude">Attitude: When a topic feels hard or frustrating, what is your attitude?</label>
-            <select id="q-attitude" required>
-              <option value="">Choose an answer...</option>
-              <option value="pass">Stay respectful, ask a clear question, and keep a positive attitude</option>
-              <option value="needs-work">Give up right away or take it out on others</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="q-discipline">Discipline: How will you handle showing up on time and staying on task?</label>
-            <select id="q-discipline" required>
-              <option value="">Choose an answer...</option>
-              <option value="pass">Be on time, follow the schedule, and stay focused without distractions</option>
-              <option value="needs-work">Skip steps or wander off task often</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="q-effort">Effort: How much effort will you put into practice and assignments?</label>
-            <select id="q-effort" required>
-              <option value="">Choose an answer...</option>
-              <option value="pass">Give strong, honest effort every session—not the bare minimum</option>
-              <option value="needs-work">Do as little as possible</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <p class="muted">
-              <strong>Camera Verification:</strong> Click "Enable Camera for Test" and allow browser
-              camera access so the student is visible while taking the assessment.
-            </p>
-            <button type="button" id="enable-camera-btn" class="btn btn-small btn-secondary">
-              Enable Camera for Test
-            </button>
-            <div style="margin-top: 0.75rem;">
-              <video
-                id="camera-preview"
-                autoplay
-                playsinline
-                muted
-                style="width: 100%; max-width: 360px; border-radius: 8px; display: none; border: 1px solid #cbd5e1;"
-              ></video>
-            </div>
-          </div>
-
-          <button type="submit" class="btn btn-primary">Submit Student Assessment</button>
-          <p id="assessment-result" class="status-msg" aria-live="polite"></p>
-        </form>
+    <section id="booking" class="section booking-section">
+      <div class="section-head">
+        <div>
+          <h2>Direct Session Booking (Concept Demo)</h2>
+          <p class="muted">Choose a mentor or teacher, select online or in-person/local format, and set recording preferences.</p>
+        </div>
       </div>
+
+      <form id="bookingForm" class="card-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="bookingProvider">Role Model or Independent Teacher</label>
+            <select id="bookingProvider" name="bookingProvider" required></select>
+          </div>
+
+          <div class="field">
+            <label for="bookingFormat">Session Format</label>
+            <select id="bookingFormat" name="bookingFormat">
+              <option value="Online Session">Online Session</option>
+              <option value="In-Person / Local (Demo)">In-Person / Local (Demo)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bookingSlot">Preferred Time Window</label>
+            <select id="bookingSlot" name="bookingSlot">
+              <option value="Weekdays • 4:00 PM – 5:00 PM">Weekdays • 4:00 PM – 5:00 PM</option>
+              <option value="Weekdays • 5:30 PM – 6:30 PM">Weekdays • 5:30 PM – 6:30 PM</option>
+              <option value="Saturday • 10:00 AM – 11:00 AM">Saturday • 10:00 AM – 11:00 AM</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="bookingRecording">Session Recording / Recap Option</label>
+            <select id="bookingRecording" name="bookingRecording">
+              <option value="Standard live session (no recording)">Standard live session (no recording)</option>
+              <option value="Request online recording (parent permission)">Request online recording (parent permission)</option>
+              <option value="Request recap notes / approved recording">Request recap notes / approved recording</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bookingGoal">Student Focus / Goal (Keep brief)</label>
+          <input
+            type="text"
+            id="bookingGoal"
+            name="bookingGoal"
+            placeholder="Example: Building confidence in fractions and steady weekly study habits"
+          />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Confirm Demo Booking Request</button>
+          <span class="hint">Demo only: no charge or real calendar invite is sent.</span>
+        </div>
+
+        <div id="bookingConfirmation" class="status-box" role="status" aria-live="polite" hidden></div>
+      </form>
     </section>
 
-    <!-- Early Interest / Demo Form -->
-    <section id="join" class="section">
-      <div class="container form-wrap">
-        <h2>Early Interest &amp; Role-Model / Teacher Pitch Preview</h2>
-        <p class="muted">
-          Demo form for walking stakeholders through how a mentor, teacher, or parent expresses interest.
-        </p>
+    <section id="pitch" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Role-Model &amp; Teacher Pitch Preview</h2>
+          <p class="muted">Share up to 5 sentences on why you love teaching, how you help kids succeed, and optional video/recording support.</p>
+        </div>
+      </div>
 
-        <form id="demo-form" class="card form-card">
+      <form id="pitchForm" class="card-form" novalidate>
+        <div class="form-grid">
           <div class="field">
-            <label for="role-type">I am exploring as a...</label>
-            <select id="role-type" name="roleType">
-              <option value="Mentor">Potential Role Model / Mentor</option>
-              <option value="Teacher">Independent Homeschool / Online Teacher</option>
-              <option value="Parent">Parent or Guardian</option>
+            <label for="pitchName">Display Name</label>
+            <input type="text" id="pitchName" name="pitchName" placeholder="Example: Jordan M. or Ms. Elena V." required />
+          </div>
+
+          <div class="field">
+            <label for="pitchRoleType">Role Type</label>
+            <select id="pitchRoleType" name="pitchRoleType">
+              <option value="Role Model / Mentor">Role Model / Mentor</option>
+              <option value="Independent Teacher (Homeschool &amp; Online)">Independent Teacher (Homeschool &amp; Online)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="pitchWhy">Why I Love Teaching / Mentoring (Max 5 sentences)</label>
+            <span id="sentenceCounter" class="counter-pill">0 / 5 sentences</span>
+          </div>
+          <textarea
+            id="pitchWhy"
+            name="pitchWhy"
+            rows="4"
+            placeholder="Write up to 5 clear sentences about why you love helping students learn without oversharing personal details."
+            required
+          ></textarea>
+          <p id="sentenceWarning" class="warning-text" hidden>
+            You have entered more than 5 sentences. Trim to 5 sentences or fewer to keep the profile concise.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="pitchSuccess">How I Help Students Succeed (Separate points with commas)</label>
+          <input
+            type="text"
+            id="pitchSuccess"
+            name="pitchSuccess"
+            placeholder="Example: Break big topics into small steps, Check understanding out loud, Build weekly routine"
+          />
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="pitchRecording">Offer Recordings / Recaps?</label>
+            <select id="pitchRecording" name="pitchRecording">
+              <option value="Online recordings available (with family consent)">Online recordings available (with family consent)</option>
+              <option value="Approved recordings &amp; session recaps on request">Approved recordings &amp; session recaps on request</option>
+              <option value="Written session recap notes only (no video recording)">Written session recap notes only (no video recording)</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="name">First Name</label>
-            <input id="name" name="name" type="text" placeholder="e.g., Alex" required />
+            <label for="pitchVideoUrl">Optional Profile Intro Video URL (YouTube / MP4 demo link)</label>
+            <input
+              type="url"
+              id="pitchVideoUrl"
+              name="pitchVideoUrl"
+              placeholder="Optional: https://www.youtube.com/watch?v=..."
+            />
           </div>
+        </div>
 
-          <div class="field">
-            <label for="pitch">Why would you be a good role model or teacher (or what is your child looking for)?</label>
-            <textarea
-              id="pitch"
-              name="pitch"
-              rows="4"
-              placeholder="Share skills, teaching approach, behavior/effort standards, or what you value..."
-              required
-            ></textarea>
-          </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Preview Profile Card</button>
+        </div>
 
-          <button type="submit" class="btn btn-primary">Save Demo Preview</button>
-          <p id="form-status" class="status-msg" aria-live="polite"></p>
-        </form>
-      </div>
+        <div id="pitchPreviewOutput" class="status-box" role="status" aria-live="polite" hidden></div>
+      </form>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <p>MentorBridge Base Concept • Built for early feedback and iteration</p>
-      <p class="muted">Demo placeholder data only—no live payments or background checks active.</p>
-    </div>
-  </footer>
+  <script src="script.js"></script>
 </body>
 </html>
