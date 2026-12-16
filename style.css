@@ -561,3 +561,22 @@ input[type="file"] {
   font-size: 0.9rem;
   color: var(--text);
 }
+
+.sub-section-title {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+}
+
+.demo-privacy-note {
+  margin-bottom: 14px;
+  font-size: 0.88rem;
+}
+
+.verification-summary-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.verification-summary-list li + li {
+  margin-top: 4px;
+}

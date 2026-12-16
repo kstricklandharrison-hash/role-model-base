@@ -133,4 +133,286 @@
             <select id="bookingRecording" name="bookingRecording">
               <option value="Standard live session (no recording)">Standard live session (no recording)</option>
               <option value="Request online recording (parent permission)">Request online recording (parent permission)</option>
-              <option value="Request recap notes / approved recording">Request recap
+              <option value="Request recap notes / approved recording">Request recap notes / approved recording</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bookingGoal">Student Focus / Goal (Keep brief)</label>
+          <input
+            type="text"
+            id="bookingGoal"
+            name="bookingGoal"
+            placeholder="Example: Building confidence in fractions and steady weekly study habits"
+          />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Confirm Demo Booking Request</button>
+          <span class="hint">Demo only: no charge or real calendar invite is sent.</span>
+        </div>
+
+        <div id="bookingConfirmation" class="status-box" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+
+    <section id="teacherAccount" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Teacher Demo Sign In &amp; Sign Up</h2>
+          <p class="muted">Create or sign into a teacher demo account, customize accent color, add a professional photo and optional banner, select grades and specialties, or use the default page.</p>
+        </div>
+        <button type="button" id="useDefaultTeacherPageBtn" class="btn">Use Default Page</button>
+      </div>
+
+      <div class="card-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="teacherAuthMode">Demo Action</label>
+            <select id="teacherAuthMode" name="teacherAuthMode">
+              <option value="signin">Teacher Sign In (Demo)</option>
+              <option value="signup">Teacher Sign Up (Demo)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="teacherAccountName">Teacher Display Name</label>
+            <input type="text" id="teacherAccountName" name="teacherAccountName" placeholder="Example: Ms. Elena V. or Mr. Marcus H." />
+          </div>
+
+          <div class="field">
+            <label for="teacherSubjectFocus">Teaching Focus / Subjects</label>
+            <input type="text" id="teacherSubjectFocus" name="teacherSubjectFocus" placeholder="Example: Independent Online Teacher • Writing & Foundations" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="teacherAuthSubmitBtn" class="btn btn-primary">Open Teacher Account</button>
+          <button type="button" id="teacherSignOutBtn" class="btn">Sign Out</button>
+          <span class="hint">Demo only—saved locally in your browser with no real password or external login.</span>
+        </div>
+
+        <hr class="teacher-divider" />
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="teacherAccentSelect">Page Accent Color</label>
+            <select id="teacherAccentSelect" name="teacherAccentSelect">
+              <option value="#1d4ed8">Default MentorBridge Blue (#1d4ed8)</option>
+              <option value="#0f766e">Calm Teal (#0f766e)</option>
+              <option value="#4338ca">Indigo (#4338ca)</option>
+              <option value="#334155">Classic Slate (#334155)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="teacherPhotoInput">Profile Picture (Must be professional)</label>
+            <input type="file" id="teacherPhotoInput" name="teacherPhotoInput" accept="image/*" />
+            <span class="hint professional-note">Required standard: Must be a clear, respectful, professional photo or headshot.</span>
+          </div>
+
+          <div class="field">
+            <label for="teacherBannerInput">Optional Banner Image</label>
+            <input type="file" id="teacherBannerInput" name="teacherBannerInput" accept="image/*" />
+            <span class="hint">Optional—leave empty to keep the clean default layout without a banner.</span>
+          </div>
+        </div>
+
+        <div class="teacher-scope-grid">
+          <fieldset class="field scope-fieldset">
+            <legend>Grade Levels Taught</legend>
+            <div class="checkbox-row">
+              <label class="check-chip">
+                <input type="checkbox" class="teacher-grade-checkbox" value="K–2" />
+                <span>K–2</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" class="teacher-grade-checkbox" value="3–5" />
+                <span>3–5</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" class="teacher-grade-checkbox" value="6–8" />
+                <span>6–8</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" class="teacher-grade-checkbox" value="9–12" />
+                <span>9–12</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field scope-fieldset">
+            <legend>Subject Specialty Tags</legend>
+            <div id="subjectTagSelector" class="tag-selector" role="group" aria-label="Subject specialty tags">
+              <button type="button" class="specialty-tag-btn" data-specialty="Math &amp; Problem Solving">Math &amp; Problem Solving</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="Reading Confidence">Reading Confidence</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="Writing &amp; Foundations">Writing &amp; Foundations</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="STEM &amp; Science">STEM &amp; Science</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="Study Habits &amp; Routines">Study Habits &amp; Routines</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="Homeschool Support">Homeschool Support</button>
+            </div>
+            <div class="custom-tag-row">
+              <input
+                type="text"
+                id="customSpecialtyInput"
+                placeholder="Add a custom specialty tag (e.g., Executive Functioning)"
+              />
+              <button type="button" id="addCustomSpecialtyBtn" class="btn">Add Tag</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <article id="teacherAccountView" class="teacher-account-card" aria-live="polite">
+          <div id="teacherBannerPreview" class="teacher-banner-preview" hidden></div>
+          <div class="teacher-account-body">
+            <div class="teacher-profile-row">
+              <img id="teacherAvatarPreview" class="teacher-avatar-preview" alt="Teacher professional profile photo" hidden />
+              <div>
+                <span class="badge" id="teacherSessionBadge">Default Page Mode</span>
+                <h3 id="teacherViewName">Default Teacher Page</h3>
+                <p class="muted" id="teacherViewFocus">Standard MentorBridge layout • No custom banner</p>
+              </div>
+            </div>
+            <p class="muted" id="teacherViewSummary">
+              Sign in or sign up above to preview a personalized teacher account, or keep using the default page as-is.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pitch" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Join / Pitch: Profile, ID, Credentials &amp; Background Check (Demo)</h2>
+          <p class="muted">Share up to 5 sentences on why you love teaching, attach demo ID and credential files, and enter background check details for review.</p>
+        </div>
+      </div>
+
+      <form id="pitchForm" class="card-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="pitchName">Public Display Name</label>
+            <input type="text" id="pitchName" name="pitchName" placeholder="Example: Jordan M. or Ms. Elena V." required />
+          </div>
+
+          <div class="field">
+            <label for="pitchRoleType">Role Type</label>
+            <select id="pitchRoleType" name="pitchRoleType">
+              <option value="Role Model / Mentor">Role Model / Mentor</option>
+              <option value="Independent Teacher (Homeschool &amp; Online)">Independent Teacher (Homeschool &amp; Online)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="pitchWhy">Why I Love Teaching / Mentoring (Max 5 sentences)</label>
+            <span id="sentenceCounter" class="counter-pill">0 / 5 sentences</span>
+          </div>
+          <textarea
+            id="pitchWhy"
+            name="pitchWhy"
+            rows="4"
+            placeholder="Write up to 5 clear sentences about why you love helping students learn without oversharing personal details."
+            required
+          ></textarea>
+          <p id="sentenceWarning" class="warning-text" hidden>
+            You have entered more than 5 sentences. Trim to 5 sentences or fewer to keep the profile concise.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="pitchSuccess">How I Help Students Succeed (Separate points with commas)</label>
+          <input
+            type="text"
+            id="pitchSuccess"
+            name="pitchSuccess"
+            placeholder="Example: Break big topics into small steps, Check understanding out loud, Build weekly routine"
+          />
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="pitchRecording">Offer Recordings / Recaps?</label>
+            <select id="pitchRecording" name="pitchRecording">
+              <option value="Online recordings available (with family consent)">Online recordings available (with family consent)</option>
+              <option value="Approved recordings &amp; session recaps on request">Approved recordings &amp; session recaps on request</option>
+              <option value="Written session recap notes only (no video recording)">Written session recap notes only (no video recording)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="pitchVideoUrl">Optional Profile Intro Video URL (YouTube / MP4 demo link)</label>
+            <input
+              type="url"
+              id="pitchVideoUrl"
+              name="pitchVideoUrl"
+              placeholder="Optional: https://www.youtube.com/watch?v=..."
+            />
+          </div>
+        </div>
+
+        <hr class="teacher-divider" />
+
+        <h3 class="sub-section-title">ID, Credentials &amp; Background Check Information (Demo)</h3>
+        <p class="muted demo-privacy-note">
+          Demo concept only: use sample files or placeholder details for testing. Do not submit real SSNs or sensitive ID numbers in this browser demo.
+        </p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="idUploadInput">Upload Photo / Government ID (PDF, JPG, PNG)</label>
+            <input type="file" id="idUploadInput" name="idUploadInput" accept=".pdf,.jpg,.jpeg,.png" />
+            <span class="hint" id="idFileStatus">No ID file selected yet</span>
+          </div>
+
+          <div class="field">
+            <label for="credentialsUploadInput">Upload Teaching / Mentoring Credentials (PDF, JPG, PNG)</label>
+            <input type="file" id="credentialsUploadInput" name="credentialsUploadInput" accept=".pdf,.jpg,.jpeg,.png" />
+            <span class="hint" id="credentialsFileStatus">No credentials file selected yet</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="bgLegalName">Full Legal Name (For Background Check)</label>
+            <input type="text" id="bgLegalName" name="bgLegalName" placeholder="Example: Elena Vance (Demo)" />
+          </div>
+
+          <div class="field">
+            <label for="bgJurisdiction">State / Region for Screening</label>
+            <input type="text" id="bgJurisdiction" name="bgJurisdiction" placeholder="Example: North Carolina / Online" />
+          </div>
+
+          <div class="field">
+            <label for="bgExperienceNote">Credentials &amp; Screening Notes</label>
+            <input
+              type="text"
+              id="bgExperienceNote"
+              name="bgExperienceNote"
+              placeholder="Example: Teaching license / CPR / prior youth mentoring notes"
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="check-chip">
+            <input type="checkbox" id="bgConsentCheckbox" name="bgConsentCheckbox" />
+            <span>I consent to a demo background check &amp; credential review workflow for MentorBridge onboarding.</span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Submit Demo Pitch &amp; Verification Packet</button>
+        </div>
+
+        <div id="pitchPreviewOutput" class="status-box" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

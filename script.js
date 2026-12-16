@@ -116,6 +116,15 @@ const sentenceCounter = document.getElementById("sentenceCounter");
 const sentenceWarning = document.getElementById("sentenceWarning");
 const pitchPreviewOutput = document.getElementById("pitchPreviewOutput");
 
+const idUploadInput = document.getElementById("idUploadInput");
+const credentialsUploadInput = document.getElementById("credentialsUploadInput");
+const idFileStatus = document.getElementById("idFileStatus");
+const credentialsFileStatus = document.getElementById("credentialsFileStatus");
+const bgLegalNameInput = document.getElementById("bgLegalName");
+const bgJurisdictionInput = document.getElementById("bgJurisdiction");
+const bgExperienceNoteInput = document.getElementById("bgExperienceNote");
+const bgConsentCheckbox = document.getElementById("bgConsentCheckbox");
+
 let activeFilter = "all";
 let selectedProfileId = profiles[0].id;
 
@@ -259,6 +268,13 @@ function updateSentenceCounter() {
   sentenceWarning.hidden = !overLimit;
 }
 
+function formatFileSummary(inputEl, fallbackText) {
+  const file = inputEl && inputEl.files && inputEl.files[0];
+  if (!file) return fallbackText;
+  const sizeKb = Math.max(1, Math.round(file.size / 1024));
+  return `${file.name} (${sizeKb} KB)`;
+}
+
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     filterButtons.forEach((b) => b.classList.remove("active"));
@@ -306,6 +322,21 @@ bookingForm.addEventListener("submit", (event) => {
 
 pitchWhy.addEventListener("input", updateSentenceCounter);
 
+if (idUploadInput && idFileStatus) {
+  idUploadInput.addEventListener("change", () => {
+    idFileStatus.textContent = `Selected: ${formatFileSummary(idUploadInput, "No ID file selected yet")}`;
+  });
+}
+
+if (credentialsUploadInput && credentialsFileStatus) {
+  credentialsUploadInput.addEventListener("change", () => {
+    credentialsFileStatus.textContent = `Selected: ${formatFileSummary(
+      credentialsUploadInput,
+      "No credentials file selected yet"
+    )}`;
+  });
+}
+
 pitchForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -327,15 +358,30 @@ pitchForm.addEventListener("submit", (event) => {
     return;
   }
 
+  const idSummary = formatFileSummary(idUploadInput, "Not uploaded (demo optional)");
+  const credsSummary = formatFileSummary(credentialsUploadInput, "Not uploaded (demo optional)");
+  const legalName = (bgLegalNameInput && bgLegalNameInput.value.trim()) || "Not provided in demo";
+  const jurisdiction = (bgJurisdictionInput && bgJurisdictionInput.value.trim()) || "Not specified";
+  const expNote = (bgExperienceNoteInput && bgExperienceNoteInput.value.trim()) || "None entered";
+  const consented = Boolean(bgConsentCheckbox && bgConsentCheckbox.checked);
+
   pitchPreviewOutput.hidden = false;
   pitchPreviewOutput.innerHTML = `
-    <strong>Preview for ${name}</strong> (${roleType} • ${sentenceCount}/${MAX_SENTENCES} sentences)<br />
+    <strong>Demo Pitch &amp; Verification Packet for ${name}</strong> (${roleType} • ${sentenceCount}/${MAX_SENTENCES} sentences)<br />
     <p style="margin: 8px 0;">${whyText}</p>
-    <div><strong>How I Help Students Succeed:</strong> ${
-      successItems.length ? successItems.join(" • ") : "Structured steps & check-ins"
-    }</div>
-    <div><strong>Recordings / Recaps:</strong> ${recordingChoice}</div>
-    <div><strong>Profile Video:</strong> ${videoUrl ? videoUrl : "None added (optional)"}</div>
+    <ul class="verification-summary-list">
+      <li><strong>How I Help Students Succeed:</strong> ${
+        successItems.length ? successItems.join(" • ") : "Structured steps & check-ins"
+      }</li>
+      <li><strong>Recordings / Recaps:</strong> ${recordingChoice}</li>
+      <li><strong>Profile Video:</strong> ${videoUrl ? videoUrl : "None added (optional)"}</li>
+      <li><strong>ID File (Demo):</strong> ${idSummary}</li>
+      <li><strong>Credentials File (Demo):</strong> ${credsSummary}</li>
+      <li><strong>Background Check Info (Demo):</strong> Legal name: ${legalName} • Jurisdiction: ${jurisdiction} • Notes: ${expNote}</li>
+      <li><strong>Background Check Consent:</strong> ${
+        consented ? "Consent checked (Demo pending review)" : "Consent not checked yet"
+      }</li>
+    </ul>
   `;
 });
 
