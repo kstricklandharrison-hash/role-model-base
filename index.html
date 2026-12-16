@@ -14,6 +14,7 @@
         <a href="#profiles">Role Models</a>
         <a href="#teachers">Independent Teachers</a>
         <a href="#booking">Book Session</a>
+        <a href="#teacherAccount">Teacher Account</a>
         <a href="#pitch">Join / Pitch</a>
       </nav>
     </div>
@@ -65,7 +66,7 @@
         <div>
           <span class="badge" id="detailStatus">Profile Preview</span>
           <h2 id="detailName">Select a Role Model or Teacher</h2>
-          <p id="detailRole" class="muted">Click "Preview Profile" or "Book With" on any card above.</p>
+          <p id="detailRole" class="muted">Click "Preview Profile" or "Book Session" on any card above.</p>
         </div>
         <button type="button" id="jumpToBookingBtn" class="btn btn-primary">Book This Person</button>
       </div>
@@ -132,111 +133,4 @@
             <select id="bookingRecording" name="bookingRecording">
               <option value="Standard live session (no recording)">Standard live session (no recording)</option>
               <option value="Request online recording (parent permission)">Request online recording (parent permission)</option>
-              <option value="Request recap notes / approved recording">Request recap notes / approved recording</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="bookingGoal">Student Focus / Goal (Keep brief)</label>
-          <input
-            type="text"
-            id="bookingGoal"
-            name="bookingGoal"
-            placeholder="Example: Building confidence in fractions and steady weekly study habits"
-          />
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Confirm Demo Booking Request</button>
-          <span class="hint">Demo only: no charge or real calendar invite is sent.</span>
-        </div>
-
-        <div id="bookingConfirmation" class="status-box" role="status" aria-live="polite" hidden></div>
-      </form>
-    </section>
-
-    <section id="pitch" class="section">
-      <div class="section-head">
-        <div>
-          <h2>Role-Model &amp; Teacher Pitch Preview</h2>
-          <p class="muted">Share up to 5 sentences on why you love teaching, how you help kids succeed, and optional video/recording support.</p>
-        </div>
-      </div>
-
-      <form id="pitchForm" class="card-form" novalidate>
-        <div class="form-grid">
-          <div class="field">
-            <label for="pitchName">Display Name</label>
-            <input type="text" id="pitchName" name="pitchName" placeholder="Example: Jordan M. or Ms. Elena V." required />
-          </div>
-
-          <div class="field">
-            <label for="pitchRoleType">Role Type</label>
-            <select id="pitchRoleType" name="pitchRoleType">
-              <option value="Role Model / Mentor">Role Model / Mentor</option>
-              <option value="Independent Teacher (Homeschool &amp; Online)">Independent Teacher (Homeschool &amp; Online)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <div class="label-row">
-            <label for="pitchWhy">Why I Love Teaching / Mentoring (Max 5 sentences)</label>
-            <span id="sentenceCounter" class="counter-pill">0 / 5 sentences</span>
-          </div>
-          <textarea
-            id="pitchWhy"
-            name="pitchWhy"
-            rows="4"
-            placeholder="Write up to 5 clear sentences about why you love helping students learn without oversharing personal details."
-            required
-          ></textarea>
-          <p id="sentenceWarning" class="warning-text" hidden>
-            You have entered more than 5 sentences. Trim to 5 sentences or fewer to keep the profile concise.
-          </p>
-        </div>
-
-        <div class="field">
-          <label for="pitchSuccess">How I Help Students Succeed (Separate points with commas)</label>
-          <input
-            type="text"
-            id="pitchSuccess"
-            name="pitchSuccess"
-            placeholder="Example: Break big topics into small steps, Check understanding out loud, Build weekly routine"
-          />
-        </div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="pitchRecording">Offer Recordings / Recaps?</label>
-            <select id="pitchRecording" name="pitchRecording">
-              <option value="Online recordings available (with family consent)">Online recordings available (with family consent)</option>
-              <option value="Approved recordings &amp; session recaps on request">Approved recordings &amp; session recaps on request</option>
-              <option value="Written session recap notes only (no video recording)">Written session recap notes only (no video recording)</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="pitchVideoUrl">Optional Profile Intro Video URL (YouTube / MP4 demo link)</label>
-            <input
-              type="url"
-              id="pitchVideoUrl"
-              name="pitchVideoUrl"
-              placeholder="Optional: https://www.youtube.com/watch?v=..."
-            />
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Preview Profile Card</button>
-        </div>
-
-        <div id="pitchPreviewOutput" class="status-box" role="status" aria-live="polite" hidden></div>
-      </form>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
-</body>
-</html>
+              <option value="Request recap notes / approved recording">Request recap

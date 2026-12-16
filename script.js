@@ -59,7 +59,7 @@ const profiles = [
     status: "Verified",
     headline: "Independent Homeschool & Online Teacher • Writing & Foundations",
     whyLoveTeaching:
-      "Teaching independently lets me tailor explanations to how an individual child actually thinks. I love watching structured sentences and clear reasoning click into place. Patienctly guiding students through rough drafts builds lasting pride in their work. Clear routines remove guesswork for both students and parents.",
+      "Teaching independently lets me tailor explanations to how an individual child actually thinks. I love watching structured sentences and clear reasoning click into place. Patiently guiding students through rough drafts builds lasting pride in their work. Clear routines remove guesswork for both students and parents.",
     howHelpSucceed: [
       "Uses step-by-step checklists from outline to final draft",
       "Checks understanding with quick warm-ups at the start of class",
@@ -339,7 +339,301 @@ pitchForm.addEventListener("submit", (event) => {
   `;
 });
 
+/* Teacher Demo Sign In / Sign Up, Customization, Grades & Specialties */
+const TEACHER_STORAGE_KEY = "mentorbridge_teacher_demo_v2";
+const TEACHER_DEFAULT_ACCENT = "#1d4ed8";
+
+const defaultTeacherAccount = {
+  signedIn: false,
+  mode: "signin",
+  name: "Default Teacher Page",
+  focus: "Standard MentorBridge layout • No custom banner",
+  accent: TEACHER_DEFAULT_ACCENT,
+  avatarDataUrl: "",
+  bannerDataUrl: "",
+  grades: [],
+  specialties: []
+};
+
+function loadTeacherAccount() {
+  try {
+    const raw = localStorage.getItem(TEACHER_STORAGE_KEY);
+    if (!raw) return { ...defaultTeacherAccount, grades: [], specialties: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      ...defaultTeacherAccount,
+      ...parsed,
+      grades: Array.isArray(parsed.grades) ? parsed.grades : [],
+      specialties: Array.isArray(parsed.specialties) ? parsed.specialties : []
+    };
+  } catch {
+    return { ...defaultTeacherAccount, grades: [], specialties: [] };
+  }
+}
+
+let teacherAccount = loadTeacherAccount();
+
+const teacherAuthModeEl = document.getElementById("teacherAuthMode");
+const teacherAccountNameEl = document.getElementById("teacherAccountName");
+const teacherSubjectFocusEl = document.getElementById("teacherSubjectFocus");
+const teacherAuthSubmitBtn = document.getElementById("teacherAuthSubmitBtn");
+const teacherSignOutBtn = document.getElementById("teacherSignOutBtn");
+const useDefaultTeacherPageBtn = document.getElementById("useDefaultTeacherPageBtn");
+const teacherAccentSelectEl = document.getElementById("teacherAccentSelect");
+const teacherPhotoInputEl = document.getElementById("teacherPhotoInput");
+const teacherBannerInputEl = document.getElementById("teacherBannerInput");
+const teacherBannerPreviewEl = document.getElementById("teacherBannerPreview");
+const teacherAvatarPreviewEl = document.getElementById("teacherAvatarPreview");
+const teacherSessionBadgeEl = document.getElementById("teacherSessionBadge");
+const teacherViewNameEl = document.getElementById("teacherViewName");
+const teacherViewFocusEl = document.getElementById("teacherViewFocus");
+const teacherViewSummaryEl = document.getElementById("teacherViewSummary");
+const gradeCheckboxes = document.querySelectorAll(".teacher-grade-checkbox");
+const subjectTagSelectorEl = document.getElementById("subjectTagSelector");
+const customSpecialtyInputEl = document.getElementById("customSpecialtyInput");
+const addCustomSpecialtyBtnEl = document.getElementById("addCustomSpecialtyBtn");
+
+function saveTeacherAccount() {
+  try {
+    localStorage.setItem(TEACHER_STORAGE_KEY, JSON.stringify(teacherAccount));
+  } catch {
+    // Ignore storage quota errors if a large image file is selected
+  }
+}
+
+function ensureSpecialtyButton(label) {
+  if (!subjectTagSelectorEl) return null;
+  const existing = Array.from(subjectTagSelectorEl.querySelectorAll(".specialty-tag-btn")).find(
+    (btn) => btn.dataset.specialty === label
+  );
+  if (existing) return existing;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "specialty-tag-btn";
+  btn.dataset.specialty = label;
+  btn.textContent = label;
+  subjectTagSelectorEl.appendChild(btn);
+  return btn;
+}
+
+function syncGradesAndSpecialtiesUI() {
+  const gradeSet = new Set(teacherAccount.grades || []);
+  gradeCheckboxes.forEach((cb) => {
+    cb.checked = gradeSet.has(cb.value);
+  });
+
+  (teacherAccount.specialties || []).forEach((tag) => ensureSpecialtyButton(tag));
+
+  const specialtySet = new Set(teacherAccount.specialties || []);
+  if (subjectTagSelectorEl) {
+    subjectTagSelectorEl.querySelectorAll(".specialty-tag-btn").forEach((btn) => {
+      btn.classList.toggle("active", specialtySet.has(btn.dataset.specialty));
+    });
+  }
+}
+
+function renderTeacherAccountView() {
+  const accent = teacherAccount.accent || TEACHER_DEFAULT_ACCENT;
+  document.documentElement.style.setProperty("--accent", accent);
+  document.documentElement.style.setProperty("--accent-hover", accent);
+
+  if (teacherAccentSelectEl) teacherAccentSelectEl.value = accent;
+  if (teacherAuthModeEl) teacherAuthModeEl.value = teacherAccount.mode || "signin";
+
+  syncGradesAndSpecialtiesUI();
+
+  if (teacherSessionBadgeEl) {
+    teacherSessionBadgeEl.textContent = teacherAccount.signedIn
+      ? teacherAccount.mode === "signup"
+        ? "New Teacher Demo Account"
+        : "Signed-In Teacher Demo"
+      : "Default Page Mode";
+  }
+
+  if (teacherViewNameEl) {
+    teacherViewNameEl.textContent = teacherAccount.name || defaultTeacherAccount.name;
+  }
+
+  if (teacherViewFocusEl) {
+    teacherViewFocusEl.textContent =
+      teacherAccount.focus || defaultTeacherAccount.focus;
+  }
+
+  if (teacherViewSummaryEl) {
+    const photoStatus = teacherAccount.avatarDataUrl
+      ? "Professional profile photo added"
+      : "No custom photo (default look)";
+    const bannerStatus = teacherAccount.bannerDataUrl
+      ? "Optional banner active"
+      : "No banner (default clean layout)";
+    const gradesText =
+      teacherAccount.grades && teacherAccount.grades.length
+        ? `Grades: ${teacherAccount.grades.join(", ")}`
+        : "Grades: All / Not specified";
+    const specialtiesText =
+      teacherAccount.specialties && teacherAccount.specialties.length
+        ? `Specialties: ${teacherAccount.specialties.join(" • ")}`
+        : "Specialties: Default teaching overview";
+
+    teacherViewSummaryEl.innerHTML = `
+      <span>Accent: ${accent} • ${photoStatus} • ${bannerStatus}.</span><br />
+      <span class="teacher-scope-meta">${gradesText} | ${specialtiesText}</span>
+    `;
+  }
+
+  if (teacherAvatarPreviewEl) {
+    if (teacherAccount.avatarDataUrl) {
+      teacherAvatarPreviewEl.src = teacherAccount.avatarDataUrl;
+      teacherAvatarPreviewEl.hidden = false;
+    } else {
+      teacherAvatarPreviewEl.removeAttribute("src");
+      teacherAvatarPreviewEl.hidden = true;
+    }
+  }
+
+  if (teacherBannerPreviewEl) {
+    if (teacherAccount.bannerDataUrl) {
+      teacherBannerPreviewEl.style.backgroundImage = `url("${teacherAccount.bannerDataUrl}")`;
+      teacherBannerPreviewEl.hidden = false;
+    } else {
+      teacherBannerPreviewEl.style.backgroundImage = "";
+      teacherBannerPreviewEl.hidden = true;
+    }
+  }
+}
+
+function readTeacherImage(file, callback) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    if (typeof reader.result === "string") {
+      callback(reader.result);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+if (teacherAuthSubmitBtn) {
+  teacherAuthSubmitBtn.addEventListener("click", () => {
+    const mode = teacherAuthModeEl ? teacherAuthModeEl.value : "signin";
+    const typedName = teacherAccountNameEl ? teacherAccountNameEl.value.trim() : "";
+    const typedFocus = teacherSubjectFocusEl ? teacherSubjectFocusEl.value.trim() : "";
+
+    teacherAccount.signedIn = true;
+    teacherAccount.mode = mode;
+    teacherAccount.name = typedName || "Ms. Elena V. (Demo Teacher)";
+    teacherAccount.focus =
+      typedFocus || "Independent Homeschool & Online Teacher • Structured Student Support";
+
+    const pitchNameInput = document.getElementById("pitchName");
+    if (pitchNameInput && !pitchNameInput.value.trim()) {
+      pitchNameInput.value = teacherAccount.name;
+    }
+
+    saveTeacherAccount();
+    renderTeacherAccountView();
+  });
+}
+
+if (teacherSignOutBtn) {
+  teacherSignOutBtn.addEventListener("click", () => {
+    teacherAccount.signedIn = false;
+    saveTeacherAccount();
+    renderTeacherAccountView();
+  });
+}
+
+if (useDefaultTeacherPageBtn) {
+  useDefaultTeacherPageBtn.addEventListener("click", () => {
+    teacherAccount = {
+      ...defaultTeacherAccount,
+      grades: [],
+      specialties: []
+    };
+    if (teacherAccountNameEl) teacherAccountNameEl.value = "";
+    if (teacherSubjectFocusEl) teacherSubjectFocusEl.value = "";
+    if (customSpecialtyInputEl) customSpecialtyInputEl.value = "";
+    if (teacherPhotoInputEl) teacherPhotoInputEl.value = "";
+    if (teacherBannerInputEl) teacherBannerInputEl.value = "";
+    saveTeacherAccount();
+    renderTeacherAccountView();
+  });
+}
+
+if (teacherAccentSelectEl) {
+  teacherAccentSelectEl.addEventListener("change", () => {
+    teacherAccount.accent = teacherAccentSelectEl.value || TEACHER_DEFAULT_ACCENT;
+    saveTeacherAccount();
+    renderTeacherAccountView();
+  });
+}
+
+if (teacherPhotoInputEl) {
+  teacherPhotoInputEl.addEventListener("change", () => {
+    const file = teacherPhotoInputEl.files && teacherPhotoInputEl.files[0];
+    readTeacherImage(file, (dataUrl) => {
+      teacherAccount.avatarDataUrl = dataUrl;
+      saveTeacherAccount();
+      renderTeacherAccountView();
+    });
+  });
+}
+
+if (teacherBannerInputEl) {
+  teacherBannerInputEl.addEventListener("change", () => {
+    const file = teacherBannerInputEl.files && teacherBannerInputEl.files[0];
+    readTeacherImage(file, (dataUrl) => {
+      teacherAccount.bannerDataUrl = dataUrl;
+      saveTeacherAccount();
+      renderTeacherAccountView();
+    });
+  });
+}
+
+gradeCheckboxes.forEach((cb) => {
+  cb.addEventListener("change", () => {
+    teacherAccount.grades = Array.from(gradeCheckboxes)
+      .filter((item) => item.checked)
+      .map((item) => item.value);
+    saveTeacherAccount();
+    renderTeacherAccountView();
+  });
+});
+
+if (subjectTagSelectorEl) {
+  subjectTagSelectorEl.addEventListener("click", (event) => {
+    const btn = event.target.closest(".specialty-tag-btn");
+    if (!btn) return;
+    const tag = btn.dataset.specialty;
+    const current = new Set(teacherAccount.specialties || []);
+    if (current.has(tag)) {
+      current.delete(tag);
+    } else {
+      current.add(tag);
+    }
+    teacherAccount.specialties = Array.from(current);
+    saveTeacherAccount();
+    renderTeacherAccountView();
+  });
+}
+
+if (addCustomSpecialtyBtnEl && customSpecialtyInputEl) {
+  addCustomSpecialtyBtnEl.addEventListener("click", () => {
+    const tag = customSpecialtyInputEl.value.trim();
+    if (!tag) return;
+    ensureSpecialtyButton(tag);
+    const current = new Set(teacherAccount.specialties || []);
+    current.add(tag);
+    teacherAccount.specialties = Array.from(current);
+    customSpecialtyInputEl.value = "";
+    saveTeacherAccount();
+    renderTeacherAccountView();
+  });
+}
+
 renderCards();
 renderProfileDetail(selectedProfileId, false);
 populateBookingDropdown();
+renderTeacherAccountView();
 updateSentenceCounter();
