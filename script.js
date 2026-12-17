@@ -125,6 +125,8 @@ const bgDobInput = document.getElementById("bgDob");
 const bgJurisdictionInput = document.getElementById("bgJurisdiction");
 const bgAddressHistoryInput = document.getElementById("bgAddressHistory");
 const bgExperienceNoteInput = document.getElementById("bgExperienceNote");
+const bgScreeningDocsInput = document.getElementById("bgScreeningDocsInput");
+const bgScreeningDocsStatus = document.getElementById("bgScreeningDocsStatus");
 const bgConsentDocInput = document.getElementById("bgConsentDocInput");
 const bgFingerprintDocInput = document.getElementById("bgFingerprintDocInput");
 const bgAdditionalDocsInput = document.getElementById("bgAdditionalDocsInput");
@@ -180,6 +182,7 @@ let idCapturedSummary = "";
 let credStream = null;
 let credCapturedSummary = "";
 
+let sampleScreeningDocsSummary = "";
 let sampleBgDocsSummary = null;
 
 function stopStream(streamRef) {
@@ -351,12 +354,33 @@ function formatFileSummary(inputEl, fallbackText) {
   return `${file.name} (${sizeKb} KB)`;
 }
 
-function formatMultiFileSummary(inputEl, fallbackText) {
+function formatFilesList(inputEl, fallbackText) {
   const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
-  if (!files.length) return fallbackText;
+  if (files.length === 0) return fallbackText;
+
   return files
-    .map((file) => `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`)
+    .map((file) => {
+      const kb = Math.max(1, Math.round(file.size / 1024));
+      return `${file.name} (${kb} KB)`;
+    })
     .join(", ");
+}
+
+function getScreeningDocsSummary() {
+  const hasRealFiles = Boolean(
+    bgScreeningDocsInput && bgScreeningDocsInput.files && bgScreeningDocsInput.files.length
+  );
+  if (hasRealFiles) {
+    const count = bgScreeningDocsInput.files.length;
+    return `${count} file(s): ${formatFilesList(
+      bgScreeningDocsInput,
+      "None uploaded (demo)"
+    )}`;
+  }
+  if (sampleScreeningDocsSummary) {
+    return sampleScreeningDocsSummary;
+  }
+  return "None uploaded (demo)";
 }
 
 function getBackgroundDocsSummary() {
@@ -369,7 +393,7 @@ function getBackgroundDocsSummary() {
     return {
       consentDoc: formatFileSummary(bgConsentDocInput, "Not uploaded (demo)"),
       fingerprintDoc: formatFileSummary(bgFingerprintDocInput, "Not uploaded (demo)"),
-      extraDocs: formatMultiFileSummary(bgAdditionalDocsInput, "Not uploaded (demo)")
+      extraDocs: formatFilesList(bgAdditionalDocsInput, "Not uploaded (demo)")
     };
   }
 
@@ -435,6 +459,7 @@ function renderPitchVerificationPacket({ idLabel, credsLabel } = {}) {
 
   const finalIdLabel = idLabel || getActiveIdSummary();
   const finalCredsLabel = credsLabel || getActiveCredentialsSummary();
+  const screeningDocsText = getScreeningDocsSummary();
   const bgDocs = getBackgroundDocsSummary();
   const videoLine = getCurrentVideoSummary();
   const legalName = (bgLegalNameInput && bgLegalNameInput.value.trim()) || "Not provided in demo";
@@ -458,6 +483,7 @@ function renderPitchVerificationPacket({ idLabel, credsLabel } = {}) {
       <li><strong>Profile Video:</strong> ${videoLine}</li>
       <li><strong>ID File (Demo):</strong> ${finalIdLabel}</li>
       <li><strong>Credentials Document (Demo):</strong> ${finalCredsLabel}</li>
+      <li><strong>Credentials &amp; Screening Notes Files (Demo):</strong> ${screeningDocsText}</li>
       <li><strong>Background Check Docs (SSN Not Required • Demo):</strong> Consent form: ${bgDocs.consentDoc} • Fingerprint/Clearance receipt: ${bgDocs.fingerprintDoc} • Additional docs: ${bgDocs.extraDocs}</li>
       <li><strong>Background Check Info (SSN Not Required • Demo — Not Saved):</strong> Legal name: ${legalName} • DOB: ${dobValue} • State/Region: ${jurisdiction} • Address/History: ${addressHistory} • Notes: ${expNote}</li>
       <li><strong>Background Check Consent:</strong> ${
@@ -709,6 +735,19 @@ if (credentialsUploadInput && credentialsFileStatus) {
   });
 }
 
+if (bgScreeningDocsInput && bgScreeningDocsStatus) {
+  bgScreeningDocsInput.addEventListener("change", () => {
+    sampleScreeningDocsSummary = "";
+    const count = bgScreeningDocsInput.files ? bgScreeningDocsInput.files.length : 0;
+    const summary = formatFilesList(
+      bgScreeningDocsInput,
+      "No screening or credential notes documents uploaded yet"
+    );
+    bgScreeningDocsStatus.textContent =
+      count > 0 ? `${count} file(s) selected: ${summary}` : summary;
+  });
+}
+
 if (bgConsentDocInput && bgConsentDocStatus) {
   bgConsentDocInput.addEventListener("change", () => {
     sampleBgDocsSummary = null;
@@ -732,7 +771,7 @@ if (bgFingerprintDocInput && bgFingerprintDocStatus) {
 if (bgAdditionalDocsInput && bgAdditionalDocsStatus) {
   bgAdditionalDocsInput.addEventListener("change", () => {
     sampleBgDocsSummary = null;
-    bgAdditionalDocsStatus.textContent = `Selected: ${formatMultiFileSummary(
+    bgAdditionalDocsStatus.textContent = `Selected: ${formatFilesList(
       bgAdditionalDocsInput,
       "No extra background documents uploaded yet"
     )}`;
@@ -923,12 +962,15 @@ if (fillVerificationSampleBtn) {
 
     if (idUploadInput) idUploadInput.value = "";
     if (credentialsUploadInput) credentialsUploadInput.value = "";
+    if (bgScreeningDocsInput) bgScreeningDocsInput.value = "";
     if (bgConsentDocInput) bgConsentDocInput.value = "";
     if (bgFingerprintDocInput) bgFingerprintDocInput.value = "";
     if (bgAdditionalDocsInput) bgAdditionalDocsInput.value = "";
 
     const sampleIdLabel = "sample-photo-id-demo.jpg (148 KB • Demo placeholder)";
     const sampleCredsLabel = "sample-teaching-credential-demo.pdf (312 KB • Demo placeholder)";
+    sampleScreeningDocsSummary =
+      "2 file(s): demo-credential-notes.pdf (84 KB), demo-screening-checklist.docx (62 KB)";
     sampleBgDocsSummary = {
       consentDoc: "demo-screening-consent-form.pdf (114 KB • Demo placeholder)",
       fingerprintDoc: "demo-livescan-receipt.pdf (186 KB • Demo placeholder)",
@@ -940,6 +982,9 @@ if (fillVerificationSampleBtn) {
     }
     if (credentialsFileStatus) {
       credentialsFileStatus.textContent = `Selected: ${sampleCredsLabel}`;
+    }
+    if (bgScreeningDocsStatus) {
+      bgScreeningDocsStatus.textContent = `Selected: ${sampleScreeningDocsSummary}`;
     }
     if (bgConsentDocStatus) {
       bgConsentDocStatus.textContent = `Selected: ${sampleBgDocsSummary.consentDoc}`;
@@ -980,10 +1025,12 @@ function clearScreeningAndDocs() {
   credStream = null;
   credCapturedSummary = "";
 
+  sampleScreeningDocsSummary = "";
   sampleBgDocsSummary = null;
 
   if (idUploadInput) idUploadInput.value = "";
   if (credentialsUploadInput) credentialsUploadInput.value = "";
+  if (bgScreeningDocsInput) bgScreeningDocsInput.value = "";
   if (bgConsentDocInput) bgConsentDocInput.value = "";
   if (bgFingerprintDocInput) bgFingerprintDocInput.value = "";
   if (bgAdditionalDocsInput) bgAdditionalDocsInput.value = "";
@@ -1020,6 +1067,9 @@ function clearScreeningAndDocs() {
   }
   if (credentialsFileStatus) {
     credentialsFileStatus.textContent = "No credentials file or capture selected yet";
+  }
+  if (bgScreeningDocsStatus) {
+    bgScreeningDocsStatus.textContent = "No screening or credential notes documents uploaded yet";
   }
   if (bgConsentDocStatus) {
     bgConsentDocStatus.textContent = "No consent form uploaded yet";
