@@ -15,7 +15,7 @@ const profiles = [
       "Builds a calm 20-minute daily review habit"
     ],
     recordingOption: "Online session recordings or written recap notes (with family permission)",
-    introVideoUrl: "https://www.youtube.com/embed/ysz5S6PUM-U",
+    introVideoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     introVideoLabel: "60-second mentoring style intro (sample placeholder)"
   },
   {
@@ -115,27 +115,18 @@ const pitchWhy = document.getElementById("pitchWhy");
 const sentenceCounter = document.getElementById("sentenceCounter");
 const sentenceWarning = document.getElementById("sentenceWarning");
 const pitchPreviewOutput = document.getElementById("pitchPreviewOutput");
+const demoNextStepPanel = document.getElementById("demoNextStepPanel");
+const simulatedApprovalLink = document.getElementById("simulatedApprovalLink");
 
 const idUploadInput = document.getElementById("idUploadInput");
 const credentialsUploadInput = document.getElementById("credentialsUploadInput");
 const idFileStatus = document.getElementById("idFileStatus");
 const credentialsFileStatus = document.getElementById("credentialsFileStatus");
 const bgLegalNameInput = document.getElementById("bgLegalName");
-const bgDobInput = document.getElementById("bgDob");
 const bgJurisdictionInput = document.getElementById("bgJurisdiction");
-const bgAddressHistoryInput = document.getElementById("bgAddressHistory");
 const bgExperienceNoteInput = document.getElementById("bgExperienceNote");
-const bgScreeningDocsInput = document.getElementById("bgScreeningDocsInput");
-const bgScreeningDocsStatus = document.getElementById("bgScreeningDocsStatus");
-const bgConsentDocInput = document.getElementById("bgConsentDocInput");
-const bgFingerprintDocInput = document.getElementById("bgFingerprintDocInput");
-const bgAdditionalDocsInput = document.getElementById("bgAdditionalDocsInput");
-const bgConsentDocStatus = document.getElementById("bgConsentDocStatus");
-const bgFingerprintDocStatus = document.getElementById("bgFingerprintDocStatus");
-const bgAdditionalDocsStatus = document.getElementById("bgAdditionalDocsStatus");
 const bgConsentCheckbox = document.getElementById("bgConsentCheckbox");
 const fillVerificationSampleBtn = document.getElementById("fillVerificationSampleBtn");
-const clearScreeningDocsBtn = document.getElementById("clearScreeningDocsBtn");
 
 const pitchVideoModeEl = document.getElementById("pitchVideoMode");
 const videoUrlPanelEl = document.getElementById("videoUrlPanel");
@@ -161,11 +152,16 @@ const idCapturedImagePreviewEl = document.getElementById("idCapturedImagePreview
 const credentialsSourceModeEl = document.getElementById("credentialsSourceMode");
 const credentialsUploadPanelEl = document.getElementById("credentialsUploadPanel");
 const credentialsCameraPanelEl = document.getElementById("credentialsCameraPanel");
+const credentialsRecordPanelEl = document.getElementById("credentialsRecordPanel");
 const startCredCameraBtnEl = document.getElementById("startCredCameraBtn");
 const captureCredPhotoBtnEl = document.getElementById("captureCredPhotoBtn");
 const clearCredSourceBtnEl = document.getElementById("clearCredSourceBtn");
 const credCameraLiveVideoEl = document.getElementById("credCameraLiveVideo");
 const credCapturedImagePreviewEl = document.getElementById("credCapturedImagePreview");
+const startCredRecordBtnEl = document.getElementById("startCredRecordBtn");
+const stopCredRecordBtnEl = document.getElementById("stopCredRecordBtn");
+const clearCredRecordBtnEl = document.getElementById("clearCredRecordBtn");
+const credRecordedVideoPreviewEl = document.getElementById("credRecordedVideoPreview");
 
 let activeFilter = "all";
 let selectedProfileId = profiles[0].id;
@@ -180,10 +176,10 @@ let idStream = null;
 let idCapturedSummary = "";
 
 let credStream = null;
+let credRecorder = null;
+let credChunks = [];
+let credVideoUrl = "";
 let credCapturedSummary = "";
-
-let sampleScreeningDocsSummary = "";
-let sampleBgDocsSummary = null;
 
 function stopStream(streamRef) {
   if (streamRef) {
@@ -192,23 +188,10 @@ function stopStream(streamRef) {
 }
 
 function countSentences(text) {
-  const cleaned = (text || "").trim();
+  const cleaned = text.trim();
   if (!cleaned) return 0;
-
-  // Mask common abbreviations, multi-letter initials, and decimals so periods inside them aren't counted
-  const protectedText = cleaned
-    .replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|approx|e\.g|i\.e)\./gi, (match) =>
-      match.replace(/\./g, "DOT")
-    )
-    .replace(/\b([A-Za-z]\.){2,}/g, (match) => match.replace(/\./g, "DOT"))
-    .replace(/(\d)\.(\d)/g, "$1DOT$2");
-
-  const segments = protectedText.match(/[^.!?]+(?:[.!?]+|$)/g);
-  if (!segments) return 0;
-
-  return segments
-    .map((part) => part.replace(/DOT/g, ".").trim())
-    .filter((part) => /[A-Za-z0-9]/.test(part)).length;
+  const matches = cleaned.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g);
+  return matches ? matches.length : 0;
 }
 
 function toEmbedUrl(url) {
@@ -229,10 +212,7 @@ function createProfileCard(profile) {
   const card = document.createElement("article");
   card.className = "profile-card";
 
-  const bulletsHtml = profile.howHelpSucceed
-    .map((item) => `<li>${item}</li>`)
-    .join("");
-
+  const bulletsHtml = profile.howHelpSucceed.map((item) => `<li>${item}</li>`).join("");
   const videoTag = profile.introVideoUrl
     ? `<span class="info-tag">Intro video included</span>`
     : `<span class="info-tag">Optional video slot</span>`;
@@ -249,9 +229,7 @@ function createProfileCard(profile) {
 
       <p class="why-quote">${profile.whyLoveTeaching}</p>
 
-      <ul class="clean-list">
-        ${bulletsHtml}
-      </ul>
+      <ul class="clean-list">${bulletsHtml}</ul>
     </div>
 
     <div>
@@ -301,9 +279,7 @@ function renderProfileDetail(profileId, scrollIntoView = false) {
   detailWhy.textContent = profile.whyLoveTeaching;
   detailRecording.textContent = profile.recordingOption;
 
-  detailSuccessList.innerHTML = profile.howHelpSucceed
-    .map((item) => `<li>${item}</li>`)
-    .join("");
+  detailSuccessList.innerHTML = profile.howHelpSucceed.map((item) => `<li>${item}</li>`).join("");
 
   const embedSrc = toEmbedUrl(profile.introVideoUrl);
   if (embedSrc) {
@@ -336,15 +312,11 @@ function populateBookingDropdown() {
 }
 
 function updateSentenceCounter() {
-  if (!pitchWhy || !sentenceCounter) return;
   const count = countSentences(pitchWhy.value);
   sentenceCounter.textContent = `${count} / ${MAX_SENTENCES} sentences`;
-
   const overLimit = count > MAX_SENTENCES;
   sentenceCounter.classList.toggle("over-limit", overLimit);
-  if (sentenceWarning) {
-    sentenceWarning.hidden = !overLimit;
-  }
+  sentenceWarning.hidden = !overLimit;
 }
 
 function formatFileSummary(inputEl, fallbackText) {
@@ -352,60 +324,6 @@ function formatFileSummary(inputEl, fallbackText) {
   if (!file) return fallbackText;
   const sizeKb = Math.max(1, Math.round(file.size / 1024));
   return `${file.name} (${sizeKb} KB)`;
-}
-
-function formatFilesList(inputEl, fallbackText) {
-  const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
-  if (files.length === 0) return fallbackText;
-
-  return files
-    .map((file) => {
-      const kb = Math.max(1, Math.round(file.size / 1024));
-      return `${file.name} (${kb} KB)`;
-    })
-    .join(", ");
-}
-
-function getScreeningDocsSummary() {
-  const hasRealFiles = Boolean(
-    bgScreeningDocsInput && bgScreeningDocsInput.files && bgScreeningDocsInput.files.length
-  );
-  if (hasRealFiles) {
-    const count = bgScreeningDocsInput.files.length;
-    return `${count} file(s): ${formatFilesList(
-      bgScreeningDocsInput,
-      "None uploaded (demo)"
-    )}`;
-  }
-  if (sampleScreeningDocsSummary) {
-    return sampleScreeningDocsSummary;
-  }
-  return "None uploaded (demo)";
-}
-
-function getBackgroundDocsSummary() {
-  const hasRealFiles =
-    Boolean(bgConsentDocInput && bgConsentDocInput.files && bgConsentDocInput.files.length) ||
-    Boolean(bgFingerprintDocInput && bgFingerprintDocInput.files && bgFingerprintDocInput.files.length) ||
-    Boolean(bgAdditionalDocsInput && bgAdditionalDocsInput.files && bgAdditionalDocsInput.files.length);
-
-  if (hasRealFiles) {
-    return {
-      consentDoc: formatFileSummary(bgConsentDocInput, "Not uploaded (demo)"),
-      fingerprintDoc: formatFileSummary(bgFingerprintDocInput, "Not uploaded (demo)"),
-      extraDocs: formatFilesList(bgAdditionalDocsInput, "Not uploaded (demo)")
-    };
-  }
-
-  if (sampleBgDocsSummary) {
-    return sampleBgDocsSummary;
-  }
-
-  return {
-    consentDoc: "Not uploaded (demo)",
-    fingerprintDoc: "Not uploaded (demo)",
-    extraDocs: "Not uploaded (demo)"
-  };
 }
 
 function getCurrentVideoSummary() {
@@ -436,7 +354,7 @@ function getActiveCredentialsSummary() {
   if (mode === "upload") {
     return formatFileSummary(credentialsUploadInput, "Not uploaded (demo optional)");
   }
-  return credCapturedSummary || "No camera credential photo captured yet";
+  return credCapturedSummary || "No camera photo or clip captured yet";
 }
 
 function renderPitchVerificationPacket({ idLabel, credsLabel } = {}) {
@@ -459,15 +377,9 @@ function renderPitchVerificationPacket({ idLabel, credsLabel } = {}) {
 
   const finalIdLabel = idLabel || getActiveIdSummary();
   const finalCredsLabel = credsLabel || getActiveCredentialsSummary();
-  const screeningDocsText = getScreeningDocsSummary();
-  const bgDocs = getBackgroundDocsSummary();
   const videoLine = getCurrentVideoSummary();
   const legalName = (bgLegalNameInput && bgLegalNameInput.value.trim()) || "Not provided in demo";
-  const dobValue = (bgDobInput && bgDobInput.value) || "Not entered (demo)";
-  const jurisdiction =
-    (bgJurisdictionInput && bgJurisdictionInput.value.trim()) || "Not selected";
-  const addressHistory =
-    (bgAddressHistoryInput && bgAddressHistoryInput.value.trim()) || "Not entered (demo)";
+  const jurisdiction = (bgJurisdictionInput && bgJurisdictionInput.value.trim()) || "Not specified";
   const expNote = (bgExperienceNoteInput && bgExperienceNoteInput.value.trim()) || "None entered";
   const consented = Boolean(bgConsentCheckbox && bgConsentCheckbox.checked);
 
@@ -482,15 +394,17 @@ function renderPitchVerificationPacket({ idLabel, credsLabel } = {}) {
       <li><strong>Recordings / Recaps:</strong> ${recordingChoice}</li>
       <li><strong>Profile Video:</strong> ${videoLine}</li>
       <li><strong>ID File (Demo):</strong> ${finalIdLabel}</li>
-      <li><strong>Credentials Document (Demo):</strong> ${finalCredsLabel}</li>
-      <li><strong>Credentials &amp; Screening Notes Files (Demo):</strong> ${screeningDocsText}</li>
-      <li><strong>Background Check Docs (SSN Not Required • Demo):</strong> Consent form: ${bgDocs.consentDoc} • Fingerprint/Clearance receipt: ${bgDocs.fingerprintDoc} • Additional docs: ${bgDocs.extraDocs}</li>
-      <li><strong>Background Check Info (SSN Not Required • Demo — Not Saved):</strong> Legal name: ${legalName} • DOB: ${dobValue} • State/Region: ${jurisdiction} • Address/History: ${addressHistory} • Notes: ${expNote}</li>
+      <li><strong>Credentials File (Demo):</strong> ${finalCredsLabel}</li>
+      <li><strong>Background Check Info (Demo):</strong> Legal name: ${legalName} • Jurisdiction: ${jurisdiction} • Notes: ${expNote}</li>
       <li><strong>Background Check Consent:</strong> ${
-        consented ? "Consent checked (Demo pending review — not saved)" : "Consent not checked yet"
+        consented ? "Consent checked (Demo pending review)" : "Consent not checked yet"
       }</li>
     </ul>
   `;
+
+  if (demoNextStepPanel) {
+    demoNextStepPanel.hidden = false;
+  }
 }
 
 function setActiveVideoObjectUrl(blobOrFile, labelText) {
@@ -535,6 +449,7 @@ function syncCredPanels() {
   const mode = credentialsSourceModeEl ? credentialsSourceModeEl.value : "upload";
   if (credentialsUploadPanelEl) credentialsUploadPanelEl.hidden = mode !== "upload";
   if (credentialsCameraPanelEl) credentialsCameraPanelEl.hidden = mode !== "camera";
+  if (credentialsRecordPanelEl) credentialsRecordPanelEl.hidden = mode !== "record";
 }
 
 filterButtons.forEach((btn) => {
@@ -582,10 +497,7 @@ bookingForm.addEventListener("submit", (event) => {
   `;
 });
 
-if (pitchWhy) {
-  pitchWhy.addEventListener("input", updateSentenceCounter);
-  pitchWhy.addEventListener("change", updateSentenceCounter);
-}
+pitchWhy.addEventListener("input", updateSentenceCounter);
 
 if (pitchVideoModeEl) {
   pitchVideoModeEl.addEventListener("change", syncVideoSourcePanels);
@@ -614,20 +526,14 @@ if (startRecordVideoBtnEl) {
   startRecordVideoBtnEl.addEventListener("click", async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       if (recordVideoStatusEl) {
-        recordVideoStatusEl.textContent =
-          "Camera recording is not supported in this browser context.";
+        recordVideoStatusEl.textContent = "Camera recording is not supported in this browser context.";
       }
       return;
     }
-
     try {
       stopStream(activeStream);
-      activeStream = await navigator.mediaDevices.getUserMedia({
-        video: true,
-        audio: true
-      });
+      activeStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
       recordedChunks = [];
-
       if (pitchRecordedVideoPreviewEl) {
         pitchRecordedVideoPreviewEl.srcObject = activeStream;
         pitchRecordedVideoPreviewEl.muted = true;
@@ -651,10 +557,7 @@ if (startRecordVideoBtnEl) {
           pitchRecordedVideoPreviewEl.srcObject = null;
           pitchRecordedVideoPreviewEl.muted = false;
         }
-        setActiveVideoObjectUrl(
-          blob,
-          `Recorded from device (${sizeMb} MB • session preview)`
-        );
+        setActiveVideoObjectUrl(blob, `Recorded from device (${sizeMb} MB • session preview)`);
         stopStream(activeStream);
         activeStream = null;
         if (startRecordVideoBtnEl) startRecordVideoBtnEl.disabled = false;
@@ -672,8 +575,7 @@ if (startRecordVideoBtnEl) {
       }
     } catch {
       if (recordVideoStatusEl) {
-        recordVideoStatusEl.textContent =
-          "Camera or microphone permission was denied or unavailable on this device.";
+        recordVideoStatusEl.textContent = "Camera or microphone permission was denied or unavailable on this device.";
       }
     }
   });
@@ -731,49 +633,6 @@ if (credentialsUploadInput && credentialsFileStatus) {
     credentialsFileStatus.textContent = `Selected: ${formatFileSummary(
       credentialsUploadInput,
       "No credentials file or capture selected yet"
-    )}`;
-  });
-}
-
-if (bgScreeningDocsInput && bgScreeningDocsStatus) {
-  bgScreeningDocsInput.addEventListener("change", () => {
-    sampleScreeningDocsSummary = "";
-    const count = bgScreeningDocsInput.files ? bgScreeningDocsInput.files.length : 0;
-    const summary = formatFilesList(
-      bgScreeningDocsInput,
-      "No screening or credential notes documents uploaded yet"
-    );
-    bgScreeningDocsStatus.textContent =
-      count > 0 ? `${count} file(s) selected: ${summary}` : summary;
-  });
-}
-
-if (bgConsentDocInput && bgConsentDocStatus) {
-  bgConsentDocInput.addEventListener("change", () => {
-    sampleBgDocsSummary = null;
-    bgConsentDocStatus.textContent = `Selected: ${formatFileSummary(
-      bgConsentDocInput,
-      "No consent form uploaded yet"
-    )}`;
-  });
-}
-
-if (bgFingerprintDocInput && bgFingerprintDocStatus) {
-  bgFingerprintDocInput.addEventListener("change", () => {
-    sampleBgDocsSummary = null;
-    bgFingerprintDocStatus.textContent = `Selected: ${formatFileSummary(
-      bgFingerprintDocInput,
-      "No fingerprint/clearance receipt uploaded yet"
-    )}`;
-  });
-}
-
-if (bgAdditionalDocsInput && bgAdditionalDocsStatus) {
-  bgAdditionalDocsInput.addEventListener("change", () => {
-    sampleBgDocsSummary = null;
-    bgAdditionalDocsStatus.textContent = `Selected: ${formatFilesList(
-      bgAdditionalDocsInput,
-      "No extra background documents uploaded yet"
     )}`;
   });
 }
@@ -912,6 +771,85 @@ if (clearCredSourceBtnEl) {
   });
 }
 
+if (startCredRecordBtnEl) {
+  startCredRecordBtnEl.addEventListener("click", async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    try {
+      stopStream(credStream);
+      credStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      credChunks = [];
+      if (credRecordedVideoPreviewEl) {
+        credRecordedVideoPreviewEl.srcObject = credStream;
+        credRecordedVideoPreviewEl.muted = true;
+        credRecordedVideoPreviewEl.hidden = false;
+        await credRecordedVideoPreviewEl.play().catch(() => {});
+      }
+      credRecorder = new MediaRecorder(credStream);
+      credRecorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) credChunks.push(event.data);
+      };
+      credRecorder.onstop = () => {
+        const blob = new Blob(credChunks, {
+          type: credRecorder && credRecorder.mimeType ? credRecorder.mimeType : "video/webm"
+        });
+        if (credVideoUrl) URL.revokeObjectURL(credVideoUrl);
+        credVideoUrl = URL.createObjectURL(blob);
+        if (credRecordedVideoPreviewEl) {
+          credRecordedVideoPreviewEl.srcObject = null;
+          credRecordedVideoPreviewEl.muted = false;
+          credRecordedVideoPreviewEl.src = credVideoUrl;
+          credRecordedVideoPreviewEl.hidden = false;
+        }
+        const sizeMb = (blob.size / (1024 * 1024)).toFixed(2);
+        credCapturedSummary = `Recorded credential clip (${sizeMb} MB • session preview)`;
+        if (credentialsFileStatus) credentialsFileStatus.textContent = `Recorded: ${credCapturedSummary}`;
+        stopStream(credStream);
+        credStream = null;
+        if (startCredRecordBtnEl) startCredRecordBtnEl.disabled = false;
+        if (stopCredRecordBtnEl) stopCredRecordBtnEl.disabled = true;
+      };
+      credRecorder.start();
+      startCredRecordBtnEl.disabled = true;
+      if (stopCredRecordBtnEl) stopCredRecordBtnEl.disabled = false;
+      if (credentialsFileStatus) credentialsFileStatus.textContent = "Recording credential clip...";
+    } catch {
+      if (credentialsFileStatus) {
+        credentialsFileStatus.textContent = "Camera or microphone permission denied.";
+      }
+    }
+  });
+}
+
+if (stopCredRecordBtnEl) {
+  stopCredRecordBtnEl.addEventListener("click", () => {
+    if (credRecorder && credRecorder.state !== "inactive") credRecorder.stop();
+  });
+}
+
+if (clearCredRecordBtnEl) {
+  clearCredRecordBtnEl.addEventListener("click", () => {
+    if (credRecorder && credRecorder.state !== "inactive") credRecorder.stop();
+    stopStream(credStream);
+    credStream = null;
+    if (credVideoUrl) {
+      URL.revokeObjectURL(credVideoUrl);
+      credVideoUrl = "";
+    }
+    credCapturedSummary = "";
+    if (credRecordedVideoPreviewEl) {
+      credRecordedVideoPreviewEl.pause();
+      credRecordedVideoPreviewEl.srcObject = null;
+      credRecordedVideoPreviewEl.removeAttribute("src");
+      credRecordedVideoPreviewEl.hidden = true;
+    }
+    if (startCredRecordBtnEl) startCredRecordBtnEl.disabled = false;
+    if (stopCredRecordBtnEl) stopCredRecordBtnEl.disabled = true;
+    if (credentialsFileStatus) {
+      credentialsFileStatus.textContent = "No credentials file or capture selected yet";
+    }
+  });
+}
+
 pitchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   renderPitchVerificationPacket({
@@ -922,184 +860,40 @@ pitchForm.addEventListener("submit", (event) => {
 
 if (fillVerificationSampleBtn) {
   fillVerificationSampleBtn.addEventListener("click", () => {
-    const pitchNameEl = document.getElementById("pitchName");
-    const pitchRoleTypeEl = document.getElementById("pitchRoleType");
-    const pitchSuccessEl = document.getElementById("pitchSuccess");
-    const pitchRecordingEl = document.getElementById("pitchRecording");
-    const pitchVideoUrlEl = document.getElementById("pitchVideoUrl");
-
+    document.getElementById("pitchName").value = "Jordan M.";
+    document.getElementById("pitchRoleType").value = "Role Model / Mentor";
+    pitchWhy.value =
+      "I love seeing a student shift from 'I cannot do this' to explaining a solution out loud. Math clicks faster when kids feel safe asking questions without judgment. Watching steady confidence carry over into other classes is why I mentor. I keep sessions focused, encouraging, and practical. Every small win builds real momentum.";
+    document.getElementById("pitchSuccess").value =
+      "Breaks multi-step problems into short checkpoints, Asks students to teach back the rule, Builds a calm 20-minute daily review habit";
+    document.getElementById("pitchRecording").value =
+      "Online session recordings or written recap notes (with family permission)";
     if (pitchVideoModeEl) {
       pitchVideoModeEl.value = "url";
       syncVideoSourcePanels();
     }
-    if (idSourceModeEl) {
-      idSourceModeEl.value = "upload";
-      syncIdPanels();
-    }
-    if (credentialsSourceModeEl) {
-      credentialsSourceModeEl.value = "upload";
-      syncCredPanels();
-    }
-
-    if (pitchNameEl) pitchNameEl.value = "Jordan Taylor (Demo)";
-    if (pitchRoleTypeEl) {
-      pitchRoleTypeEl.value = "Independent Teacher (Homeschool & Online)";
-    }
-    if (pitchWhy) {
-      pitchWhy.value =
-        "Teaching independently lets me tailor explanations to how an individual child thinks. I love watching structured sentences and clear reasoning click into place. Guiding students step by step builds real pride in their work. Calm routines help learners stay focused without stress. Every small breakthrough moves them forward.";
-    }
-    if (pitchSuccessEl) {
-      pitchSuccessEl.value =
-        "Model worked examples first, Have students explain steps in their own words, Use quick error-check warm-ups";
-    }
-    if (pitchRecordingEl) {
-      pitchRecordingEl.value = "Approved recordings & session recaps on request";
-    }
-    if (pitchVideoUrlEl) {
-      pitchVideoUrlEl.value = "https://www.youtube.com/embed/ysz5S6PUM-U";
-    }
-
-    if (idUploadInput) idUploadInput.value = "";
-    if (credentialsUploadInput) credentialsUploadInput.value = "";
-    if (bgScreeningDocsInput) bgScreeningDocsInput.value = "";
-    if (bgConsentDocInput) bgConsentDocInput.value = "";
-    if (bgFingerprintDocInput) bgFingerprintDocInput.value = "";
-    if (bgAdditionalDocsInput) bgAdditionalDocsInput.value = "";
-
-    const sampleIdLabel = "sample-photo-id-demo.jpg (148 KB • Demo placeholder)";
-    const sampleCredsLabel = "sample-teaching-credential-demo.pdf (312 KB • Demo placeholder)";
-    sampleScreeningDocsSummary =
-      "2 file(s): demo-credential-notes.pdf (84 KB), demo-screening-checklist.docx (62 KB)";
-    sampleBgDocsSummary = {
-      consentDoc: "demo-screening-consent-form.pdf (114 KB • Demo placeholder)",
-      fingerprintDoc: "demo-livescan-receipt.pdf (186 KB • Demo placeholder)",
-      extraDocs: "demo-reference-letter-1.pdf (92 KB), demo-cpr-card.png (135 KB)"
-    };
-
-    if (idFileStatus) {
-      idFileStatus.textContent = `Selected: ${sampleIdLabel}`;
-    }
-    if (credentialsFileStatus) {
-      credentialsFileStatus.textContent = `Selected: ${sampleCredsLabel}`;
-    }
-    if (bgScreeningDocsStatus) {
-      bgScreeningDocsStatus.textContent = `Selected: ${sampleScreeningDocsSummary}`;
-    }
-    if (bgConsentDocStatus) {
-      bgConsentDocStatus.textContent = `Selected: ${sampleBgDocsSummary.consentDoc}`;
-    }
-    if (bgFingerprintDocStatus) {
-      bgFingerprintDocStatus.textContent = `Selected: ${sampleBgDocsSummary.fingerprintDoc}`;
-    }
-    if (bgAdditionalDocsStatus) {
-      bgAdditionalDocsStatus.textContent = `Selected: ${sampleBgDocsSummary.extraDocs}`;
-    }
-
-    if (bgLegalNameInput) bgLegalNameInput.value = "Jordan Taylor (Demo Record)";
-    if (bgDobInput) bgDobInput.value = "1992-04-15";
-    if (bgJurisdictionInput) bgJurisdictionInput.value = "North Carolina";
-    if (bgAddressHistoryInput) {
-      bgAddressHistoryInput.value = "123 Sample Oak St, Charlotte, NC • Prior 5-yr check: NC / GA (Demo)";
-    }
+    document.getElementById("pitchVideoUrl").value = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+    if (bgLegalNameInput) bgLegalNameInput.value = "Jordan Taylor (Demo)";
+    if (bgJurisdictionInput) bgJurisdictionInput.value = "North Carolina / Online";
     if (bgExperienceNoteInput) {
-      bgExperienceNoteInput.value =
-        "State teaching credential & youth mentoring certificate (Demo sample), ready for onboarding review";
+      bgExperienceNoteInput.value = "Sample teaching & youth mentoring certificate (Demo), CPR/First Aid orientation (Mock)";
     }
     if (bgConsentCheckbox) bgConsentCheckbox.checked = true;
 
     updateSentenceCounter();
     renderPitchVerificationPacket({
-      idLabel: sampleIdLabel,
-      credsLabel: sampleCredsLabel
+      idLabel: getActiveIdSummary() || "demo-id-card-ready.pdf (Demo sample)",
+      credsLabel: getActiveCredentialsSummary() || "demo-mentoring-credentials.pdf (Demo sample)"
     });
   });
 }
 
-function clearScreeningAndDocs() {
-  stopStream(idStream);
-  idStream = null;
-  idCapturedSummary = "";
-
-  stopStream(credStream);
-  credStream = null;
-  credCapturedSummary = "";
-
-  sampleScreeningDocsSummary = "";
-  sampleBgDocsSummary = null;
-
-  if (idUploadInput) idUploadInput.value = "";
-  if (credentialsUploadInput) credentialsUploadInput.value = "";
-  if (bgScreeningDocsInput) bgScreeningDocsInput.value = "";
-  if (bgConsentDocInput) bgConsentDocInput.value = "";
-  if (bgFingerprintDocInput) bgFingerprintDocInput.value = "";
-  if (bgAdditionalDocsInput) bgAdditionalDocsInput.value = "";
-
-  if (idCameraLiveVideoEl) {
-    idCameraLiveVideoEl.srcObject = null;
-    idCameraLiveVideoEl.hidden = true;
-  }
-  if (idCapturedImagePreviewEl) {
-    idCapturedImagePreviewEl.removeAttribute("src");
-    idCapturedImagePreviewEl.hidden = true;
-  }
-  if (captureIdPhotoBtnEl) captureIdPhotoBtnEl.disabled = true;
-
-  if (credCameraLiveVideoEl) {
-    credCameraLiveVideoEl.srcObject = null;
-    credCameraLiveVideoEl.hidden = true;
-  }
-  if (credCapturedImagePreviewEl) {
-    credCapturedImagePreviewEl.removeAttribute("src");
-    credCapturedImagePreviewEl.hidden = true;
-  }
-  if (captureCredPhotoBtnEl) captureCredPhotoBtnEl.disabled = true;
-
-  if (bgLegalNameInput) bgLegalNameInput.value = "";
-  if (bgDobInput) bgDobInput.value = "";
-  if (bgJurisdictionInput) bgJurisdictionInput.value = "";
-  if (bgAddressHistoryInput) bgAddressHistoryInput.value = "";
-  if (bgExperienceNoteInput) bgExperienceNoteInput.value = "";
-  if (bgConsentCheckbox) bgConsentCheckbox.checked = false;
-
-  if (idFileStatus) {
-    idFileStatus.textContent = "No ID file or capture selected yet";
-  }
-  if (credentialsFileStatus) {
-    credentialsFileStatus.textContent = "No credentials file or capture selected yet";
-  }
-  if (bgScreeningDocsStatus) {
-    bgScreeningDocsStatus.textContent = "No screening or credential notes documents uploaded yet";
-  }
-  if (bgConsentDocStatus) {
-    bgConsentDocStatus.textContent = "No consent form uploaded yet";
-  }
-  if (bgFingerprintDocStatus) {
-    bgFingerprintDocStatus.textContent = "No fingerprint/clearance receipt uploaded yet";
-  }
-  if (bgAdditionalDocsStatus) {
-    bgAdditionalDocsStatus.textContent = "No extra background documents uploaded yet";
-  }
-
-  if (pitchPreviewOutput && !pitchPreviewOutput.hidden) {
-    renderPitchVerificationPacket({
-      idLabel: getActiveIdSummary(),
-      credsLabel: getActiveCredentialsSummary()
-    });
-  }
-}
-
-if (clearScreeningDocsBtn) {
-  clearScreeningDocsBtn.addEventListener("click", clearScreeningAndDocs);
-}
-
-/* Teacher Demo Sign In / Sign Up, Customization, Grades & Specialties */
-const TEACHER_STORAGE_KEY = "mentorbridge_teacher_demo_v2";
+/* Separate Sign Up / Login -> Demo Profile Page */
+const TEACHER_STORAGE_KEY = "mentorbridge_teacher_demo_v3";
 const TEACHER_DEFAULT_ACCENT = "#1d4ed8";
 
 const defaultTeacherAccount = {
   signedIn: false,
-  mode: "signin",
   name: "Default Teacher Page",
   focus: "Standard MentorBridge layout • No custom banner",
   accent: TEACHER_DEFAULT_ACCENT,
@@ -1126,13 +920,33 @@ function loadTeacherAccount() {
 }
 
 let teacherAccount = loadTeacherAccount();
+let activeAuthScreen = "login"; // "login" or "signup"
 
-const teacherAuthModeEl = document.getElementById("teacherAuthMode");
+const showLoginTabBtn = document.getElementById("showLoginTabBtn");
+const showSignupTabBtn = document.getElementById("showSignupTabBtn");
+const useDefaultTeacherPageBtn = document.getElementById("useDefaultTeacherPageBtn");
+const loginViewCard = document.getElementById("loginViewCard");
+const signupViewCard = document.getElementById("signupViewCard");
+const demoProfilePageView = document.getElementById("demoProfilePageView");
+const approvalGateNotice = document.getElementById("approvalGateNotice");
+
+const demoLoginForm = document.getElementById("demoLoginForm");
+const loginEmailInput = document.getElementById("loginEmailInput");
+const loginPasscodeInput = document.getElementById("loginPasscodeInput");
+const fillDemoLoginBtn = document.getElementById("fillDemoLoginBtn");
+const loginErrorMsg = document.getElementById("loginErrorMsg");
+
+const demoSignupForm = document.getElementById("demoSignupForm");
+const signupFullNameInput = document.getElementById("signupFullNameInput");
+const signupEmailInput = document.getElementById("signupEmailInput");
+const signupPasscodeInput = document.getElementById("signupPasscodeInput");
+const switchToLoginAfterSignupBtn = document.getElementById("switchToLoginAfterSignupBtn");
+const signupStatusMsg = document.getElementById("signupStatusMsg");
+
+const profilePageWelcome = document.getElementById("profilePageWelcome");
+const teacherSignOutBtn = document.getElementById("teacherSignOutBtn");
 const teacherAccountNameEl = document.getElementById("teacherAccountName");
 const teacherSubjectFocusEl = document.getElementById("teacherSubjectFocus");
-const teacherAuthSubmitBtn = document.getElementById("teacherAuthSubmitBtn");
-const teacherSignOutBtn = document.getElementById("teacherSignOutBtn");
-const useDefaultTeacherPageBtn = document.getElementById("useDefaultTeacherPageBtn");
 const teacherAccentSelectEl = document.getElementById("teacherAccentSelect");
 const teacherPhotoInputEl = document.getElementById("teacherPhotoInput");
 const teacherBannerInputEl = document.getElementById("teacherBannerInput");
@@ -1151,7 +965,27 @@ function saveTeacherAccount() {
   try {
     localStorage.setItem(TEACHER_STORAGE_KEY, JSON.stringify(teacherAccount));
   } catch {
-    // Ignore storage quota errors if a large image file is selected
+    // Ignore storage quota errors
+  }
+}
+
+function syncAccountScreens() {
+  const loggedIn = Boolean(teacherAccount && teacherAccount.signedIn);
+
+  if (demoProfilePageView) demoProfilePageView.hidden = !loggedIn;
+  if (loginViewCard) loginViewCard.hidden = loggedIn || activeAuthScreen !== "login";
+  if (signupViewCard) signupViewCard.hidden = loggedIn || activeAuthScreen !== "signup";
+
+  if (showLoginTabBtn) {
+    const isLogin = !loggedIn && activeAuthScreen === "login";
+    showLoginTabBtn.classList.toggle("btn-primary", isLogin);
+    showLoginTabBtn.setAttribute("aria-selected", String(isLogin));
+  }
+
+  if (showSignupTabBtn) {
+    const isSignup = !loggedIn && activeAuthScreen === "signup";
+    showSignupTabBtn.classList.toggle("btn-primary", isSignup);
+    showSignupTabBtn.setAttribute("aria-selected", String(isSignup));
   }
 }
 
@@ -1193,15 +1027,26 @@ function renderTeacherAccountView() {
   document.documentElement.style.setProperty("--accent-hover", accent);
 
   if (teacherAccentSelectEl) teacherAccentSelectEl.value = accent;
-  if (teacherAuthModeEl) teacherAuthModeEl.value = teacherAccount.mode || "signin";
+  if (teacherAccountNameEl && document.activeElement !== teacherAccountNameEl) {
+    teacherAccountNameEl.value =
+      teacherAccount.name !== defaultTeacherAccount.name ? teacherAccount.name : "";
+  }
+  if (teacherSubjectFocusEl && document.activeElement !== teacherSubjectFocusEl) {
+    teacherSubjectFocusEl.value =
+      teacherAccount.focus !== defaultTeacherAccount.focus ? teacherAccount.focus : "";
+  }
 
   syncGradesAndSpecialtiesUI();
 
+  if (profilePageWelcome) {
+    profilePageWelcome.textContent = `${
+      teacherAccount.name || "Demo Member"
+    } • Demo Profile Page`;
+  }
+
   if (teacherSessionBadgeEl) {
     teacherSessionBadgeEl.textContent = teacherAccount.signedIn
-      ? teacherAccount.mode === "signup"
-        ? "New Teacher Demo Account"
-        : "Signed-In Teacher Demo"
+      ? "Approved Demo Profile"
       : "Default Page Mode";
   }
 
@@ -1210,8 +1055,7 @@ function renderTeacherAccountView() {
   }
 
   if (teacherViewFocusEl) {
-    teacherViewFocusEl.textContent =
-      teacherAccount.focus || defaultTeacherAccount.focus;
+    teacherViewFocusEl.textContent = teacherAccount.focus || defaultTeacherAccount.focus;
   }
 
   if (teacherViewSummaryEl) {
@@ -1268,33 +1112,115 @@ function readTeacherImage(file, callback) {
   reader.readAsDataURL(file);
 }
 
-if (teacherAuthSubmitBtn) {
-  teacherAuthSubmitBtn.addEventListener("click", () => {
-    const mode = teacherAuthModeEl ? teacherAuthModeEl.value : "signin";
-    const typedName = teacherAccountNameEl ? teacherAccountNameEl.value.trim() : "";
-    const typedFocus = teacherSubjectFocusEl ? teacherSubjectFocusEl.value.trim() : "";
+if (simulatedApprovalLink) {
+  simulatedApprovalLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    teacherAccount.signedIn = false;
+    activeAuthScreen = "login";
+    if (approvalGateNotice) approvalGateNotice.hidden = false;
+    saveTeacherAccount();
+    syncAccountScreens();
+    const accountSec = document.getElementById("teacherAccount");
+    if (accountSec) accountSec.scrollIntoView({ behavior: "smooth" });
+    if (loginEmailInput) loginEmailInput.focus();
+  });
+}
 
+if (showLoginTabBtn) {
+  showLoginTabBtn.addEventListener("click", () => {
+    teacherAccount.signedIn = false;
+    activeAuthScreen = "login";
+    saveTeacherAccount();
+    syncAccountScreens();
+  });
+}
+
+if (showSignupTabBtn) {
+  showSignupTabBtn.addEventListener("click", () => {
+    teacherAccount.signedIn = false;
+    activeAuthScreen = "signup";
+    saveTeacherAccount();
+    syncAccountScreens();
+  });
+}
+
+if (switchToLoginAfterSignupBtn) {
+  switchToLoginAfterSignupBtn.addEventListener("click", () => {
+    activeAuthScreen = "login";
+    syncAccountScreens();
+  });
+}
+
+if (demoSignupForm) {
+  demoSignupForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const fullName = (signupFullNameInput && signupFullNameInput.value.trim()) || "Demo Teacher";
+    const email = (signupEmailInput && signupEmailInput.value.trim()) || "elena.demo@mentorbridge.org";
+    const pass = signupPasscodeInput ? signupPasscodeInput.value.trim() : "";
+
+    if (!pass) {
+      if (signupStatusMsg) {
+        signupStatusMsg.hidden = false;
+        signupStatusMsg.textContent = "Please enter a demo passcode to create your test account.";
+      }
+      return;
+    }
+
+    teacherAccount.name = fullName;
+    if (loginEmailInput) loginEmailInput.value = email;
+    saveTeacherAccount();
+
+    if (signupStatusMsg) {
+      signupStatusMsg.hidden = false;
+      signupStatusMsg.textContent = `Demo account created for ${fullName} (${email}). Switch to Login once approved to make your profile.`;
+    }
+  });
+}
+
+if (fillDemoLoginBtn) {
+  fillDemoLoginBtn.addEventListener("click", () => {
+    if (loginEmailInput) loginEmailInput.value = "elena.demo@mentorbridge.org";
+    if (loginPasscodeInput) loginPasscodeInput.value = "DEMO-2026";
+    if (loginErrorMsg) loginErrorMsg.hidden = true;
+  });
+}
+
+if (demoLoginForm) {
+  demoLoginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const emailVal = loginEmailInput ? loginEmailInput.value.trim() : "";
+    const passVal = loginPasscodeInput ? loginPasscodeInput.value.trim() : "";
+
+    if (!emailVal || !passVal) {
+      if (loginErrorMsg) loginErrorMsg.hidden = false;
+      return;
+    }
+
+    if (loginErrorMsg) loginErrorMsg.hidden = true;
     teacherAccount.signedIn = true;
-    teacherAccount.mode = mode;
-    teacherAccount.name = typedName || "Ms. Elena V. (Demo Teacher)";
-    teacherAccount.focus =
-      typedFocus || "Independent Homeschool & Online Teacher • Structured Student Support";
 
-    const pitchNameInput = document.getElementById("pitchName");
-    if (pitchNameInput && !pitchNameInput.value.trim()) {
-      pitchNameInput.value = teacherAccount.name;
+    if (!teacherAccount.name || teacherAccount.name === defaultTeacherAccount.name) {
+      const pitchNameVal = document.getElementById("pitchName")?.value.trim();
+      teacherAccount.name = pitchNameVal || emailVal;
+    }
+    if (!teacherAccount.focus || teacherAccount.focus === defaultTeacherAccount.focus) {
+      teacherAccount.focus = "Independent Homeschool & Online Teacher • Structured Student Support";
     }
 
     saveTeacherAccount();
     renderTeacherAccountView();
+    syncAccountScreens();
   });
 }
 
 if (teacherSignOutBtn) {
   teacherSignOutBtn.addEventListener("click", () => {
     teacherAccount.signedIn = false;
+    activeAuthScreen = "login";
+    if (loginPasscodeInput) loginPasscodeInput.value = "";
     saveTeacherAccount();
     renderTeacherAccountView();
+    syncAccountScreens();
   });
 }
 
@@ -1305,11 +1231,30 @@ if (useDefaultTeacherPageBtn) {
       grades: [],
       specialties: []
     };
+    activeAuthScreen = "login";
     if (teacherAccountNameEl) teacherAccountNameEl.value = "";
     if (teacherSubjectFocusEl) teacherSubjectFocusEl.value = "";
     if (customSpecialtyInputEl) customSpecialtyInputEl.value = "";
     if (teacherPhotoInputEl) teacherPhotoInputEl.value = "";
     if (teacherBannerInputEl) teacherBannerInputEl.value = "";
+    saveTeacherAccount();
+    renderTeacherAccountView();
+    syncAccountScreens();
+  });
+}
+
+if (teacherAccountNameEl) {
+  teacherAccountNameEl.addEventListener("input", () => {
+    teacherAccount.name = teacherAccountNameEl.value.trim() || "Ms. Elena V. (Demo Teacher)";
+    saveTeacherAccount();
+    renderTeacherAccountView();
+  });
+}
+
+if (teacherSubjectFocusEl) {
+  teacherSubjectFocusEl.addEventListener("input", () => {
+    teacherAccount.focus =
+      teacherSubjectFocusEl.value.trim() || "Independent Homeschool & Online Teacher • Structured Student Support";
     saveTeacherAccount();
     renderTeacherAccountView();
   });
@@ -1390,6 +1335,7 @@ renderCards();
 renderProfileDetail(selectedProfileId, false);
 populateBookingDropdown();
 renderTeacherAccountView();
+syncAccountScreens();
 updateSentenceCounter();
 syncVideoSourcePanels();
 syncIdPanels();
