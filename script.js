@@ -54,7 +54,7 @@ const profiles = [
   },
   {
     id: "elena-v",
-    name: "Coach / Ms. Elena V.",
+    name: "Ms. Elena Vance, M.Ed.",
     category: "teacher",
     status: "Verified",
     headline: "Independent Homeschool & Online Teacher • Writing & Foundations",
@@ -67,7 +67,7 @@ const profiles = [
     ],
     recordingOption: "Online class recordings available for review (with parent consent)",
     introVideoUrl: "https://www.youtube.com/embed/ysz5S6PUM-U",
-    introVideoLabel: "Sample teaching walkthrough video (placeholder)"
+    introVideoLabel: "Welcome & teaching walkthrough video (sample demo)"
   },
   {
     id: "marcus-h",
@@ -223,12 +223,12 @@ function toEmbedUrl(url) {
 }
 
 function getInitials(name) {
-  const words = (name || "MB")
+  const words = (name || "EV")
     .replace(/[^A-Za-z0-9\s]/g, "")
     .trim()
     .split(/\s+/)
     .filter(Boolean);
-  if (words.length === 0) return "MB";
+  if (words.length === 0) return "EV";
   if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
   return (words[0][0] + words[words.length - 1][0]).toUpperCase();
 }
@@ -858,23 +858,23 @@ pitchForm.addEventListener("submit", (event) => {
 
 if (fillVerificationSampleBtn) {
   fillVerificationSampleBtn.addEventListener("click", () => {
-    document.getElementById("pitchName").value = "Jordan M.";
-    document.getElementById("pitchRoleType").value = "Role Model / Mentor";
+    document.getElementById("pitchName").value = "Ms. Elena Vance, M.Ed.";
+    document.getElementById("pitchRoleType").value = "Independent Teacher (Homeschool & Online)";
     pitchWhy.value =
-      "I love seeing a student shift from 'I cannot do this' to explaining a solution out loud. Math clicks faster when kids feel safe asking questions without judgment. Watching steady confidence carry over into other classes is why I mentor. I keep sessions focused, encouraging, and practical. Every small win builds real momentum.";
+      "Teaching independently lets me tailor explanations to how an individual child actually thinks. I love watching structured sentences and clear reasoning click into place. Patiently guiding students through rough drafts builds lasting pride in their work. Clear routines remove guesswork for both students and parents.";
     document.getElementById("pitchSuccess").value =
-      "Breaks multi-step problems into short checkpoints, Asks students to teach back the rule, Builds a calm 20-minute daily review habit";
+      "Uses step-by-step checklists from outline to final draft, Checks understanding with quick warm-ups at the start of class, Shares clear weekly skill targets with families";
     document.getElementById("pitchRecording").value =
-      "Online session recordings or written recap notes (with family permission)";
+      "Online class recordings available for review (with parent consent)";
     if (pitchVideoModeEl) {
       pitchVideoModeEl.value = "url";
       syncVideoSourcePanels();
     }
     document.getElementById("pitchVideoUrl").value = "https://www.youtube.com/embed/ysz5S6PUM-U";
-    if (bgLegalNameInput) bgLegalNameInput.value = "Jordan Taylor (Demo)";
+    if (bgLegalNameInput) bgLegalNameInput.value = "Elena Vance (Demo)";
     if (bgJurisdictionInput) bgJurisdictionInput.value = "North Carolina / Online";
     if (bgExperienceNoteInput) {
-      bgExperienceNoteInput.value = "Sample teaching & youth mentoring certificate (Demo), CPR/First Aid orientation (Mock)";
+      bgExperienceNoteInput.value = "M.Ed. • Certified Educator • Background & Registry Cleared (Demo)";
     }
     if (bgConsentCheckbox) bgConsentCheckbox.checked = true;
 
@@ -896,15 +896,43 @@ if (previewAccountAfterApprovalBtn) {
   });
 }
 
-/* Separate Teacher Account Card (Screen-Inspired Editorial Layout) */
-const TEACHER_STORAGE_KEY = "mentorbridge_teacher_demo_v2";
+/* Pre-Filled Teacher Account Presentation View */
+const TEACHER_STORAGE_KEY = "mentorbridge_teacher_demo_v3";
 const TEACHER_DEFAULT_ACCENT = "#2c4c3b";
 
-const defaultTeacherAccount = {
+const prefilledTeacherAccount = {
+  signedIn: true,
+  mode: "signin",
+  name: "Ms. Elena Vance, M.Ed.",
+  focus: "Independent Homeschool & Online Teacher • Writing & Foundations • Ages 8–14",
+  contactLine: "North Carolina & Online • Recordings & weekly recaps with family consent",
+  statsBadge: "14 Active Families • 52 Sessions • 4.9★",
+  bio:
+    "I care deeply about your child’s long-term confidence, habits, and future growth—not just today’s assignment. Teaching independently lets me tailor explanations to how each child thinks so they grow into a steady, independent learner.",
+  videoUrl: "https://www.youtube.com/embed/ysz5S6PUM-U",
+  recordingPolicy: "Online class recordings available for review (with parent consent)",
+  accent: TEACHER_DEFAULT_ACCENT,
+  avatarDataUrl: "",
+  bannerDataUrl: "",
+  grades: ["K–2", "3–5", "6–8"],
+  specialties: [
+    "Writing & Foundations",
+    "Reading Confidence",
+    "Homeschool Support",
+    "Study Habits & Routines"
+  ]
+};
+
+const blankTeacherAccount = {
   signedIn: false,
   mode: "signin",
-  name: "Default Teacher Page",
-  focus: "Standard MentorBridge layout • No custom banner",
+  name: "New Teacher Account",
+  focus: "Ready for profile details after approval email",
+  contactLine: "MentorBridge Demo • Profile setup",
+  statsBadge: "Pending Setup",
+  bio: "Add your teaching story and how you support your students' long-term growth.",
+  videoUrl: "",
+  recordingPolicy: "Recording & recap options set with families",
   accent: TEACHER_DEFAULT_ACCENT,
   avatarDataUrl: "",
   bannerDataUrl: "",
@@ -915,16 +943,18 @@ const defaultTeacherAccount = {
 function loadTeacherAccount() {
   try {
     const raw = localStorage.getItem(TEACHER_STORAGE_KEY);
-    if (!raw) return { ...defaultTeacherAccount, grades: [], specialties: [] };
+    if (!raw) return { ...prefilledTeacherAccount };
     const parsed = JSON.parse(raw);
     return {
-      ...defaultTeacherAccount,
+      ...prefilledTeacherAccount,
       ...parsed,
-      grades: Array.isArray(parsed.grades) ? parsed.grades : [],
-      specialties: Array.isArray(parsed.specialties) ? parsed.specialties : []
+      grades: Array.isArray(parsed.grades) ? parsed.grades : [...prefilledTeacherAccount.grades],
+      specialties: Array.isArray(parsed.specialties)
+        ? parsed.specialties
+        : [...prefilledTeacherAccount.specialties]
     };
   } catch {
-    return { ...defaultTeacherAccount, grades: [], specialties: [] };
+    return { ...prefilledTeacherAccount };
   }
 }
 
@@ -933,6 +963,9 @@ let teacherAccount = loadTeacherAccount();
 const teacherAuthModeEl = document.getElementById("teacherAuthMode");
 const teacherAccountNameEl = document.getElementById("teacherAccountName");
 const teacherSubjectFocusEl = document.getElementById("teacherSubjectFocus");
+const teacherBioInputEl = document.getElementById("teacherBioInput");
+const teacherVideoInputEl = document.getElementById("teacherVideoInput");
+const teacherRecordingInputEl = document.getElementById("teacherRecordingInput");
 const teacherAuthSubmitBtn = document.getElementById("teacherAuthSubmitBtn");
 const teacherSignOutBtn = document.getElementById("teacherSignOutBtn");
 const useDefaultTeacherPageBtn = document.getElementById("useDefaultTeacherPageBtn");
@@ -943,11 +976,13 @@ const teacherBannerPreviewEl = document.getElementById("teacherBannerPreview");
 const teacherAvatarPreviewEl = document.getElementById("teacherAvatarPreview");
 const teacherInitialsFallbackEl = document.getElementById("teacherInitialsFallback");
 const teacherSessionBadgeEl = document.getElementById("teacherSessionBadge");
+const teacherStatsPillEl = document.getElementById("teacherStatsPill");
 const teacherViewNameEl = document.getElementById("teacherViewName");
 const teacherViewFocusEl = document.getElementById("teacherViewFocus");
 const teacherViewContactLineEl = document.getElementById("teacherViewContactLine");
 const teacherViewSummaryEl = document.getElementById("teacherViewSummary");
 const teacherViewScopeEl = document.getElementById("teacherViewScope");
+const teacherVideoBoxEl = document.getElementById("teacherVideoBox");
 const gradeCheckboxes = document.querySelectorAll(".teacher-grade-checkbox");
 const subjectTagSelectorEl = document.getElementById("subjectTagSelector");
 const customSpecialtyInputEl = document.getElementById("customSpecialtyInput");
@@ -977,6 +1012,14 @@ function ensureSpecialtyButton(label) {
   return btn;
 }
 
+function syncAccountFormInputs() {
+  if (teacherAccountNameEl) teacherAccountNameEl.value = teacherAccount.name || "";
+  if (teacherSubjectFocusEl) teacherSubjectFocusEl.value = teacherAccount.focus || "";
+  if (teacherBioInputEl) teacherBioInputEl.value = teacherAccount.bio || "";
+  if (teacherVideoInputEl) teacherVideoInputEl.value = teacherAccount.videoUrl || "";
+  if (teacherRecordingInputEl) teacherRecordingInputEl.value = teacherAccount.recordingPolicy || "";
+}
+
 function syncGradesAndSpecialtiesUI() {
   const gradeSet = new Set(teacherAccount.grades || []);
   gradeCheckboxes.forEach((cb) => {
@@ -1003,14 +1046,17 @@ function renderTeacherAccountView() {
 
   syncGradesAndSpecialtiesUI();
 
-  const displayName = teacherAccount.name || defaultTeacherAccount.name;
+  const displayName = teacherAccount.name || prefilledTeacherAccount.name;
 
   if (teacherSessionBadgeEl) {
     teacherSessionBadgeEl.textContent = teacherAccount.signedIn
-      ? teacherAccount.mode === "signup"
-        ? "Approved Teacher Account"
-        : "Signed-In Teacher Demo"
-      : "Default Page Mode";
+      ? "Verified Educator • Background Checked"
+      : "Signed Out Preview";
+  }
+
+  if (teacherStatsPillEl) {
+    teacherStatsPillEl.textContent =
+      teacherAccount.statsBadge || "14 Active Families • 52 Sessions • 4.9★";
   }
 
   if (teacherViewNameEl) {
@@ -1018,23 +1064,16 @@ function renderTeacherAccountView() {
   }
 
   if (teacherViewFocusEl) {
-    teacherViewFocusEl.textContent = teacherAccount.focus || defaultTeacherAccount.focus;
+    teacherViewFocusEl.textContent = teacherAccount.focus || prefilledTeacherAccount.focus;
   }
 
   if (teacherViewContactLineEl) {
-    teacherViewContactLineEl.textContent = teacherAccount.signedIn
-      ? `MentorBridge Teacher Profile • Accent ${accent}`
-      : "MentorBridge Demo • Ready after approval email";
+    const policy = teacherAccount.recordingPolicy || prefilledTeacherAccount.recordingPolicy;
+    teacherViewContactLineEl.textContent = `${teacherAccount.contactLine || "North Carolina & Online"} • ${policy}`;
   }
 
   if (teacherViewSummaryEl) {
-    const photoStatus = teacherAccount.avatarDataUrl
-      ? "Professional photo active"
-      : "Initials portrait active";
-    const bannerStatus = teacherAccount.bannerDataUrl
-      ? "Custom banner enabled"
-      : "Clean banner-free layout";
-    teacherViewSummaryEl.textContent = `${photoStatus} and ${bannerStatus}. Updates live as you customize your teacher account.`;
+    teacherViewSummaryEl.textContent = teacherAccount.bio || prefilledTeacherAccount.bio;
   }
 
   if (teacherViewScopeEl) {
@@ -1047,6 +1086,22 @@ function renderTeacherAccountView() {
         ? `Specialties: ${teacherAccount.specialties.join(" • ")}`
         : "Specialties: Default teaching overview";
     teacherViewScopeEl.textContent = `${gradesText}. ${specialtiesText}.`;
+  }
+
+  if (teacherVideoBoxEl) {
+    const embedSrc = toEmbedUrl(teacherAccount.videoUrl || "");
+    if (embedSrc) {
+      teacherVideoBoxEl.innerHTML = `
+        <iframe
+          class="video-frame"
+          src="${embedSrc}"
+          title="${displayName} intro video"
+          allowfullscreen
+        ></iframe>
+      `;
+    } else {
+      teacherVideoBoxEl.innerHTML = "";
+    }
   }
 
   if (teacherAvatarPreviewEl && teacherInitialsFallbackEl) {
@@ -1089,17 +1144,17 @@ if (teacherAuthSubmitBtn) {
     const mode = teacherAuthModeEl ? teacherAuthModeEl.value : "signin";
     const typedName = teacherAccountNameEl ? teacherAccountNameEl.value.trim() : "";
     const typedFocus = teacherSubjectFocusEl ? teacherSubjectFocusEl.value.trim() : "";
+    const typedBio = teacherBioInputEl ? teacherBioInputEl.value.trim() : "";
+    const typedVideo = teacherVideoInputEl ? teacherVideoInputEl.value.trim() : "";
+    const typedRec = teacherRecordingInputEl ? teacherRecordingInputEl.value.trim() : "";
 
     teacherAccount.signedIn = true;
     teacherAccount.mode = mode;
-    teacherAccount.name = typedName || "Ms. Elena V. (Demo Teacher)";
-    teacherAccount.focus =
-      typedFocus || "Independent Homeschool & Online Teacher • Structured Student Support";
-
-    const pitchNameInput = document.getElementById("pitchName");
-    if (pitchNameInput && !pitchNameInput.value.trim()) {
-      pitchNameInput.value = teacherAccount.name;
-    }
+    teacherAccount.name = typedName || prefilledTeacherAccount.name;
+    teacherAccount.focus = typedFocus || prefilledTeacherAccount.focus;
+    teacherAccount.bio = typedBio || prefilledTeacherAccount.bio;
+    teacherAccount.videoUrl = typedVideo;
+    teacherAccount.recordingPolicy = typedRec || prefilledTeacherAccount.recordingPolicy;
 
     saveTeacherAccount();
     renderTeacherAccountView();
@@ -1117,16 +1172,15 @@ if (teacherSignOutBtn) {
 if (useDefaultTeacherPageBtn) {
   useDefaultTeacherPageBtn.addEventListener("click", () => {
     teacherAccount = {
-      ...defaultTeacherAccount,
+      ...blankTeacherAccount,
       grades: [],
       specialties: []
     };
-    if (teacherAccountNameEl) teacherAccountNameEl.value = "";
-    if (teacherSubjectFocusEl) teacherSubjectFocusEl.value = "";
     if (customSpecialtyInputEl) customSpecialtyInputEl.value = "";
     if (teacherPhotoInputEl) teacherPhotoInputEl.value = "";
     if (teacherBannerInputEl) teacherBannerInputEl.value = "";
-    saveTeacherAccount();
+    localStorage.removeItem(TEACHER_STORAGE_KEY);
+    syncAccountFormInputs();
     renderTeacherAccountView();
   });
 }
@@ -1205,9 +1259,10 @@ if (addCustomSpecialtyBtnEl && customSpecialtyInputEl) {
 renderCards();
 renderProfileDetail(selectedProfileId, false);
 populateBookingDropdown();
+syncAccountFormInputs();
 renderTeacherAccountView();
 updateSentenceCounter();
 syncVideoSourcePanels();
 syncIdPanels();
 syncCredPanels();
-showScreen("browse");
+showScreen("account");
