@@ -528,6 +528,18 @@
         </div>
 
         <div class="field">
+          <label for="bgScreeningDocsInput">Credentials &amp; Screening Notes (Upload Any Number of Files)</label>
+          <input
+            type="file"
+            id="bgScreeningDocsInput"
+            name="bgScreeningDocsInput"
+            accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+            multiple
+          />
+          <span class="hint" id="bgScreeningDocsStatus">No screening or credential notes documents uploaded yet</span>
+        </div>
+
+        <div class="field">
           <label for="bgConsentDocInput">Background Check Authorization / Consent Form (PDF, JPG, PNG — Demo)</label>
           <input type="file" id="bgConsentDocInput" name="bgConsentDocInput" accept=".pdf,.jpg,.jpeg,.png" />
           <span class="hint" id="bgConsentDocStatus">No consent form uploaded yet</span>
@@ -574,14 +586,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-<div class="field">
-  <label for="bgScreeningDocsInput">Credentials &amp; Screening Notes (Upload Any Number of Files)</label>
-  <input
-    type="file"
-    id="bgScreeningDocsInput"
-    name="bgScreeningDocsInput"
-    accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
-    multiple
-  />
-  <span class="hint" id="bgScreeningDocsStatus">No screening or credential notes documents uploaded yet</span>
-</div>
