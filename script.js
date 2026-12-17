@@ -125,6 +125,12 @@ const bgDobInput = document.getElementById("bgDob");
 const bgJurisdictionInput = document.getElementById("bgJurisdiction");
 const bgAddressHistoryInput = document.getElementById("bgAddressHistory");
 const bgExperienceNoteInput = document.getElementById("bgExperienceNote");
+const bgConsentDocInput = document.getElementById("bgConsentDocInput");
+const bgFingerprintDocInput = document.getElementById("bgFingerprintDocInput");
+const bgAdditionalDocsInput = document.getElementById("bgAdditionalDocsInput");
+const bgConsentDocStatus = document.getElementById("bgConsentDocStatus");
+const bgFingerprintDocStatus = document.getElementById("bgFingerprintDocStatus");
+const bgAdditionalDocsStatus = document.getElementById("bgAdditionalDocsStatus");
 const bgConsentCheckbox = document.getElementById("bgConsentCheckbox");
 const fillVerificationSampleBtn = document.getElementById("fillVerificationSampleBtn");
 
@@ -180,6 +186,8 @@ let credRecorder = null;
 let credChunks = [];
 let credVideoUrl = "";
 let credCapturedSummary = "";
+
+let sampleBgDocsSummary = null;
 
 function stopStream(streamRef) {
   if (streamRef) {
@@ -334,6 +342,39 @@ function formatFileSummary(inputEl, fallbackText) {
   return `${file.name} (${sizeKb} KB)`;
 }
 
+function formatMultiFileSummary(inputEl, fallbackText) {
+  const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
+  if (!files.length) return fallbackText;
+  return files
+    .map((file) => `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`)
+    .join(", ");
+}
+
+function getBackgroundDocsSummary() {
+  const hasRealFiles =
+    Boolean(bgConsentDocInput && bgConsentDocInput.files && bgConsentDocInput.files.length) ||
+    Boolean(bgFingerprintDocInput && bgFingerprintDocInput.files && bgFingerprintDocInput.files.length) ||
+    Boolean(bgAdditionalDocsInput && bgAdditionalDocsInput.files && bgAdditionalDocsInput.files.length);
+
+  if (hasRealFiles) {
+    return {
+      consentDoc: formatFileSummary(bgConsentDocInput, "Not uploaded (demo)"),
+      fingerprintDoc: formatFileSummary(bgFingerprintDocInput, "Not uploaded (demo)"),
+      extraDocs: formatMultiFileSummary(bgAdditionalDocsInput, "Not uploaded (demo)")
+    };
+  }
+
+  if (sampleBgDocsSummary) {
+    return sampleBgDocsSummary;
+  }
+
+  return {
+    consentDoc: "Not uploaded (demo)",
+    fingerprintDoc: "Not uploaded (demo)",
+    extraDocs: "Not uploaded (demo)"
+  };
+}
+
 function getCurrentVideoSummary() {
   const mode = pitchVideoModeEl ? pitchVideoModeEl.value : "url";
   if (mode === "url") {
@@ -385,6 +426,7 @@ function renderPitchVerificationPacket({ idLabel, credsLabel } = {}) {
 
   const finalIdLabel = idLabel || getActiveIdSummary();
   const finalCredsLabel = credsLabel || getActiveCredentialsSummary();
+  const bgDocs = getBackgroundDocsSummary();
   const videoLine = getCurrentVideoSummary();
   const legalName = (bgLegalNameInput && bgLegalNameInput.value.trim()) || "Not provided in demo";
   const dobValue = (bgDobInput && bgDobInput.value) || "Not entered (demo)";
@@ -407,7 +449,8 @@ function renderPitchVerificationPacket({ idLabel, credsLabel } = {}) {
       <li><strong>Profile Video:</strong> ${videoLine}</li>
       <li><strong>ID File (Demo):</strong> ${finalIdLabel}</li>
       <li><strong>Credentials File (Demo):</strong> ${finalCredsLabel}</li>
-      <li><strong>Background Check Info (Demo — Not Saved):</strong> Legal name: ${legalName} • DOB: ${dobValue} • State/Region: ${jurisdiction} • Address/History: ${addressHistory} • Notes: ${expNote}</li>
+      <li><strong>Background Check Docs (SSN Not Required • Demo):</strong> Consent form: ${bgDocs.consentDoc} • Fingerprint/Clearance receipt: ${bgDocs.fingerprintDoc} • Additional docs: ${bgDocs.extraDocs}</li>
+      <li><strong>Background Check Info (SSN Not Required • Demo — Not Saved):</strong> Legal name: ${legalName} • DOB: ${dobValue} • State/Region: ${jurisdiction} • Address/History: ${addressHistory} • Notes: ${expNote}</li>
       <li><strong>Background Check Consent:</strong> ${
         consented ? "Consent checked (Demo pending review — not saved)" : "Consent not checked yet"
       }</li>
@@ -651,6 +694,36 @@ if (credentialsUploadInput && credentialsFileStatus) {
     credentialsFileStatus.textContent = `Selected: ${formatFileSummary(
       credentialsUploadInput,
       "No credentials file or capture selected yet"
+    )}`;
+  });
+}
+
+if (bgConsentDocInput && bgConsentDocStatus) {
+  bgConsentDocInput.addEventListener("change", () => {
+    sampleBgDocsSummary = null;
+    bgConsentDocStatus.textContent = `Selected: ${formatFileSummary(
+      bgConsentDocInput,
+      "No consent form uploaded yet"
+    )}`;
+  });
+}
+
+if (bgFingerprintDocInput && bgFingerprintDocStatus) {
+  bgFingerprintDocInput.addEventListener("change", () => {
+    sampleBgDocsSummary = null;
+    bgFingerprintDocStatus.textContent = `Selected: ${formatFileSummary(
+      bgFingerprintDocInput,
+      "No fingerprint/clearance receipt uploaded yet"
+    )}`;
+  });
+}
+
+if (bgAdditionalDocsInput && bgAdditionalDocsStatus) {
+  bgAdditionalDocsInput.addEventListener("change", () => {
+    sampleBgDocsSummary = null;
+    bgAdditionalDocsStatus.textContent = `Selected: ${formatMultiFileSummary(
+      bgAdditionalDocsInput,
+      "No extra background documents uploaded yet"
     )}`;
   });
 }
@@ -918,15 +991,32 @@ if (fillVerificationSampleBtn) {
 
     if (idUploadInput) idUploadInput.value = "";
     if (credentialsUploadInput) credentialsUploadInput.value = "";
+    if (bgConsentDocInput) bgConsentDocInput.value = "";
+    if (bgFingerprintDocInput) bgFingerprintDocInput.value = "";
+    if (bgAdditionalDocsInput) bgAdditionalDocsInput.value = "";
 
     const sampleIdLabel = "sample-photo-id-demo.jpg (148 KB • Demo placeholder)";
     const sampleCredsLabel = "sample-teaching-credential-demo.pdf (312 KB • Demo placeholder)";
+    sampleBgDocsSummary = {
+      consentDoc: "demo-screening-consent-form.pdf (114 KB • Demo placeholder)",
+      fingerprintDoc: "demo-livescan-receipt.pdf (186 KB • Demo placeholder)",
+      extraDocs: "demo-reference-letter-1.pdf (92 KB), demo-cpr-card.png (135 KB)"
+    };
 
     if (idFileStatus) {
       idFileStatus.textContent = `Selected: ${sampleIdLabel}`;
     }
     if (credentialsFileStatus) {
       credentialsFileStatus.textContent = `Selected: ${sampleCredsLabel}`;
+    }
+    if (bgConsentDocStatus) {
+      bgConsentDocStatus.textContent = `Selected: ${sampleBgDocsSummary.consentDoc}`;
+    }
+    if (bgFingerprintDocStatus) {
+      bgFingerprintDocStatus.textContent = `Selected: ${sampleBgDocsSummary.fingerprintDoc}`;
+    }
+    if (bgAdditionalDocsStatus) {
+      bgAdditionalDocsStatus.textContent = `Selected: ${sampleBgDocsSummary.extraDocs}`;
     }
 
     if (bgLegalNameInput) bgLegalNameInput.value = "Jordan Taylor (Demo Record)";
