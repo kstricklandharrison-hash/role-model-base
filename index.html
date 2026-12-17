@@ -29,7 +29,7 @@
       <h1>Show why you love teaching, how kids succeed, and book directly</h1>
       <p class="hero-sub">
         Mentors and independent teachers can share up to 5 focused sentences on why they love teaching,
-        highlight practical habits that help students succeed, add an optional intro video, offer session
+        highlight practical habits that help students succeed, attach or record an intro video, offer session
         recordings where appropriate, and let families request a booking right on the page.
       </p>
     </section>
@@ -286,7 +286,7 @@
       <div class="section-head">
         <div>
           <h2>Join / Pitch: Profile, ID, Credentials &amp; Background Check (Demo)</h2>
-          <p class="muted">Share up to 5 sentences on why you love teaching, attach demo ID and credential files, and upload background check documents without entering an SSN.</p>
+          <p class="muted">Share up to 5 sentences on why you love teaching, attach or record a profile intro video, provide credential documents, and upload background check documents without entering an SSN.</p>
         </div>
       </div>
 
@@ -344,11 +344,11 @@
           </div>
 
           <div class="field">
-            <label for="pitchVideoMode">Optional Profile Intro Video Source</label>
+            <label for="pitchVideoMode">Profile Intro Video (Add Existing Video or Record New)</label>
             <select id="pitchVideoMode" name="pitchVideoMode">
               <option value="url">Paste URL (YouTube / MP4 demo link)</option>
-              <option value="upload">Upload Video File from Device</option>
-              <option value="record">Record Video from Device (Camera &amp; Mic)</option>
+              <option value="upload">Upload Existing Video File from Device</option>
+              <option value="record">Record New Intro Video (Camera &amp; Mic)</option>
             </select>
 
             <div id="videoUrlPanel" class="video-source-panel">
@@ -379,7 +379,7 @@
 
         <hr class="teacher-divider" />
 
-        <h3 class="sub-section-title">ID, Credentials &amp; Background Check Information (SSN Not Required • Demo — Not Saved)</h3>
+        <h3 class="sub-section-title">ID, Credential Documents &amp; Background Check (SSN Not Required • Demo — Not Saved)</h3>
         <p class="muted demo-privacy-note">
           Demo concept only: no SSN is needed or asked for here. Screening fields and document uploads below are never saved to localStorage or sent to a server. Do not enter real sensitive personal data.
         </p>
@@ -414,7 +414,6 @@
             <select id="credentialsSourceMode" name="credentialsSourceMode">
               <option value="upload">Upload File (PDF, JPG, PNG)</option>
               <option value="camera">Capture Photo from Device Camera</option>
-              <option value="record">Record Short Clip from Device</option>
             </select>
 
             <div id="credentialsUploadPanel" class="video-source-panel">
@@ -429,15 +428,6 @@
               </div>
               <video id="credCameraLiveVideo" class="doc-camera-preview" autoplay playsinline muted hidden></video>
               <img id="credCapturedImagePreview" class="doc-image-preview" alt="Captured credential demo preview" hidden />
-            </div>
-
-            <div id="credentialsRecordPanel" class="video-source-panel" hidden>
-              <div class="record-controls">
-                <button type="button" id="startCredRecordBtn" class="btn">Start Recording</button>
-                <button type="button" id="stopCredRecordBtn" class="btn" disabled>Stop Recording</button>
-                <button type="button" id="clearCredRecordBtn" class="btn">Clear Clip</button>
-              </div>
-              <video id="credRecordedVideoPreview" class="doc-camera-preview" controls playsinline hidden></video>
             </div>
 
             <span class="hint" id="credentialsFileStatus">No credentials file or capture selected yet</span>
@@ -583,3 +573,8 @@
   <script src="script.js"></script>
 </body>
 </html>
+<div class="form-actions">
+          <button type="submit" class="btn btn-primary">Submit Demo Pitch &amp; Verification Packet</button>
+          <button type="button" id="fillVerificationSampleBtn" class="btn">Fill Demo Verification Sample</button>
+          <button type="button" id="clearScreeningDocsBtn" class="btn">Clear Screening &amp; Docs</button>
+        </div>
