@@ -346,6 +346,10 @@ body {
   border-radius: 8px;
 }
 
+.account-video-box {
+  margin-top: 12px;
+}
+
 .video-source-panel {
   margin-top: 8px;
 }
@@ -547,8 +551,27 @@ input[type="file"] {
   min-width: 240px;
 }
 
+.editorial-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.editorial-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #ffffff;
+  color: var(--muted);
+  border: 1px solid #d7cfc0;
+}
+
 .editorial-name {
-  margin: 6px 0 2px;
+  margin: 4px 0 2px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.85rem;
   line-height: 1.15;
