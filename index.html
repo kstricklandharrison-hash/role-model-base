@@ -9,384 +9,430 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#" data-view="directory">MentorBridge</a>
+      <a class="brand" href="#browse" data-screen="browse">MentorBridge</a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <button type="button" class="nav-btn active" data-view="directory">Profiles &amp; Booking</button>
-        <button type="button" class="nav-btn" data-view="join">Join &amp; Approval</button>
-        <button type="button" class="nav-btn" data-view="login">Login</button>
-        <button type="button" class="nav-btn" data-view="signup">Sign Up</button>
-        <button type="button" class="nav-btn" data-view="builder">Profile Sheet Builder</button>
+        <button type="button" class="nav-tab active" data-screen="browse">Browse &amp; Book</button>
+        <button type="button" class="nav-tab" data-screen="join">Join / Pitch</button>
+        <button type="button" class="nav-tab" data-screen="account">Teacher Account</button>
       </nav>
     </div>
     <div class="demo-banner" role="note">
-      Concept Demo • Click a name to open their profile, see how they invest in your child's future, and book right on the page
+      Concept Demo • Separate Screens for Easy Viewing • Placeholder Profiles, Demo Uploads &amp; Booking Flow Only
     </div>
   </header>
 
   <main class="container">
-    <!-- VIEW 1: DIRECTORY + DEDICATED PROFILE SHEET + RIGHT-ON-PAGE BOOKING -->
-    <section id="view-directory" class="app-view">
-      <div class="hero-compact">
-        <div>
-          <p class="eyebrow">Caring Mentors &amp; Independent Teachers</p>
-          <h1>Teachers &amp; mentors who care about your child’s future as much as you do</h1>
+    <!-- SCREEN 1: BROWSE PROFILES + BOOKING -->
+    <section id="screen-browse" class="screen-panel">
+      <section class="hero">
+        <p class="eyebrow">Structured Mentorship &amp; Independent Teaching</p>
+        <h1>Teachers &amp; mentors who care about your child’s future as much as you do</h1>
+        <p class="hero-sub">
+          Explore mentors and independent teachers, see how they support steady growth and long-term habits,
+          and book a session directly.
+        </p>
+      </section>
+
+      <section id="profiles" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Sample Role-Model Profiles</h2>
+            <p class="muted">Filter by verification status or open a profile to preview details and book.</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter role models">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="verified">Verified Only</button>
+            <button type="button" class="filter-btn" data-filter="screening">Screening</button>
+          </div>
         </div>
-        <div class="filter-group" role="group" aria-label="Filter profiles">
-          <button type="button" class="filter-btn active" data-filter="all">All</button>
-          <button type="button" class="filter-btn" data-filter="role-model">Role Models</button>
-          <button type="button" class="filter-btn" data-filter="teacher">Independent Teachers</button>
+        <div id="roleModelGrid" class="card-grid"></div>
+      </section>
+
+      <section id="teachers" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Independent Teachers: Homeschool &amp; Online</h2>
+            <p class="muted">Clear teaching approach, recording options, and direct booking.</p>
+          </div>
         </div>
-      </div>
+        <div id="teacherGrid" class="card-grid"></div>
+      </section>
 
-      <div class="directory-layout">
-        <!-- Left: Clickable Names -->
-        <aside class="name-roster" aria-label="People list">
-          <h2 class="roster-heading">Click a Name to Open Profile</h2>
-          <div id="rosterList" class="roster-list"></div>
-        </aside>
-
-        <!-- Right: Dedicated Profile Sheet + Right-On-Page Booking -->
-        <div class="profile-and-booking-stack">
-          <article id="profileSheet" class="profile-sheet" aria-live="polite">
-            <div class="sheet-top">
-              <div class="portrait-ring">
-                <img id="sheetAvatar" class="sheet-avatar" alt="Profile portrait" />
-                <div id="sheetInitials" class="sheet-initials">JM</div>
-              </div>
-
-              <div class="sheet-identity">
-                <div class="sheet-badge-row">
-                  <span class="badge" id="sheetStatus">Verified</span>
-                  <span class="soft-pill" id="sheetCategoryLabel">Role Model / Mentor</span>
-                </div>
-                <h2 id="sheetName" class="sheet-name">Jordan M.</h2>
-                <p id="sheetHeadline" class="sheet-headline">Math &amp; Study Habits Mentor • Ages 9–14</p>
-                <p id="sheetMetaLine" class="sheet-meta-line">Online &amp; Local Demo • Recordings/Recaps on request</p>
-                <div class="sheet-actions">
-                  <a href="#inlineBookingCard" id="jumpInlineBookingBtn" class="btn btn-primary">Book Right Here</a>
-                  <button type="button" id="editCurrentInBuilderBtn" class="btn">Customize Profile</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="future-care-banner">
-              <span class="future-care-label">Why Your Child’s Future Matters to Me</span>
-              <p id="sheetFutureCommitment" class="future-care-copy"></p>
-            </div>
-
-            <hr class="sheet-rule" />
-
-            <div class="sheet-sections-grid">
-              <section class="sheet-col">
-                <h3>Why I Love Teaching</h3>
-                <p id="sheetWhy" class="sheet-copy"></p>
-
-                <h3>How I Help Your Child Succeed</h3>
-                <ul id="sheetSuccessList" class="clean-list"></ul>
-
-                <h3>What Else Families Should Know</h3>
-                <ul id="sheetExtraList" class="clean-list"></ul>
-              </section>
-
-              <section class="sheet-col">
-                <h3>Intro Video</h3>
-                <p id="sheetVideoCaption" class="muted"></p>
-                <div id="sheetVideoBox" class="sheet-video-box"></div>
-
-                <div class="sheet-note-box">
-                  <strong>Session &amp; Recap Approach</strong>
-                  <p id="sheetRecordingText" class="muted"></p>
-                </div>
-              </section>
-            </div>
-          </article>
-
-          <!-- Right-On-Page Booking Box Directly Below the Active Profile -->
-          <section id="inlineBookingCard" class="inline-booking-card" aria-label="Book on this page">
-            <div class="section-head">
-              <div>
-                <span class="badge">Book Right on This Page</span>
-                <h2 id="bookingHeading">Book a Session with Jordan M.</h2>
-                <p class="muted">Pick your format, time window, and recap/recording preference—no page jump needed.</p>
-              </div>
-            </div>
-
-            <form id="bookingForm" novalidate>
-              <div class="form-grid">
-                <div class="field">
-                  <label for="bookingFormat">Session Format</label>
-                  <select id="bookingFormat">
-                    <option value="Online Session">Online Session</option>
-                    <option value="In-Person / Local (Demo)">In-Person / Local (Demo)</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="bookingSlot">Preferred Time Window</label>
-                  <select id="bookingSlot">
-                    <option value="Weekdays • 4:00 PM – 5:00 PM">Weekdays • 4:00 PM – 5:00 PM</option>
-                    <option value="Weekdays • 5:30 PM – 6:30 PM">Weekdays • 5:30 PM – 6:30 PM</option>
-                    <option value="Saturday • 10:00 AM – 11:00 AM">Saturday • 10:00 AM – 11:00 AM</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="bookingRecording">Recording / Recap Option</label>
-                  <select id="bookingRecording">
-                    <option value="Standard live session (no recording)">Standard live session (no recording)</option>
-                    <option value="Request online recording (parent permission)">Request online recording (parent permission)</option>
-                    <option value="Request recap notes / approved recording">Request recap notes / approved recording</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="bookingGoal">What matters most for your child right now or long-term?</label>
-                <input type="text" id="bookingGoal" placeholder="Example: Confidence in math, steady study habits, and speaking up in class" />
-              </div>
-
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Book Session Now (Demo)</button>
-                <span class="hint">Demo only: instant confirmation preview on this page.</span>
-              </div>
-
-              <div id="bookingConfirmation" class="status-box" role="status" aria-live="polite" hidden></div>
-            </form>
-          </section>
+      <section id="profileDetail" class="section detail-panel" aria-live="polite">
+        <div class="detail-header">
+          <div>
+            <span class="badge" id="detailStatus">Profile Preview</span>
+            <h2 id="detailName">Select a Role Model or Teacher</h2>
+            <p id="detailRole" class="muted">Click "Preview Profile" or "Book Session" on any card above.</p>
+          </div>
+          <button type="button" id="jumpToBookingBtn" class="btn btn-primary">Book This Person</button>
         </div>
-      </div>
-    </section>
+        <div class="detail-body">
+          <div class="detail-block">
+            <h3>Why I Love Teaching / Mentoring (Up to 5 Sentences)</h3>
+            <p id="detailWhy" class="prose-block"></p>
+          </div>
+          <div class="detail-block">
+            <h3>How I Help Your Child Succeed</h3>
+            <ul id="detailSuccessList" class="clean-list"></ul>
+          </div>
+          <div class="detail-meta-row">
+            <div class="meta-box">
+              <strong>Session Recordings</strong>
+              <p id="detailRecording"></p>
+            </div>
+            <div class="meta-box">
+              <strong>Optional Intro Video</strong>
+              <p id="detailVideoInfo"></p>
+              <div id="detailVideoPreview" class="video-preview-box" hidden></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <!-- VIEW 2: JOIN & DEMO NEXT STEP (WAIT FOR APPROVAL EMAIL) -->
-    <section id="view-join" class="app-view" hidden>
-      <div class="centered-card">
-        <span class="badge">Step 1 • Join &amp; Verification</span>
-        <h2>Join MentorBridge (Demo)</h2>
-        <p class="muted">Submit your demo details. After submitting, you will see the Next Step screen telling you to wait for an approval email before making your profile.</p>
-
-        <form id="joinForm" class="mt-16" novalidate>
+      <section id="booking" class="section booking-section">
+        <div class="section-head">
+          <div>
+            <h2>Direct Session Booking (Concept Demo)</h2>
+            <p class="muted">Choose a mentor or teacher, select online or in-person/local format, and set recording preferences.</p>
+          </div>
+        </div>
+        <form id="bookingForm" class="card-form" novalidate>
           <div class="form-grid">
             <div class="field">
-              <label for="joinName">Display Name</label>
-              <input type="text" id="joinName" placeholder="Example: Ms. Elena V." required />
+              <label for="bookingProvider">Role Model or Independent Teacher</label>
+              <select id="bookingProvider" name="bookingProvider" required></select>
             </div>
             <div class="field">
-              <label for="joinRole">Role Type</label>
-              <select id="joinRole">
-                <option value="role-model">Role Model / Mentor</option>
-                <option value="teacher">Independent Teacher</option>
+              <label for="bookingFormat">Session Format</label>
+              <select id="bookingFormat" name="bookingFormat">
+                <option value="Online Session">Online Session</option>
+                <option value="In-Person / Local (Demo)">In-Person / Local (Demo)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bookingSlot">Preferred Time Window</label>
+              <select id="bookingSlot" name="bookingSlot">
+                <option value="Weekdays • 4:00 PM – 5:00 PM">Weekdays • 4:00 PM – 5:00 PM</option>
+                <option value="Weekdays • 5:30 PM – 6:30 PM">Weekdays • 5:30 PM – 6:30 PM</option>
+                <option value="Saturday • 10:00 AM – 11:00 AM">Saturday • 10:00 AM – 11:00 AM</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bookingRecording">Session Recording / Recap Option</label>
+              <select id="bookingRecording" name="bookingRecording">
+                <option value="Standard live session (no recording)">Standard live session (no recording)</option>
+                <option value="Request online recording (parent permission)">Request online recording (parent permission)</option>
+                <option value="Request recap notes / approved recording">Request recap notes / approved recording</option>
               </select>
             </div>
           </div>
-
           <div class="field">
-            <div class="label-row">
-              <label for="joinWhy">Why I Love Teaching (Max 5 sentences)</label>
-              <span id="joinSentenceCounter" class="counter-pill">0 / 5 sentences</span>
-            </div>
-            <textarea id="joinWhy" rows="3" placeholder="Up to 5 sentences on why you love teaching or mentoring..."></textarea>
+            <label for="bookingGoal">Student Focus / Goal (Keep brief)</label>
+            <input type="text" id="bookingGoal" name="bookingGoal" placeholder="Example: Building confidence in fractions and steady weekly study habits" />
           </div>
-
-          <div class="field">
-            <label for="joinFuture">Why Your Child’s Future Matters to Me</label>
-            <input type="text" id="joinFuture" placeholder="Example: Helping young learners build lifelong confidence and independent habits" />
-          </div>
-
-          <div class="field">
-            <label for="joinExtraInfo">Other Things People Should Know (Separate with commas)</label>
-            <input type="text" id="joinExtraInfo" placeholder="Example: CPR certified, 4 yrs homeschooling, Patient with shy learners" />
-          </div>
-
-          <div class="form-grid">
-            <div class="field">
-              <label for="joinIdFile">Demo ID File (PDF, JPG, PNG)</label>
-              <input type="file" id="joinIdFile" accept=".pdf,.jpg,.jpeg,.png" />
-            </div>
-            <div class="field">
-              <label for="joinCredFile">Demo Credentials File (PDF, JPG, PNG)</label>
-              <input type="file" id="joinCredFile" accept=".pdf,.jpg,.jpeg,.png" />
-            </div>
-          </div>
-
-          <label class="check-chip mb-14">
-            <input type="checkbox" id="joinConsent" />
-            <span>I understand this is a demo review and I must wait for my approval email before building my profile.</span>
-          </label>
-
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Submit for Demo Review</button>
-            <button type="button" id="fillJoinDemoBtn" class="btn">Fill Sample</button>
+            <button type="submit" class="btn btn-primary">Confirm Demo Booking Request</button>
+            <span class="hint">Demo only: no charge or real calendar invite is sent.</span>
           </div>
+          <div id="bookingConfirmation" class="status-box" role="status" aria-live="polite" hidden></div>
         </form>
-
-        <div id="joinNextStepScreen" class="next-step-box" hidden>
-          <span class="badge">Demo Next Step • Waiting for Approval Email</span>
-          <h3>You Cannot Make Your Profile Yet — Wait for Your Approval Email</h3>
-          <p class="muted">
-            Your demo application has been submitted. <strong>You cannot create your profile yet.</strong>
-            Please wait for an email saying you are approved, then click the link below to go to the login page and get started.
-          </p>
-          <div class="demo-email-card">
-            <div class="hint">Simulated Approval Email Received:</div>
-            <button type="button" id="approvalEmailLinkBtn" class="link-action-btn">
-              You’re Approved — Click Here to Open Login &amp; Get Started →
-            </button>
-          </div>
-        </div>
-      </div>
+      </section>
     </section>
 
-    <!-- VIEW 3: SEPARATE LOGIN PAGE -->
-    <section id="view-login" class="app-view" hidden>
-      <div class="centered-card auth-narrow">
-        <span class="badge">Approved Applicant Access</span>
-        <h2>Login</h2>
-        <p class="muted">Enter your login information to open your Demo Profile Sheet.</p>
-        <p id="fromApprovalBanner" class="notice-banner" hidden>
-          Approval link opened! Sign in below to start creating your profile.
+    <!-- SCREEN 2: JOIN / PITCH & SCREENING (SEPARATE FROM TEACHER ACCOUNT) -->
+    <section id="screen-join" class="screen-panel" hidden>
+      <div class="screen-top-bar">
+        <div>
+          <span class="badge">Step 1 • Join &amp; Review</span>
+          <h2>Join / Pitch: Profile, ID, Credentials &amp; Background Check (Demo)</h2>
+          <p class="muted">Complete your application below. Once approved, you will receive an email letting you know you are able to make an account.</p>
+        </div>
+        <button type="button" class="btn" data-screen="account">Go to Teacher Account</button>
+      </div>
+
+      <form id="pitchForm" class="card-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="pitchName">Public Display Name</label>
+            <input type="text" id="pitchName" name="pitchName" placeholder="Example: Jordan M. or Ms. Elena V." required />
+          </div>
+          <div class="field">
+            <label for="pitchRoleType">Role Type</label>
+            <select id="pitchRoleType" name="pitchRoleType">
+              <option value="Role Model / Mentor">Role Model / Mentor</option>
+              <option value="Independent Teacher (Homeschool &amp; Online)">Independent Teacher (Homeschool &amp; Online)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="pitchWhy">Why I Love Teaching / Mentoring (Max 5 sentences)</label>
+            <span id="sentenceCounter" class="counter-pill">0 / 5 sentences</span>
+          </div>
+          <textarea id="pitchWhy" name="pitchWhy" rows="4" placeholder="Write up to 5 clear sentences about why you love helping students learn without oversharing personal details." required></textarea>
+          <p id="sentenceWarning" class="warning-text" hidden>You have entered more than 5 sentences. Trim to 5 sentences or fewer to keep the profile concise.</p>
+        </div>
+
+        <div class="field">
+          <label for="pitchSuccess">How I Help Students Succeed (Separate points with commas)</label>
+          <input type="text" id="pitchSuccess" name="pitchSuccess" placeholder="Example: Break big topics into small steps, Check understanding out loud, Build weekly routine" />
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="pitchRecording">Offer Recordings / Recaps?</label>
+            <select id="pitchRecording" name="pitchRecording">
+              <option value="Online recordings available (with family consent)">Online recordings available (with family consent)</option>
+              <option value="Approved recordings &amp; session recaps on request">Approved recordings &amp; session recaps on request</option>
+              <option value="Written session recap notes only (no video recording)">Written session recap notes only (no video recording)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pitchVideoMode">Optional Profile Intro Video Source</label>
+            <select id="pitchVideoMode" name="pitchVideoMode">
+              <option value="url">Paste URL (YouTube / MP4 demo link)</option>
+              <option value="upload">Upload Video File from Device</option>
+              <option value="record">Record Video from Device (Camera &amp; Mic)</option>
+            </select>
+            <div id="videoUrlPanel" class="video-source-panel">
+              <input type="url" id="pitchVideoUrl" name="pitchVideoUrl" placeholder="Optional: https://www.youtube.com/watch?v=..." />
+            </div>
+            <div id="videoUploadPanel" class="video-source-panel" hidden>
+              <input type="file" id="pitchVideoFileInput" name="pitchVideoFileInput" accept="video/*" />
+              <span class="hint" id="pitchVideoFileStatus">No video file selected yet</span>
+            </div>
+            <div id="videoRecordPanel" class="video-source-panel" hidden>
+              <div class="record-controls">
+                <button type="button" id="startRecordVideoBtn" class="btn">Start Camera Recording</button>
+                <button type="button" id="stopRecordVideoBtn" class="btn" disabled>Stop Recording</button>
+                <button type="button" id="clearRecordedVideoBtn" class="btn">Clear Video</button>
+              </div>
+              <span class="hint" id="recordVideoStatus">Ready to record when you click Start Camera Recording.</span>
+              <video id="pitchRecordedVideoPreview" class="video-frame" controls playsinline hidden></video>
+            </div>
+          </div>
+        </div>
+
+        <hr class="teacher-divider" />
+        <h3 class="sub-section-title">ID, Credentials &amp; Background Check Information (Demo)</h3>
+        <p class="muted demo-privacy-note">
+          Demo concept only: use sample files or placeholder details for testing. Do not submit real SSNs or sensitive ID numbers in this browser demo.
         </p>
 
-        <form id="loginForm" class="mt-16" novalidate>
+        <div class="form-grid">
           <div class="field">
-            <label for="loginUser">Email or Username</label>
-            <input type="text" id="loginUser" placeholder="elena.demo@mentorbridge.org" />
+            <label for="idSourceMode">Photo / Government ID Source</label>
+            <select id="idSourceMode" name="idSourceMode">
+              <option value="upload">Upload File (PDF, JPG, PNG)</option>
+              <option value="camera">Capture Photo from Device Camera</option>
+            </select>
+            <div id="idUploadPanel" class="video-source-panel">
+              <input type="file" id="idUploadInput" name="idUploadInput" accept=".pdf,.jpg,.jpeg,.png" />
+            </div>
+            <div id="idCameraPanel" class="video-source-panel" hidden>
+              <div class="record-controls">
+                <button type="button" id="startIdCameraBtn" class="btn">Start Camera</button>
+                <button type="button" id="captureIdPhotoBtn" class="btn" disabled>Capture ID Photo</button>
+                <button type="button" id="clearIdSourceBtn" class="btn">Clear</button>
+              </div>
+              <video id="idCameraLiveVideo" class="doc-camera-preview" autoplay playsinline muted hidden></video>
+              <img id="idCapturedImagePreview" class="doc-image-preview" alt="Captured ID demo preview" hidden />
+            </div>
+            <span class="hint" id="idFileStatus">No ID file or capture selected yet</span>
+          </div>
+
+          <div class="field">
+            <label for="credentialsSourceMode">Teaching / Mentoring Credentials Source</label>
+            <select id="credentialsSourceMode" name="credentialsSourceMode">
+              <option value="upload">Upload File (PDF, JPG, PNG)</option>
+              <option value="camera">Capture Photo from Device Camera</option>
+            </select>
+            <div id="credentialsUploadPanel" class="video-source-panel">
+              <input type="file" id="credentialsUploadInput" name="credentialsUploadInput" accept=".pdf,.jpg,.jpeg,.png" />
+            </div>
+            <div id="credentialsCameraPanel" class="video-source-panel" hidden>
+              <div class="record-controls">
+                <button type="button" id="startCredCameraBtn" class="btn">Start Camera</button>
+                <button type="button" id="captureCredPhotoBtn" class="btn" disabled>Capture Credential Photo</button>
+                <button type="button" id="clearCredSourceBtn" class="btn">Clear</button>
+              </div>
+              <video id="credCameraLiveVideo" class="doc-camera-preview" autoplay playsinline muted hidden></video>
+              <img id="credCapturedImagePreview" class="doc-image-preview" alt="Captured credential demo preview" hidden />
+            </div>
+            <span class="hint" id="credentialsFileStatus">No credentials file or capture selected yet</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="bgLegalName">Full Legal Name (For Background Check)</label>
+            <input type="text" id="bgLegalName" name="bgLegalName" placeholder="Example: Elena Vance (Demo)" />
           </div>
           <div class="field">
-            <label for="loginPass">Passcode</label>
-            <input type="password" id="loginPass" placeholder="Enter demo passcode" />
+            <label for="bgJurisdiction">State / Region for Screening</label>
+            <input type="text" id="bgJurisdiction" name="bgJurisdiction" placeholder="Example: North Carolina / Online" />
           </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Log In &amp; Open Profile</button>
-            <button type="button" id="fillLoginDemoBtn" class="btn">Fill Demo Login</button>
-            <button type="button" class="btn" data-view="signup">Need Sign Up?</button>
+          <div class="field">
+            <label for="bgExperienceNote">Credentials &amp; Screening Notes</label>
+            <input type="text" id="bgExperienceNote" name="bgExperienceNote" placeholder="Example: Teaching license / CPR / prior youth mentoring notes" />
           </div>
-          <p id="loginError" class="warning-text" hidden>Please enter both an email/username and passcode.</p>
-        </form>
-      </div>
+        </div>
+
+        <div class="field">
+          <label class="check-chip">
+            <input type="checkbox" id="bgConsentCheckbox" name="bgConsentCheckbox" />
+            <span>I consent to a demo background check &amp; credential review workflow for MentorBridge onboarding.</span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Submit Demo Pitch &amp; Verification Packet</button>
+          <button type="button" id="fillVerificationSampleBtn" class="btn">Fill Demo Verification Sample</button>
+        </div>
+
+        <div id="pitchPreviewOutput" class="status-box" role="status" aria-live="polite" hidden></div>
+
+        <div id="approvalEmailNotice" class="approval-notice-box" role="status" aria-live="polite" hidden>
+          <span class="badge">Application Submitted • Pending Approval</span>
+          <h3>You Will Receive an Email Once Approved</h3>
+          <p class="muted">
+            Your join &amp; verification packet is complete. Once approved, you will receive an email letting you know
+            that you are able to make an account.
+          </p>
+          <button type="button" id="previewAccountAfterApprovalBtn" class="btn">
+            Demo Shortcut: Open Teacher Account Screen
+          </button>
+        </div>
+      </form>
     </section>
 
-    <!-- VIEW 4: SEPARATE SIGN UP PAGE -->
-    <section id="view-signup" class="app-view" hidden>
-      <div class="centered-card auth-narrow">
-        <span class="badge">New Demo Account</span>
-        <h2>Sign Up</h2>
-        <p class="muted">Separate from Login. Create your demo account first, then use Login after approval.</p>
-
-        <form id="signupForm" class="mt-16" novalidate>
-          <div class="field">
-            <label for="signupName">Full Name</label>
-            <input type="text" id="signupName" placeholder="Ms. Elena V." />
-          </div>
-          <div class="field">
-            <label for="signupEmail">Email</label>
-            <input type="email" id="signupEmail" placeholder="elena.demo@mentorbridge.org" />
-          </div>
-          <div class="field">
-            <label for="signupPass">Create Passcode</label>
-            <input type="password" id="signupPass" placeholder="Create a demo passcode" />
-          </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Create Account</button>
-            <button type="button" class="btn" data-view="login">Go to Login</button>
-          </div>
-          <p id="signupFeedback" class="status-box" hidden></p>
-        </form>
-      </div>
-    </section>
-
-    <!-- VIEW 5: PROFILE SHEET BUILDER -->
-    <section id="view-builder" class="app-view" hidden>
-      <div class="builder-header-row">
+    <!-- SCREEN 3: SEPARATE TEACHER ACCOUNT (INSPIRED BY YOUR SCREEN) -->
+    <section id="screen-account" class="screen-panel" hidden>
+      <div class="screen-top-bar">
         <div>
-          <span class="badge">Logged In • Profile Sheet Builder</span>
-          <h2 id="builderWelcomeTitle">Build Your Profile Sheet</h2>
-          <p class="muted">Show how you care about a child’s future, add your intro video, and share what families should know.</p>
+          <span class="badge">Separate Account Screen</span>
+          <h2>Teacher Account</h2>
+          <p class="muted">For approved teachers to set up and view their profile card.</p>
         </div>
         <div class="form-actions">
-          <button type="button" id="publishToDirectoryBtn" class="btn btn-primary">Save &amp; View Profile</button>
-          <button type="button" id="logoutBuilderBtn" class="btn">Log Out</button>
+          <button type="button" class="btn" data-screen="join">Back to Join Page</button>
+          <button type="button" id="useDefaultTeacherPageBtn" class="btn">Use Default Page</button>
         </div>
       </div>
 
-      <div class="builder-two-col">
-        <div class="soft-card">
-          <div class="field">
-            <label for="builderName">Name</label>
-            <input type="text" id="builderName" placeholder="Dr. / Ms. / Coach Name" />
-          </div>
-          <div class="field">
-            <label for="builderHeadline">Title &amp; Focus</label>
-            <input type="text" id="builderHeadline" placeholder="Example: Independent Educator • Reading & Study Skills" />
-          </div>
-          <div class="form-grid">
-            <div class="field">
-              <label for="builderPhotoFile">Portrait Photo</label>
-              <input type="file" id="builderPhotoFile" accept="image/*" />
+      <!-- Editorial Profile Card Inspired by Your Screen -->
+      <article id="teacherAccountView" class="editorial-account-card" aria-live="polite">
+        <div id="teacherBannerPreview" class="editorial-banner" hidden></div>
+        <div class="editorial-card-inner">
+          <div class="editorial-header">
+            <div class="editorial-portrait-frame">
+              <img id="teacherAvatarPreview" class="editorial-avatar" alt="Teacher professional profile photo" hidden />
+              <div id="teacherInitialsFallback" class="editorial-initials">EV</div>
             </div>
-            <div class="field">
-              <label for="builderTheme">Card Tone</label>
-              <select id="builderTheme">
-                <option value="warm-editorial">Warm Editorial</option>
-                <option value="calm-blue">Calm MentorBridge Blue</option>
-                <option value="forest-sage">Forest &amp; Sage</option>
-              </select>
+
+            <div class="editorial-identity">
+              <span class="badge" id="teacherSessionBadge">Default Page Mode</span>
+              <h3 id="teacherViewName" class="editorial-name">Default Teacher Page</h3>
+              <p id="teacherViewFocus" class="editorial-role">Standard MentorBridge layout • No custom banner</p>
+              <p id="teacherViewContactLine" class="editorial-contact">MentorBridge Demo • Ready for Profile Setup</p>
             </div>
           </div>
 
-          <div class="field">
-            <label for="builderFuture">Why Your Child’s Future Matters to Me</label>
-            <textarea id="builderFuture" rows="2" placeholder="How do you invest in their confidence, habits, and future growth?"></textarea>
-          </div>
+          <hr class="editorial-divider" />
 
-          <div class="field">
-            <label for="builderVideoUrl">Intro Video URL (YouTube / MP4)</label>
-            <input type="url" id="builderVideoUrl" placeholder="https://www.youtube.com/watch?v=..." />
+          <div class="editorial-columns">
+            <div class="editorial-col">
+              <h4>PROFILE SUMMARY</h4>
+              <p id="teacherViewSummary" class="editorial-text"></p>
+            </div>
+            <div class="editorial-col">
+              <h4>GRADES &amp; SPECIALTIES</h4>
+              <p id="teacherViewScope" class="editorial-text"></p>
+            </div>
           </div>
-          <div class="field">
-            <label for="builderVideoFile">Or Upload Video File</label>
-            <input type="file" id="builderVideoFile" accept="video/*" />
-          </div>
+        </div>
+      </article>
 
+      <!-- Account Setup Controls Below the Profile Card -->
+      <div class="card-form mt-20">
+        <div class="form-grid">
           <div class="field">
-            <label for="builderWhy">Why I Love Teaching (Up to 5 sentences)</label>
-            <textarea id="builderWhy" rows="3"></textarea>
+            <label for="teacherAuthMode">Account Action</label>
+            <select id="teacherAuthMode">
+              <option value="signin">Sign In (Demo)</option>
+              <option value="signup">Create Account (After Approval Email)</option>
+            </select>
           </div>
           <div class="field">
-            <label for="builderSuccess">How Kids Succeed (Comma-separated)</label>
-            <input type="text" id="builderSuccess" placeholder="Step-by-step practice, Weekly check-ins, Calm confidence" />
+            <label for="teacherAccountName">Teacher Display Name</label>
+            <input type="text" id="teacherAccountName" placeholder="Example: Dr. Jessica Jones or Ms. Elena V." />
           </div>
           <div class="field">
-            <label for="builderExtra">Other Things Families Should Know (Comma-separated)</label>
-            <input type="text" id="builderExtra" placeholder="Ages 8–14, Background check demo verified, Session recaps included" />
+            <label for="teacherSubjectFocus">Title / Teaching Focus</label>
+            <input type="text" id="teacherSubjectFocus" placeholder="Example: Independent Educator • Reading & Study Skills" />
           </div>
         </div>
 
-        <article id="builderLiveSheet" class="profile-sheet theme-warm-editorial">
-          <div class="sheet-top">
-            <div class="portrait-ring">
-              <img id="builderPreviewAvatar" class="sheet-avatar" alt="Preview portrait" hidden />
-              <div id="builderPreviewInitials" class="sheet-initials">MB</div>
-            </div>
-            <div class="sheet-identity">
-              <span class="badge">Live Profile Sheet</span>
-              <h3 id="builderPreviewName" class="sheet-name">Your Name</h3>
-              <p id="builderPreviewHeadline" class="sheet-headline">Your Teaching / Mentoring Focus</p>
-            </div>
-          </div>
+        <div class="form-actions mb-16">
+          <button type="button" id="teacherAuthSubmitBtn" class="btn btn-primary">Save Teacher Account</button>
+          <button type="button" id="teacherSignOutBtn" class="btn">Sign Out</button>
+        </div>
 
-          <div class="future-care-banner">
-            <span class="future-care-label">Why Your Child’s Future Matters to Me</span>
-            <p id="builderPreviewFuture" class="future-care-copy"></p>
-          </div>
+        <hr class="teacher-divider" />
 
-          <hr class="sheet-rule" />
-          <h3>Why I Love Teaching</h3>
-          <p id="builderPreviewWhy" class="sheet-copy"></p>
-          <h3>How Kids Succeed</h3>
-          <ul id="builderPreviewSuccess" class="clean-list"></ul>
-          <h3>Other Things Families Should Know</h3>
-          <ul id="builderPreviewExtra" class="clean-list"></ul>
-          <h3>Intro Video</h3>
-          <div id="builderPreviewVideo" class="sheet-video-box"></div>
-        </article>
+        <div class="form-grid">
+          <div class="field">
+            <label for="teacherAccentSelect">Page Accent Color</label>
+            <select id="teacherAccentSelect">
+              <option value="#2c4c3b">Warm Forest (#2c4c3b)</option>
+              <option value="#1d4ed8">MentorBridge Blue (#1d4ed8)</option>
+              <option value="#0f766e">Calm Teal (#0f766e)</option>
+              <option value="#4338ca">Indigo (#4338ca)</option>
+              <option value="#334155">Classic Slate (#334155)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="teacherPhotoInput">Profile Picture (Must be professional)</label>
+            <input type="file" id="teacherPhotoInput" accept="image/*" />
+            <span class="hint professional-note">Required standard: Must be a clear, respectful, professional photo or headshot.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="teacherBannerInput">Optional Banner Image</label>
+          <input type="file" id="teacherBannerInput" accept="image/*" />
+          <span class="hint">Optional—leave empty to keep the calm editorial card look without a banner.</span>
+        </div>
+
+        <div class="teacher-scope-grid">
+          <fieldset class="field scope-fieldset">
+            <legend>Grade Levels Taught</legend>
+            <div class="checkbox-row">
+              <label class="check-chip"><input type="checkbox" class="teacher-grade-checkbox" value="K–2" /><span>K–2</span></label>
+              <label class="check-chip"><input type="checkbox" class="teacher-grade-checkbox" value="3–5" /><span>3–5</span></label>
+              <label class="check-chip"><input type="checkbox" class="teacher-grade-checkbox" value="6–8" /><span>6–8</span></label>
+              <label class="check-chip"><input type="checkbox" class="teacher-grade-checkbox" value="9–12" /><span>9–12</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field scope-fieldset">
+            <legend>Subject Specialty Tags</legend>
+            <div id="subjectTagSelector" class="tag-selector" role="group" aria-label="Subject specialty tags">
+              <button type="button" class="specialty-tag-btn" data-specialty="Math &amp; Problem Solving">Math &amp; Problem Solving</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="Reading Confidence">Reading Confidence</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="Writing &amp; Foundations">Writing &amp; Foundations</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="STEM &amp; Science">STEM &amp; Science</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="Study Habits &amp; Routines">Study Habits &amp; Routines</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="Homeschool Support">Homeschool Support</button>
+            </div>
+            <div class="custom-tag-row">
+              <input type="text" id="customSpecialtyInput" placeholder="Add a custom specialty tag (e.g., Executive Functioning)" />
+              <button type="button" id="addCustomSpecialtyBtn" class="btn">Add Tag</button>
+            </div>
+          </fieldset>
+        </div>
       </div>
     </section>
   </main>
