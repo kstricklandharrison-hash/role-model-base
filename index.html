@@ -286,7 +286,7 @@
       <div class="section-head">
         <div>
           <h2>Join / Pitch: Profile, ID, Credentials &amp; Background Check (Demo)</h2>
-          <p class="muted">Share up to 5 sentences on why you love teaching, attach demo ID and credential files, and enter background check details for review.</p>
+          <p class="muted">Share up to 5 sentences on why you love teaching, attach demo ID and credential files, and upload background check documents without entering an SSN.</p>
         </div>
       </div>
 
@@ -379,9 +379,9 @@
 
         <hr class="teacher-divider" />
 
-        <h3 class="sub-section-title">ID, Credentials &amp; Background Check Information (Demo — Not Saved)</h3>
+        <h3 class="sub-section-title">ID, Credentials &amp; Background Check Information (SSN Not Required • Demo — Not Saved)</h3>
         <p class="muted demo-privacy-note">
-          Demo concept only: screening fields below mirror real onboarding questions for testing and are never saved to localStorage or sent to a server. Do not enter real SSNs or sensitive personal data.
+          Demo concept only: no SSN is needed or asked for here. Screening fields and document uploads below are never saved to localStorage or sent to a server. Do not enter real sensitive personal data.
         </p>
 
         <div class="form-grid">
@@ -538,9 +538,35 @@
         </div>
 
         <div class="field">
+          <label for="bgConsentDocInput">Background Check Authorization / Consent Form (PDF, JPG, PNG — Demo)</label>
+          <input type="file" id="bgConsentDocInput" name="bgConsentDocInput" accept=".pdf,.jpg,.jpeg,.png" />
+          <span class="hint" id="bgConsentDocStatus">No consent form uploaded yet</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="bgFingerprintDocInput">Fingerprint / Live Scan / Clearance Receipt (PDF, JPG, PNG — Demo)</label>
+            <input type="file" id="bgFingerprintDocInput" name="bgFingerprintDocInput" accept=".pdf,.jpg,.jpeg,.png" />
+            <span class="hint" id="bgFingerprintDocStatus">No fingerprint/clearance receipt uploaded yet</span>
+          </div>
+
+          <div class="field">
+            <label for="bgAdditionalDocsInput">Additional Background Check Documents (Multiple PDF, JPG, PNG — Demo)</label>
+            <input
+              type="file"
+              id="bgAdditionalDocsInput"
+              name="bgAdditionalDocsInput"
+              accept=".pdf,.jpg,.jpeg,.png"
+              multiple
+            />
+            <span class="hint" id="bgAdditionalDocsStatus">No extra background documents uploaded yet</span>
+          </div>
+        </div>
+
+        <div class="field">
           <label class="check-chip">
             <input type="checkbox" id="bgConsentCheckbox" name="bgConsentCheckbox" />
-            <span>I consent to a demo background check &amp; credential review workflow for MentorBridge onboarding.</span>
+            <span>I consent to a demo background check &amp; credential review workflow for MentorBridge onboarding (no SSN required).</span>
           </label>
         </div>
 
