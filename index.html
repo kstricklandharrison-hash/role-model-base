@@ -586,3 +586,137 @@
   <script src="script.js"></script>
 </body>
 </html>
+<div id="approvalLoginHandoff" class="approval-handoff" hidden>
+  <div>
+    <strong>Approved for Profile &amp; Account Setup (Demo)</strong>
+    <p class="muted">Your demo packet passed review. Continue to the login page to enter your login information and build your profile.</p>
+  </div>
+  <button type="button" id="goToLoginPageBtn" class="btn btn-primary">Continue to Login Page</button>
+</div>
+<section id="teacherAccount" class="section">
+  <div class="section-head">
+    <div>
+      <h2>Post-Approval Login &amp; Profile Setup</h2>
+      <p class="muted">Enter your login details after approval, then create your MentorBridge profile.</p>
+    </div>
+    <button type="button" id="useDefaultTeacherPageBtn" class="btn">Use Default Page</button>
+  </div>
+
+  <!-- Step 1: Login Page View -->
+  <div id="loginPageView" class="login-card">
+    <div class="login-badge-row">
+      <span class="badge" id="approvalGateBadge">Approved Applicant Access (Demo)</span>
+      <span class="hint">No real password is sent or stored externally</span>
+    </div>
+    <h3>Sign In to Create Your Profile</h3>
+    <p class="muted">Enter your login information below to unlock your profile builder.</p>
+
+    <form id="demoLoginForm" class="login-form-grid" novalidate>
+      <div class="field">
+        <label for="loginEmailInput">Email or Username</label>
+        <input type="text" id="loginEmailInput" placeholder="jordan.demo@mentorbridge.org" required />
+      </div>
+      <div class="field">
+        <label for="loginPasscodeInput">Demo Passcode / PIN</label>
+        <input type="password" id="loginPasscodeInput" placeholder="Enter any demo passcode" required />
+      </div>
+      <div class="field">
+        <label for="loginDisplayNameInput">Profile Name to Start With</label>
+        <input type="text" id="loginDisplayNameInput" placeholder="Jordan M. or Ms. Elena V." />
+      </div>
+      <div class="form-actions login-actions">
+        <button type="submit" class="btn btn-primary">Log In &amp; Build Profile</button>
+        <button type="button" id="fillDemoLoginBtn" class="btn">Fill Demo Login</button>
+      </div>
+      <p id="loginErrorMsg" class="warning-text" hidden>Please enter an email/username and passcode to continue.</p>
+    </form>
+  </div>
+
+  <!-- Step 2: Clean Profile Builder View (Only for Making a Profile) -->
+  <div id="profileBuilderView" class="profile-builder-shell" hidden>
+    <div class="builder-topbar">
+      <div>
+        <span class="badge">Logged In • Profile Builder</span>
+        <h3 id="loggedInUserLabel">Welcome, Demo Member</h3>
+      </div>
+      <button type="button" id="teacherSignOutBtn" class="btn">Log Out</button>
+    </div>
+
+    <div class="builder-split">
+      <div class="card-form builder-controls">
+        <div class="form-grid">
+          <div class="field">
+            <label for="teacherAccountName">Profile Display Name</label>
+            <input type="text" id="teacherAccountName" placeholder="Example: Ms. Elena V." />
+          </div>
+          <div class="field">
+            <label for="teacherSubjectFocus">Headline / Teaching Focus</label>
+            <input type="text" id="teacherSubjectFocus" placeholder="Example: Math & Reading Mentor • Ages 8–13" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="teacherAccentSelect">Profile Accent Color</label>
+            <select id="teacherAccentSelect">
+              <option value="#1d4ed8">MentorBridge Blue (#1d4ed8)</option>
+              <option value="#0f766e">Calm Teal (#0f766e)</option>
+              <option value="#4338ca">Indigo (#4338ca)</option>
+              <option value="#334155">Classic Slate (#334155)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="teacherPhotoInput">Profile Photo (Clear &amp; Respectful)</label>
+            <input type="file" id="teacherPhotoInput" accept="image/*" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="teacherBannerInput">Optional Banner Image</label>
+          <input type="file" id="teacherBannerInput" accept="image/*" />
+        </div>
+
+        <div class="teacher-scope-grid">
+          <fieldset class="field scope-fieldset">
+            <legend>Grades</legend>
+            <div class="checkbox-row">
+              <label class="check-chip"><input type="checkbox" class="teacher-grade-checkbox" value="K–2" /><span>K–2</span></label>
+              <label class="check-chip"><input type="checkbox" class="teacher-grade-checkbox" value="3–5" /><span>3–5</span></label>
+              <label class="check-chip"><input type="checkbox" class="teacher-grade-checkbox" value="6–8" /><span>6–8</span></label>
+              <label class="check-chip"><input type="checkbox" class="teacher-grade-checkbox" value="9–12" /><span>9–12</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field scope-fieldset">
+            <legend>Specialties</legend>
+            <div id="subjectTagSelector" class="tag-selector">
+              <button type="button" class="specialty-tag-btn" data-specialty="Math &amp; Problem Solving">Math &amp; Problem Solving</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="Reading Confidence">Reading Confidence</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="Writing &amp; Foundations">Writing &amp; Foundations</button>
+              <button type="button" class="specialty-tag-btn" data-specialty="STEM &amp; Science">STEM &amp; Science</button>
+            </div>
+            <div class="custom-tag-row">
+              <input type="text" id="customSpecialtyInput" placeholder="Custom tag..." />
+              <button type="button" id="addCustomSpecialtyBtn" class="btn">Add</button>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <article id="teacherAccountView" class="teacher-account-card builder-preview-col" aria-live="polite">
+        <div id="teacherBannerPreview" class="teacher-banner-preview" hidden></div>
+        <div class="teacher-account-body">
+          <div class="teacher-profile-row">
+            <img id="teacherAvatarPreview" class="teacher-avatar-preview" alt="Profile photo preview" hidden />
+            <div>
+              <span class="badge" id="teacherSessionBadge">Profile Preview</span>
+              <h3 id="teacherViewName">Your New Profile</h3>
+              <p class="muted" id="teacherViewFocus">Add a headline, photo, grades, and tags</p>
+            </div>
+          </div>
+          <p class="muted" id="teacherViewSummary">Your profile card updates live as you edit your details.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
