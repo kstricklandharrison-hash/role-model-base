@@ -399,8 +399,9 @@ body {
 }
 
 input[type="text"],
+input[type="email"],
+input[type="password"],
 input[type="url"],
-input[type="date"],
 select,
 textarea {
   width: 100%;
@@ -443,6 +444,89 @@ input[type="file"] {
   border: 1px solid var(--success-border);
   color: var(--text);
   font-size: 0.92rem;
+}
+
+.next-step-card {
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 10px;
+}
+
+.next-step-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.demo-email-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.approval-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.account-mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.auth-panel-card {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.auth-panel-card h3 {
+  margin: 0 0 6px;
+}
+
+.auth-stack {
+  margin-top: 14px;
+}
+
+.profile-page-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.profile-page-bar h3 {
+  margin: 4px 0 0;
+}
+
+.profile-page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.9fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .profile-page-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .teacher-divider {
@@ -538,7 +622,6 @@ input[type="file"] {
 }
 
 .teacher-account-card {
-  margin-top: 18px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -602,64 +685,4 @@ input[type="file"] {
 
 .verification-summary-list li + li {
   margin-top: 4px;
-}
-.approval-handoff {
-  margin-top: 14px;
-  padding: 16px 18px;
-  border-radius: var(--radius);
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.login-card {
-  max-width: 540px;
-  margin: 0 auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-}
-
-.login-badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.login-form-grid {
-  margin-top: 16px;
-}
-
-.builder-topbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-  padding: 14px 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-.builder-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
-  gap: 20px;
-  align-items: start;
-}
-
-@media (max-width: 820px) {
-  .builder-split {
-    grid-template-columns: 1fr;
-  }
 }
