@@ -88,6 +88,14 @@ const profiles = [
   }
 ];
 
+function isPublicApproved(profile) {
+  return Boolean(profile) && profile.status === "Verified";
+}
+
+function getApprovedProfiles() {
+  return profiles.filter(isPublicApproved);
+}
+
 const screenPanels = {
   browse: document.getElementById("screen-browse"),
   join: document.getElementById("screen-join"),
@@ -166,7 +174,8 @@ const credCameraLiveVideoEl = document.getElementById("credCameraLiveVideo");
 const credCapturedImagePreviewEl = document.getElementById("credCapturedImagePreview");
 
 let activeFilter = "all";
-let selectedProfileId = profiles[0].id;
+const initialApproved = getApprovedProfiles();
+let selectedProfileId = initialApproved.length ? initialApproved[0].id : "";
 
 let mediaRecorder = null;
 let recordedChunks = [];
@@ -268,25 +277,45 @@ function renderCards() {
   roleModelGrid.innerHTML = "";
   teacherGrid.innerHTML = "";
 
-  const roleModels = profiles.filter((p) => {
+  const approvedOnly = getApprovedProfiles();
+
+  const roleModels = approvedOnly.filter((p) => {
     if (p.category !== "role-model") return false;
     if (activeFilter === "verified") return p.status === "Verified";
-    if (activeFilter === "screening") return p.status === "Screening";
     return true;
   });
 
   if (roleModels.length === 0) {
-    roleModelGrid.innerHTML = `<p class="muted">No sample role models match this filter.</p>`;
+    roleModelGrid.innerHTML = `<p class="muted">No approved role models match this filter.</p>`;
   } else {
     roleModels.forEach((p) => roleModelGrid.appendChild(createProfileCard(p)));
   }
 
-  const teachers = profiles.filter((p) => p.category === "teacher");
-  teachers.forEach((p) => teacherGrid.appendChild(createProfileCard(p)));
+  const teachers = approvedOnly.filter((p) => p.category === "teacher");
+  if (teachers.length === 0) {
+    teacherGrid.innerHTML = `<p class="muted">No approved independent teachers available yet.</p>`;
+  } else {
+    teachers.forEach((p) => teacherGrid.appendChild(createProfileCard(p)));
+  }
 }
 
 function renderProfileDetail(profileId, scrollIntoView = false) {
-  const profile = profiles.find((p) => p.id === profileId) || profiles[0];
+  const approvedOnly = getApprovedProfiles();
+  if (approvedOnly.length === 0) {
+    selectedProfileId = "";
+    detailStatus.textContent = "Approved Only";
+    detailName.textContent = "No Approved Profiles Available";
+    detailRole.textContent = "Teachers still in screening do not have a public profile or background clearance yet.";
+    detailWhy.textContent = "";
+    detailSuccessList.innerHTML = "";
+    detailRecording.textContent = "";
+    detailVideoInfo.textContent = "";
+    detailVideoPreview.hidden = true;
+    detailVideoPreview.innerHTML = "";
+    return;
+  }
+
+  const profile = approvedOnly.find((p) => p.id === profileId) || approvedOnly[0];
   selectedProfileId = profile.id;
 
   detailStatus.textContent = profile.status;
@@ -321,10 +350,19 @@ function renderProfileDetail(profileId, scrollIntoView = false) {
 }
 
 function populateBookingDropdown() {
-  bookingProvider.innerHTML = profiles
+  const approvedOnly = getApprovedProfiles();
+  if (approvedOnly.length === 0) {
+    bookingProvider.innerHTML = `<option value="">No approved providers available</option>`;
+    return;
+  }
+  bookingProvider.innerHTML = approvedOnly
     .map((p) => `<option value="${p.id}">${p.name} — ${p.headline}</option>`)
     .join("");
-  bookingProvider.value = selectedProfileId;
+  const validSelected = approvedOnly.some((p) => p.id === selectedProfileId)
+    ? selectedProfileId
+    : approvedOnly[0].id;
+  selectedProfileId = validSelected;
+  bookingProvider.value = validSelected;
 }
 
 function updateSentenceCounter() {
@@ -477,15 +515,20 @@ document.addEventListener("click", (event) => {
 
   const previewBtn = event.target.closest("[data-preview-id]");
   if (previewBtn) {
-    renderProfileDetail(previewBtn.dataset.previewId, true);
+    const targetId = previewBtn.dataset.previewId;
+    const match = getApprovedProfiles().find((p) => p.id === targetId);
+    if (!match) return;
+    renderProfileDetail(match.id, true);
     return;
   }
 
   const bookBtn = event.target.closest("[data-book-id]");
   if (bookBtn) {
     const id = bookBtn.dataset.bookId;
-    renderProfileDetail(id, false);
-    bookingProvider.value = id;
+    const match = getApprovedProfiles().find((p) => p.id === id);
+    if (!match) return;
+    renderProfileDetail(match.id, false);
+    bookingProvider.value = match.id;
     document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
   }
 });
@@ -500,13 +543,25 @@ filterButtons.forEach((btn) => {
 });
 
 jumpToBookingBtn.addEventListener("click", () => {
-  bookingProvider.value = selectedProfileId;
+  const approvedOnly = getApprovedProfiles();
+  if (!approvedOnly.length) return;
+  const targetId = approvedOnly.some((p) => p.id === selectedProfileId)
+    ? selectedProfileId
+    : approvedOnly[0].id;
+  bookingProvider.value = targetId;
   document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
 });
 
 bookingForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const provider = profiles.find((p) => p.id === bookingProvider.value) || profiles[0];
+  const approvedOnly = getApprovedProfiles();
+  const provider = approvedOnly.find((p) => p.id === bookingProvider.value);
+  if (!provider) {
+    bookingConfirmation.hidden = false;
+    bookingConfirmation.innerHTML =
+      "<strong>No Approved Provider Selected:</strong> Only background-checked and approved profiles can be booked.";
+    return;
+  }
   const goalText = bookingGoal.value.trim() || "General mentorship / study support";
 
   bookingConfirmation.hidden = false;
