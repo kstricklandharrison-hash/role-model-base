@@ -199,8 +199,27 @@
       padding-left: 8px;
       margin-bottom: 6px;
     }
-    .callout ul { margin: 6px 0 0 22px; color: var(--muted); }
-    .callout li { margin: 3px 0; }
+
+    .disclaimer-box {
+      border: 1px solid #d99b52;
+      border-left: 4px solid var(--orange);
+      background: #fff9f0;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .disclaimer-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: #7c3a06;
+    }
+    .disclaimer-box ul {
+      margin: 6px 0 0 20px;
+      padding: 0;
+      color: var(--ink);
+    }
+    .disclaimer-box li { margin: 4px 0; }
 
     .form-row {
       display: grid;
@@ -267,6 +286,7 @@
       background: #f7f9fb;
       border: 1px solid var(--line);
       font-size: 0.88rem;
+      margin-bottom: 10px;
     }
     .check-box input { width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; }
 
@@ -287,6 +307,18 @@
       font-size: 0.86rem;
       font-weight: 700;
       margin-bottom: 14px;
+    }
+    .email-box {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      background: #f4f9fe;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .email-box a {
+      color: #0f5f99;
+      font-weight: 800;
     }
 
     /* Bottom portal dock */
@@ -320,9 +352,9 @@
     .btn-primary:hover:not(:disabled) { filter: brightness(0.95); }
     .btn-sm { padding: 5px 10px; font-size: 0.74rem; }
 
-    /* Non-wizard pages (Home, Join, Parent, Browse, Account) */
+    /* Non-wizard pages */
     .plain-wrap { padding: 36px 32px 72px; max-width: 820px; }
-    .cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; max-width: 560px; }
+    .cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; max-width: 620px; }
     .stack { display: grid; gap: 12px; max-width: 640px; }
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
     .card { border: 1px solid var(--line); border-left: 4px solid var(--blue); padding: 14px; background: #f7f9fb; }
@@ -436,7 +468,7 @@
         </form>
       </section>
 
-      <!-- 21-STEP EMPLOYMENT APPLICATION (APPLITRACK-INSPIRED) -->
+      <!-- 21-STEP EMPLOYMENT APPLICATION -->
       <section id="page-educator-setup" class="workspace">
         <aside class="rail" aria-label="Navigation">
           <div class="rail-head">Navigation:</div>
@@ -480,10 +512,21 @@
       <section id="page-account" class="plain-wrap" hidden>
         <h1 id="acctName" style="margin:0 0 6px;">No account yet</h1>
         <p class="muted" id="acctMeta" style="margin-bottom:14px;">Sign up or save an application draft.</p>
+
+        <div id="screeningNotice" class="disclaimer-box" hidden></div>
+        <div id="emailSimBox" class="email-box" hidden></div>
         <div id="acctDetails" class="card" style="margin-bottom:16px;" hidden></div>
-        <div class="cta-row">
-          <button type="button" class="btn btn-primary" id="editAcctBtn">Edit / Continue</button>
+
+        <div class="cta-row" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-primary" id="createPublicAcctBtn" disabled>Create Public Account</button>
+          <button type="button" class="btn" id="editAcctBtn">Edit / Continue</button>
           <button type="button" class="btn" id="signOutBtn">Sign Out</button>
+        </div>
+
+        <div id="screeningDemoControls" class="dock-group" hidden>
+          <span class="muted">Demo screening outcome:</span>
+          <button type="button" class="btn btn-sm" id="simPassBtn">Simulate: Passed</button>
+          <button type="button" class="btn btn-sm" id="simFailBtn">Simulate: Did Not Pass</button>
         </div>
       </section>
     </div>
@@ -494,7 +537,7 @@
   <script>
     (() => {
       "use strict";
-      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v1";
+      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v2";
       const PENDING_KEY = "mentorbridge_pending_booking_v1";
 
       const STEPS = [
@@ -538,13 +581,22 @@
         { name: "Jordan Morales", role: "Mentor", detail: "Math Tutoring • Grades 4–8 • $40/hr" }
       ];
 
-      let store = { acct: null, app: {}, currentStep: 0, completedSteps: [], submitted: false };
+      let store = {
+        acct: null,
+        app: {},
+        currentStep: 0,
+        completedSteps: [],
+        submitted: false,
+        screeningStatus: "pending", // pending | cleared | failed
+        publicAccountCreated: false
+      };
       try { store = { ...store, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; } catch {}
       let selectedRole = store.acct?.role || "Independent Teacher / Mentor";
       let pendingProvider = "";
       try { pendingProvider = localStorage.getItem(PENDING_KEY) || ""; } catch {}
 
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+      const isEducator = (r) => r && r !== "Parent / Guardian";
       const saveStore = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch {} };
       const req = () => ' <span class="req">*</span>';
 
@@ -597,66 +649,17 @@
               </div>
             `;
           case 1:
-            return `
-              <div class="form-row">
-                <div class="row-label">Employment Status:</div>
-                <div class="subcell"><select name="empStatus" required><option value="">Select</option><option ${sel("empStatus","Employed full-time")}>Employed full-time</option><option ${sel("empStatus","Employed part-time")}>Employed part-time</option><option ${sel("empStatus","Independent educator / contractor")}>Independent educator / contractor</option><option ${sel("empStatus","Seeking new placement")}>Seeking new placement</option></select><label>${req()} (Current status)</label></div>
-              </div>
-              <div class="form-row">
-                <div class="row-label">Current Employer:</div>
-                <div class="subcell"><input name="currentEmployer" value="${v("currentEmployer")}" /><label>(School, district, or program)</label></div>
-              </div>
-            `;
+            return `<div class="form-row"><div class="row-label">Employment Status:</div><div class="subcell"><select name="empStatus" required><option value="">Select</option><option ${sel("empStatus","Employed full-time")}>Employed full-time</option><option ${sel("empStatus","Employed part-time")}>Employed part-time</option><option ${sel("empStatus","Independent educator / contractor")}>Independent educator / contractor</option><option ${sel("empStatus","Seeking new placement")}>Seeking new placement</option></select><label>${req()} (Current status)</label></div></div><div class="form-row"><div class="row-label">Current Employer:</div><div class="subcell"><input name="currentEmployer" value="${v("currentEmployer")}" /><label>(School, district, or program)</label></div></div>`;
           case 2:
-            return `
-              <div class="form-row">
-                <div class="row-label">Street Address:</div>
-                <div class="subcell"><input name="street" required value="${v("street")}" /><label>${req()} (Street)</label></div>
-              </div>
-              <div class="form-row">
-                <div class="row-label">City / State / TZ:</div>
-                <div class="subgrid-3">
-                  <div class="subcell"><input name="city" required value="${v("city")}" /><label>${req()} (City)</label></div>
-                  <div class="subcell"><input name="state" required value="${v("state")}" /><label>${req()} (State)</label></div>
-                  <div class="subcell"><input name="timeZone" required value="${v("timeZone")}" placeholder="EST" /><label>${req()} (Time Zone)</label></div>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="row-label">Postal Code:</div>
-                <div class="subcell" style="max-width:220px;"><input name="zip" required value="${v("zip")}" /><label>${req()} (ZIP)</label></div>
-              </div>
-            `;
+            return `<div class="form-row"><div class="row-label">Street Address:</div><div class="subcell"><input name="street" required value="${v("street")}" /><label>${req()} (Street)</label></div></div><div class="form-row"><div class="row-label">City / State / TZ:</div><div class="subgrid-3"><div class="subcell"><input name="city" required value="${v("city")}" /><label>${req()} (City)</label></div><div class="subcell"><input name="state" required value="${v("state")}" /><label>${req()} (State)</label></div><div class="subcell"><input name="timeZone" required value="${v("timeZone")}" placeholder="EST" /><label>${req()} (Time Zone)</label></div></div></div><div class="form-row"><div class="row-label">Postal Code:</div><div class="subcell" style="max-width:220px;"><input name="zip" required value="${v("zip")}" /><label>${req()} (ZIP)</label></div></div>`;
           case 3:
-            return `
-              <div class="form-row">
-                <div class="row-label">Vacancy Desired:</div>
-                <div class="subgrid-2">
-                  <div class="subcell"><select name="vacancyType" required><option value="">Select</option><option ${sel("vacancyType","Independent Tutoring")}>Independent Tutoring</option><option ${sel("vacancyType","Homeschool Support")}>Homeschool Support</option><option ${sel("vacancyType","Youth Mentorship")}>Youth Mentorship</option><option ${sel("vacancyType","Both Tutoring & Mentorship")}>Both Tutoring &amp; Mentorship</option></select><label>${req()} (Track)</label></div>
-                  <div class="subcell"><select name="format" required><option value="">Select</option><option ${sel("format","Online")}>Online</option><option ${sel("format","In person")}>In person</option><option ${sel("format","Both")}>Both</option></select><label>${req()} (Format)</label></div>
-                </div>
-              </div>
-            `;
+            return `<div class="form-row"><div class="row-label">Vacancy Desired:</div><div class="subgrid-2"><div class="subcell"><select name="vacancyType" required><option value="">Select</option><option ${sel("vacancyType","Independent Tutoring")}>Independent Tutoring</option><option ${sel("vacancyType","Homeschool Support")}>Homeschool Support</option><option ${sel("vacancyType","Youth Mentorship")}>Youth Mentorship</option><option ${sel("vacancyType","Both Tutoring & Mentorship")}>Both Tutoring &amp; Mentorship</option></select><label>${req()} (Track)</label></div><div class="subcell"><select name="format" required><option value="">Select</option><option ${sel("format","Online")}>Online</option><option ${sel("format","In person")}>In person</option><option ${sel("format","Both")}>Both</option></select><label>${req()} (Format)</label></div></div></div>`;
           case 4: {
             const isOther = d.subjectCode === "Other";
             return `
-              <div class="form-row">
-                <div class="row-label">Grades &amp; Ages:</div>
-                <div class="subgrid-2">
-                  <div class="subcell"><select name="gradeRange" required><option value="">Select grades</option>${GRADE_RANGES.map((g) => `<option ${sel("gradeRange", g)}>${g}</option>`).join("")}</select><label>${req()} (Grades served)</label></div>
-                  <div class="subcell"><select name="ageRange" required><option value="">Select ages</option>${AGE_RANGES.map((a) => `<option ${sel("ageRange", a)}>${a}</option>`).join("")}</select><label>${req()} (Ages served)</label></div>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="row-label">Subject (1–99):</div>
-                <div class="subgrid-2">
-                  <div class="subcell"><select name="subjectCode" id="subjectCodeSelect" required><option value="">Select subject</option>${SUBJECT_OPTIONS.map((s) => `<option ${sel("subjectCode", s)}>${s}</option>`).join("")}</select><label>${req()} (1–99 or Other)</label></div>
-                  <div class="subcell"><input name="targetRate" required value="${v("targetRate")}" placeholder="$45/hr" /><label>${req()} (Target rate)</label></div>
-                </div>
-              </div>
-              <div class="form-row" id="otherSubjectRow" ${isOther ? "" : "hidden"}>
-                <div class="row-label">Other Subject:</div>
-                <div class="subcell"><input name="otherSubject" id="otherSubjectInput" value="${v("otherSubject")}" /><label>${req()} (Specify)</label></div>
-              </div>
+              <div class="form-row"><div class="row-label">Grades &amp; Ages:</div><div class="subgrid-2"><div class="subcell"><select name="gradeRange" required><option value="">Select grades</option>${GRADE_RANGES.map((g) => `<option ${sel("gradeRange", g)}>${g}</option>`).join("")}</select><label>${req()} (Grades served)</label></div><div class="subcell"><select name="ageRange" required><option value="">Select ages</option>${AGE_RANGES.map((a) => `<option ${sel("ageRange", a)}>${a}</option>`).join("")}</select><label>${req()} (Ages served)</label></div></div></div>
+              <div class="form-row"><div class="row-label">Subject (1–99):</div><div class="subgrid-2"><div class="subcell"><select name="subjectCode" id="subjectCodeSelect" required><option value="">Select subject</option>${SUBJECT_OPTIONS.map((s) => `<option ${sel("subjectCode", s)}>${s}</option>`).join("")}</select><label>${req()} (1–99 or Other)</label></div><div class="subcell"><input name="targetRate" required value="${v("targetRate")}" placeholder="$45/hr" /><label>${req()} (Target rate)</label></div></div></div>
+              <div class="form-row" id="otherSubjectRow" ${isOther ? "" : "hidden"}><div class="row-label">Other Subject:</div><div class="subcell"><input name="otherSubject" id="otherSubjectInput" value="${v("otherSubject")}" /><label>${req()} (Specify)</label></div></div>
             `;
           }
           case 5:
@@ -668,17 +671,7 @@
           case 8:
             return `<div class="form-row"><div class="row-label">Education (cont.):</div><div class="subcell"><textarea name="eduCont" rows="3">${v("eduCont")}</textarea><label>(Additional coursework or GPA notes)</label></div></div>`;
           case 9:
-            return `
-              <div class="form-row">
-                <div class="row-label">Credentials / Docs:</div>
-                <div class="upload-box">
-                  <input type="file" id="credFilesInput" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" />
-                  <div id="credFilesList"></div>
-                  <div class="muted">Upload multiple degrees, licenses, or certificates.</div>
-                </div>
-              </div>
-              <div class="form-row"><div class="row-label">Notes:</div><div class="subcell"><input name="certNotes" value="${v("certNotes")}" /><label>(Optional)</label></div></div>
-            `;
+            return `<div class="form-row"><div class="row-label">Credentials / Docs:</div><div class="upload-box"><input type="file" id="credFilesInput" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" /><div id="credFilesList"></div><div class="muted">Upload multiple degrees, licenses, or certificates.</div></div></div><div class="form-row"><div class="row-label">Notes:</div><div class="subcell"><input name="certNotes" value="${v("certNotes")}" /><label>(Optional)</label></div></div>`;
           case 10:
             return `<div class="form-row"><div class="row-label">Extracurricular:</div><div class="subcell"><textarea name="extracurricular" rows="3">${v("extracurricular")}</textarea><label>(Clubs, coaching, youth leadership)</label></div></div>`;
           case 11:
@@ -694,18 +687,7 @@
           case 16:
             return `<div class="form-row"><div class="row-label">Additional Info:</div><div class="subcell"><textarea name="additionalInfo" rows="3">${v("additionalInfo")}</textarea><label>(Optional)</label></div></div>`;
           case 17:
-            return `
-              <div class="form-row">
-                <div class="row-label">ID / Driver's License:</div>
-                <div class="upload-box">
-                  <div class="subgrid-2">
-                    <div class="subcell"><input type="file" id="idFrontInput" accept=".pdf,.png,.jpg,.jpeg" /><label>${req()} (Front — 1 file)</label><div id="idFrontList" style="margin-top:6px;"></div></div>
-                    <div class="subcell"><input type="file" id="idBackInput" accept=".pdf,.png,.jpg,.jpeg" /><label>${req()} (Back — 1 file)</label><div id="idBackList" style="margin-top:6px;"></div></div>
-                  </div>
-                  <div class="muted">Strictly 2 files max: front and back only.</div>
-                </div>
-              </div>
-            `;
+            return `<div class="form-row"><div class="row-label">ID / Driver's License:</div><div class="upload-box"><div class="subgrid-2"><div class="subcell"><input type="file" id="idFrontInput" accept=".pdf,.png,.jpg,.jpeg" /><label>${req()} (Front — 1 file)</label><div id="idFrontList" style="margin-top:6px;"></div></div><div class="subcell"><input type="file" id="idBackInput" accept=".pdf,.png,.jpg,.jpeg" /><label>${req()} (Back — 1 file)</label><div id="idBackList" style="margin-top:6px;"></div></div></div><div class="muted">Strictly 2 files max: front and back only.</div></div></div>`;
           case 18:
             return `<div class="form-row"><div class="row-label">Work Eligibility:</div><div class="subcell"><select name="legalAuth" required><option value="">Select</option><option ${sel("legalAuth","Authorized to work in the US")}>Authorized to work in the US</option><option ${sel("legalAuth","Independent contractor / verification pending")}>Independent contractor / verification pending</option></select><label>${req()} (Legal authorization)</label></div></div><label class="check-box"><input type="checkbox" name="legalConsent" required ${d.legalConsent ? "checked" : ""} /><span>I consent to required screening and reference checks.${req()}</span></label>`;
           case 19:
@@ -719,7 +701,22 @@
               else preview = Object.values(sec).filter((x) => typeof x === "string" && x.trim()).join(" • ") || "Not entered";
               return `<div class="review-row"><div><strong>${i + 1}. ${esc(label)}</strong><div class="muted">${esc(preview)}</div></div><button type="button" class="btn btn-sm" data-jump-step="${i}">Edit</button></div>`;
             }).join("");
-            return `${rows}<label class="check-box"><input type="checkbox" name="finalConfirm" required ${d.finalConfirm ? "checked" : ""} /><span>I confirm all required sections are accurate and submit my application.${req()}</span></label>`;
+            return `
+              ${rows}
+              <div class="disclaimer-box">
+                <h3>Background Check &amp; Public Account Disclaimer</h3>
+                <ul>
+                  <li>You <strong>cannot create an official account or public page</strong> until your background check comes back clear.</li>
+                  <li><strong>All accounts on MentorBridge are public for educational purposes.</strong></li>
+                  <li>If your background check clears, you will receive an email with a hyperlink saying: <strong>"You can now make your public account."</strong></li>
+                  <li>If you do not pass, you will receive an email stating that you <strong>did not pass and cannot move forward</strong>.</li>
+                </ul>
+              </div>
+              <label class="check-box">
+                <input type="checkbox" name="finalConfirm" required ${d.finalConfirm ? "checked" : ""} />
+                <span>I understand this disclaimer and confirm all required sections are accurate before submitting.${req()}</span>
+              </label>
+            `;
           }
           default: return "";
         }
@@ -819,9 +816,63 @@
         document.getElementById("bannerUser").textContent = label;
         document.getElementById("bannerActionBtn").textContent = acct ? "Account" : "Join / Sign In";
         document.getElementById("acctName").textContent = acct ? acct.name : "No account yet";
+
+        const edu = isEducator(acct?.role);
+        const statusText = !edu
+          ? (acct ? "Active" : "Draft")
+          : store.publicAccountCreated
+            ? "Public Account Active (Educational Purposes)"
+            : store.screeningStatus === "cleared"
+              ? "Cleared — Ready for Public Account"
+              : store.screeningStatus === "failed"
+                ? "Did Not Pass — Cannot Move Forward"
+                : store.submitted
+                  ? "Background Check Pending"
+                  : "Draft";
+
         document.getElementById("acctMeta").textContent = acct
-          ? `${acct.role} • ${acct.email} • ${store.submitted ? "Submitted" : "Draft"}`
+          ? `${acct.role} • ${acct.email} • ${statusText}`
           : "Sign up or save an application draft.";
+
+        const notice = document.getElementById("screeningNotice");
+        const emailBox = document.getElementById("emailSimBox");
+        const demoCtrl = document.getElementById("screeningDemoControls");
+        const pubBtn = document.getElementById("createPublicAcctBtn");
+        const editBtn = document.getElementById("editAcctBtn");
+
+        if (edu && store.submitted) {
+          notice.hidden = false;
+          demoCtrl.hidden = false;
+          notice.innerHTML = `<strong>Public Account Policy:</strong> All accounts on MentorBridge are public for educational purposes. Official public account/page creation is locked until your background check clears.`;
+
+          if (store.screeningStatus === "cleared") {
+            emailBox.hidden = false;
+            emailBox.innerHTML = `<strong>Email Received:</strong> <a href="#make-public-account" id="emailPublicLink">You can now make your public account</a>`;
+            pubBtn.disabled = store.publicAccountCreated;
+            pubBtn.textContent = store.publicAccountCreated ? "Public Account Created" : "Create Public Account";
+            editBtn.disabled = false;
+          } else if (store.screeningStatus === "failed") {
+            emailBox.hidden = false;
+            emailBox.innerHTML = `<strong>Email Received:</strong> Your background check did not pass and you cannot move forward with an account or public page on MentorBridge.`;
+            pubBtn.disabled = true;
+            pubBtn.textContent = "Public Account Blocked";
+            editBtn.disabled = true;
+          } else {
+            emailBox.hidden = false;
+            emailBox.innerHTML = `<strong>Screening Status:</strong> Background check in progress. No official account or public page can be created yet.`;
+            pubBtn.disabled = true;
+            pubBtn.textContent = "Create Public Account (Locked)";
+            editBtn.disabled = false;
+          }
+        } else {
+          notice.hidden = true;
+          emailBox.hidden = true;
+          demoCtrl.hidden = true;
+          pubBtn.disabled = !acct || acct.role !== "Parent / Guardian";
+          pubBtn.textContent = acct?.role === "Parent / Guardian" ? "Account Active" : "Create Public Account";
+          editBtn.disabled = false;
+        }
+
         const lines = [];
         if (acct?.role === "Parent / Guardian") {
           lines.push(`Support: ${acct.supportType} • Format: ${acct.meetingFormat} • Budget: ${acct.budget}`);
@@ -867,6 +918,27 @@
         return true;
       }
 
+      function submitApp() {
+        const missing = [...REQUIRED_STEPS].filter((i) => i < 20 && !store.completedSteps.includes(i));
+        if (missing.length) {
+          setMsg("stepError", `Complete required steps first: ${missing.map((i) => `${i + 1} (${STEPS[i]})`).join(", ")}.`);
+          return;
+        }
+        const conf = collectStep(20);
+        if (!conf.finalConfirm) {
+          setMsg("stepError", "Acknowledge the background check & public account disclaimer before submitting.");
+          return;
+        }
+        store.app.step_20 = conf;
+        if (!store.completedSteps.includes(20)) store.completedSteps.push(20);
+        store.submitted = true;
+        store.screeningStatus = "pending";
+        store.publicAccountCreated = false;
+        const s0 = store.app.step_0 || {};
+        store.acct = { role: selectedRole, name: [s0.firstName, s0.lastName].filter(Boolean).join(" ") || selectedRole, email: s0.email || "applicant@mentorbridge.local" };
+        saveStore(); syncAcct(); go("account");
+      }
+
       document.getElementById("saveDraftBtn").addEventListener("click", () => saveDraft(false));
       document.getElementById("nextPageBtn").addEventListener("click", () => {
         if (store.currentStep === STEPS.length - 1) submitApp();
@@ -878,28 +950,30 @@
         store.currentStep -= 1;
         setMsg("stepError", ""); saveStore(); renderWizard();
       });
-
-      function submitApp() {
-        const missing = [...REQUIRED_STEPS].filter((i) => i < 20 && !store.completedSteps.includes(i));
-        if (missing.length) {
-          setMsg("stepError", `Complete required steps first: ${missing.map((i) => `${i + 1} (${STEPS[i]})`).join(", ")}.`);
-          return;
-        }
-        const conf = collectStep(20);
-        if (!conf.finalConfirm) {
-          setMsg("stepError", "Check the final confirmation box to submit.");
-          return;
-        }
-        store.app.step_20 = conf;
-        if (!store.completedSteps.includes(20)) store.completedSteps.push(20);
-        store.submitted = true;
-        const s0 = store.app.step_0 || {};
-        store.acct = { role: selectedRole, name: [s0.firstName, s0.lastName].filter(Boolean).join(" ") || selectedRole, email: s0.email || "applicant@mentorbridge.local" };
-        saveStore(); syncAcct(); go("account");
-      }
       document.getElementById("finishSubmitBtn").addEventListener("click", submitApp);
 
+      document.getElementById("simPassBtn").addEventListener("click", () => {
+        store.screeningStatus = "cleared";
+        saveStore(); syncAcct();
+      });
+      document.getElementById("simFailBtn").addEventListener("click", () => {
+        store.screeningStatus = "failed";
+        store.publicAccountCreated = false;
+        saveStore(); syncAcct();
+      });
+      document.getElementById("createPublicAcctBtn").addEventListener("click", () => {
+        if (store.screeningStatus !== "cleared") return;
+        store.publicAccountCreated = true;
+        saveStore(); syncAcct();
+      });
+
       document.addEventListener("click", (e) => {
+        if (e.target.id === "emailPublicLink") {
+          e.preventDefault();
+          store.publicAccountCreated = true;
+          saveStore(); syncAcct();
+          return;
+        }
         const rmF = e.target.closest("[data-rm-file]");
         if (rmF) {
           const b = rmF.dataset.rmFile, slot = rmF.dataset.slot, i = Number(rmF.dataset.index);
@@ -1014,7 +1088,7 @@
       });
 
       document.getElementById("signOutBtn").addEventListener("click", () => {
-        store.acct = null; store.submitted = false;
+        store.acct = null; store.submitted = false; store.screeningStatus = "pending"; store.publicAccountCreated = false;
         saveStore(); syncAcct(); go("welcome");
       });
 
