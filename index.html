@@ -89,8 +89,8 @@
     .nav-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     .wrap {
-      padding: clamp(44px, 9vh, 100px) clamp(20px, 5vw, 64px) 72px;
-      max-width: 780px;
+      padding: clamp(40px, 8vh, 92px) clamp(20px, 5vw, 64px) 72px;
+      max-width: 820px;
     }
 
     .eyebrow {
@@ -111,17 +111,17 @@
     }
 
     .lead {
-      margin: 14px 0 26px;
+      margin: 14px 0 24px;
       color: var(--muted);
       font-size: 1.04rem;
-      max-width: 46ch;
+      max-width: 48ch;
     }
 
     .cta-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      max-width: 480px;
+      max-width: 520px;
     }
 
     .btn {
@@ -148,7 +148,13 @@
     .stack {
       display: grid;
       gap: 12px;
-      max-width: 480px;
+      max-width: 520px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
     .field label {
@@ -171,9 +177,25 @@
       font: inherit;
     }
 
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 12px;
       margin-top: 18px;
     }
@@ -195,7 +217,7 @@
       color: #184d27;
       font-size: 0.88rem;
       font-weight: 600;
-      max-width: 480px;
+      max-width: 520px;
     }
 
     .pending-box {
@@ -206,13 +228,13 @@
       color: #7c3a06;
       font-size: 0.88rem;
       font-weight: 600;
-      max-width: 480px;
+      max-width: 520px;
     }
 
     @media (max-width: 640px) {
       .shell { grid-template-columns: 1fr; }
       .band { display: none; }
-      .cta-row { grid-template-columns: 1fr; }
+      .cta-row, .row-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -245,7 +267,7 @@
         <section id="page-signup" hidden>
           <p class="eyebrow">Join MentorBridge</p>
           <h1>Create your account</h1>
-          <p class="lead" id="signupLead">Choose your role to set up your profile and next step.</p>
+          <p class="lead">Share the details families and educators need for safe youth matching.</p>
 
           <div id="pendingBookingBanner" class="pending-box" hidden></div>
 
@@ -253,43 +275,101 @@
             <div class="field">
               <label for="roleInput">I am joining as</label>
               <select id="roleInput">
-                <option value="Parent / Guest">Parent / Guest (Book sessions)</option>
+                <option value="Parent / Guardian">Parent / Guardian (Book for a child)</option>
                 <option value="Independent Teacher">Independent Teacher</option>
                 <option value="Role Model / Mentor">Role Model / Mentor</option>
                 <option value="Both">Both (Teacher &amp; Mentor)</option>
               </select>
             </div>
 
-            <div class="field">
-              <label for="nameInput">Name</label>
-              <input id="nameInput" type="text" required placeholder="Your name" />
+            <div class="row-2">
+              <div class="field">
+                <label for="nameInput">Your Name</label>
+                <input id="nameInput" type="text" required placeholder="Full name" />
+              </div>
+              <div class="field">
+                <label for="emailInput">Email</label>
+                <input id="emailInput" type="email" required placeholder="you@example.org" />
+              </div>
             </div>
 
-            <div class="field">
-              <label for="emailInput">Email</label>
-              <input id="emailInput" type="email" required placeholder="you@example.org" />
+            <div class="row-2">
+              <div class="field">
+                <label for="formatInput">Session Format</label>
+                <select id="formatInput">
+                  <option value="Online only">Online only</option>
+                  <option value="In-person (local)">In-person (local)</option>
+                  <option value="Online & in-person">Online &amp; in-person</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="locationInput">City / State or Time Zone</label>
+                <input id="locationInput" type="text" placeholder="e.g., Charlotte, NC (EST)" />
+              </div>
             </div>
 
-            <!-- Parent-only field -->
-            <div class="field" id="parentFields">
-              <label for="studentFocusInput">Student Grade or Age Focus</label>
-              <input id="studentFocusInput" type="text" placeholder="e.g., Grade 4 reading support" />
+            <!-- Parent / Guardian kid details -->
+            <div id="parentFields" class="stack">
+              <div class="row-2">
+                <div class="field">
+                  <label for="childAgeInput">Child's Age</label>
+                  <input id="childAgeInput" type="number" min="4" max="18" placeholder="e.g., 10" />
+                </div>
+                <div class="field">
+                  <label for="childGradeInput">Grade Level</label>
+                  <select id="childGradeInput">
+                    <option value="">Select grade</option>
+                    <option value="Pre-K / K">Pre-K / K</option>
+                    <option value="Grades 1–3">Grades 1–3</option>
+                    <option value="Grades 4–5">Grades 4–5</option>
+                    <option value="Grades 6–8">Grades 6–8</option>
+                    <option value="Grades 9–12">Grades 9–12</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="childSubjectsInput">Subjects Needed</label>
+                <input id="childSubjectsInput" type="text" placeholder="e.g., Reading, Math, Writing, Study Skills" />
+              </div>
+
+              <div class="field">
+                <label for="supportNotesInput">Learning Style / Support Notes (Optional)</label>
+                <textarea id="supportNotesInput" rows="2" placeholder="e.g., Needs patient pacing, ADHD/IEP accommodations, or confidence building"></textarea>
+              </div>
             </div>
 
-            <!-- Educator/mentor-only fields -->
+            <!-- Educator / Mentor kid-matching details -->
             <div id="educatorFields" class="stack" hidden>
-              <div class="field">
-                <label for="headlineInput">Headline / Subjects</label>
-                <input id="headlineInput" type="text" placeholder="e.g., Writing & Foundations • Raleigh, NC" />
+              <div class="row-2">
+                <div class="field">
+                  <label for="agesServedInput">Ages Served</label>
+                  <input id="agesServedInput" type="text" placeholder="e.g., Ages 7–14" />
+                </div>
+                <div class="field">
+                  <label for="gradesServedInput">Grade Bands</label>
+                  <input id="gradesServedInput" type="text" placeholder="e.g., Grades 2–8" />
+                </div>
               </div>
+
               <div class="field">
-                <label for="pitchInput">Why I Teach or Mentor (1–5 sentences)</label>
-                <textarea id="pitchInput" rows="3" placeholder="Short, clear note for families."></textarea>
+                <label for="subjectsTaughtInput">Subjects / Focus Areas</label>
+                <input id="subjectsTaughtInput" type="text" placeholder="e.g., Phonics, Algebra, Essay Coaching" />
+              </div>
+
+              <div class="field">
+                <label for="pitchInput">Teaching / Mentoring Approach</label>
+                <textarea id="pitchInput" rows="3" placeholder="How do you keep kids engaged and communicate with parents?"></textarea>
               </div>
             </div>
+
+            <label class="check-row">
+              <input id="safetyAckInput" type="checkbox" required />
+              <span>I confirm I am an adult guardian or verified educator and agree to keep youth sessions inside approved channels.</span>
+            </label>
 
             <div class="cta-row" style="max-width: none;">
-              <button type="submit" class="btn" id="joinSubmitBtn">Continue</button>
+              <button type="submit" class="btn" id="joinSubmitBtn">Create Family Account</button>
               <button type="button" class="btn btn-ghost" data-go="welcome">Back</button>
             </div>
           </form>
@@ -299,9 +379,12 @@
         <section id="page-browse" hidden>
           <p class="eyebrow">Guest &amp; Parent Browse</p>
           <h1>Browse educators</h1>
-          <p class="lead">No sign-up needed to browse. Create an account when you want to book.</p>
+          <p class="lead">Filter by subject, grade, or name. Sign up when you're ready to request a session.</p>
 
-          <input id="searchInput" type="text" placeholder="Search by name, subject, or city..." style="max-width: 480px;" />
+          <div class="row-2" style="max-width: 520px;">
+            <input id="searchInput" type="text" placeholder="Search name, subject, or grade..." />
+            <input id="gradeFilterInput" type="text" placeholder="Filter grade (e.g., 4, 8, 12)" />
+          </div>
           <div id="browseList" class="cards"></div>
           <div id="browseMsg" class="msg" hidden></div>
         </section>
@@ -311,8 +394,7 @@
           <p class="eyebrow">Account Ready</p>
           <h1 id="acctName">No account yet</h1>
           <p class="lead" id="acctMeta">Sign up to save your profile in this browser.</p>
-          <p class="muted" id="acctExtra" style="margin-bottom: 22px;"></p>
-
+          <div id="acctDetails" class="card" style="max-width: 520px; margin-bottom: 20px;" hidden></div>
           <div id="acctNextStep" class="msg" hidden style="margin-bottom: 20px;"></div>
 
           <div class="cta-row">
@@ -328,13 +410,13 @@
   <script>
     (() => {
       "use strict";
-      const ACCT_KEY = "mentorbridge_simple_acct_v1";
+      const ACCT_KEY = "mentorbridge_kids_acct_v1";
       const PENDING_KEY = "mentorbridge_pending_booking_v1";
 
       const PEOPLE = [
-        { name: "Ms. Elena Vance, M.Ed.", role: "Teacher", detail: "Writing & Foundations • Raleigh, NC • $45/hr" },
-        { name: "Maya Lin", role: "Mentor", detail: "Study Routines • Broad Creek, NC • $140/wk" },
-        { name: "Jordan Morales", role: "Mentor", detail: "Math Confidence • Durham, NC • $40/hr" }
+        { name: "Ms. Elena Vance, M.Ed.", role: "Teacher", detail: "Writing & Reading • Grades 3–8 • Raleigh, NC • $45/hr" },
+        { name: "Maya Lin", role: "Mentor", detail: "Study Routines & Essays • Grades 9–12 • Online • $140/wk" },
+        { name: "Jordan Morales", role: "Mentor", detail: "Math Confidence • Grades 4–8 • Durham, NC • $40/hr" }
       ];
 
       let acct = null;
@@ -343,11 +425,11 @@
       try { pendingProvider = localStorage.getItem(PENDING_KEY) || ""; } catch {}
 
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-      const isEducatorRole = (r) => r === "Independent Teacher" || r === "Role Model / Mentor" || r === "Both";
+      const isEducator = (r) => r === "Independent Teacher" || r === "Role Model / Mentor" || r === "Both";
 
       function syncRoleFields() {
         const role = document.getElementById("roleInput").value;
-        const edu = isEducatorRole(role);
+        const edu = isEducator(role);
         document.getElementById("parentFields").hidden = edu;
         document.getElementById("educatorFields").hidden = !edu;
         document.getElementById("joinSubmitBtn").textContent = edu ? "Create Educator Profile" : "Create Family Account";
@@ -357,7 +439,7 @@
         const el = document.getElementById("pendingBookingBanner");
         if (pendingProvider) {
           el.hidden = false;
-          el.textContent = `Complete sign-up to request a session with ${pendingProvider}.`;
+          el.textContent = `Complete child & guardian details to request a session with ${pendingProvider}.`;
         } else {
           el.hidden = true;
           el.textContent = "";
@@ -366,11 +448,12 @@
 
       function renderAccount(justJoined = false) {
         const navAcct = document.getElementById("navAccountBtn");
+        const detailsEl = document.getElementById("acctDetails");
         if (!acct) {
           navAcct.textContent = "Account";
           document.getElementById("acctName").textContent = "No account yet";
           document.getElementById("acctMeta").textContent = "Sign up to save your profile in this browser.";
-          document.getElementById("acctExtra").textContent = "";
+          detailsEl.hidden = true;
           document.getElementById("acctNextStep").hidden = true;
           return;
         }
@@ -379,9 +462,23 @@
         navAcct.textContent = first;
         document.getElementById("acctName").textContent = acct.name;
         document.getElementById("acctMeta").textContent = `${acct.role} • ${acct.email}`;
-        document.getElementById("acctExtra").textContent = isEducatorRole(acct.role)
-          ? (acct.headline || acct.pitch || "Educator profile saved locally.")
-          : (acct.studentFocus ? `Student focus: ${acct.studentFocus}` : "Family booking profile saved locally.");
+
+        const lines = [];
+        if (acct.format) lines.push(`Format: ${acct.format}`);
+        if (acct.location) lines.push(`Location: ${acct.location}`);
+        if (isEducator(acct.role)) {
+          if (acct.agesServed || acct.gradesServed) lines.push(`Serves: ${[acct.agesServed, acct.gradesServed].filter(Boolean).join(" • ")}`);
+          if (acct.subjectsTaught) lines.push(`Subjects: ${acct.subjectsTaught}`);
+          if (acct.pitch) lines.push(`Approach: ${acct.pitch}`);
+        } else {
+          const kid = [acct.childAge ? `Age ${acct.childAge}` : "", acct.childGrade].filter(Boolean).join(" • ");
+          if (kid) lines.push(`Child: ${kid}`);
+          if (acct.childSubjects) lines.push(`Subjects needed: ${acct.childSubjects}`);
+          if (acct.supportNotes) lines.push(`Support notes: ${acct.supportNotes}`);
+        }
+
+        detailsEl.hidden = lines.length === 0;
+        detailsEl.innerHTML = lines.map((l) => `<p class="muted" style="margin: 4px 0;">${esc(l)}</p>`).join("");
 
         const nextBox = document.getElementById("acctNextStep");
         if (pendingProvider) {
@@ -389,17 +486,23 @@
           nextBox.textContent = `Session request ready for ${pendingProvider} under ${acct.name}.`;
           pendingProvider = "";
           try { localStorage.removeItem(PENDING_KEY); } catch {}
-        } else if (justJoined && isEducatorRole(acct.role)) {
+        } else if (justJoined) {
           nextBox.hidden = false;
-          nextBox.textContent = "Profile saved. Next step: add your intro video and verification documents when ready.";
-        } else if (!justJoined) {
+          nextBox.textContent = isEducator(acct.role)
+            ? "Educator profile saved. Next step: add verification & intro media when ready."
+            : "Family profile saved. You can now request sessions from Browse.";
+        } else {
           nextBox.hidden = true;
         }
       }
 
       function renderBrowse() {
         const q = document.getElementById("searchInput").value.trim().toLowerCase();
-        const rows = PEOPLE.filter((p) => !q || `${p.name} ${p.role} ${p.detail}`.toLowerCase().includes(q));
+        const g = document.getElementById("gradeFilterInput").value.trim().toLowerCase();
+        const rows = PEOPLE.filter((p) => {
+          const hay = `${p.name} ${p.role} ${p.detail}`.toLowerCase();
+          return (!q || hay.includes(q)) && (!g || hay.includes(g));
+        });
         document.getElementById("browseList").innerHTML = rows.map((p) => `
           <article class="card">
             <strong>${esc(p.name)}</strong>
@@ -417,10 +520,7 @@
         document.querySelectorAll(".nav-btn").forEach((el) => {
           el.classList.toggle("active", el.dataset.go === page);
         });
-        if (page === "signup") {
-          syncRoleFields();
-          syncPendingBanner();
-        }
+        if (page === "signup") { syncRoleFields(); syncPendingBanner(); }
         if (page === "browse") renderBrowse();
         if (page === "account") renderAccount(justJoined);
       }
@@ -430,20 +530,19 @@
       document.addEventListener("click", (e) => {
         const nav = e.target.closest("[data-go]");
         if (nav) { e.preventDefault(); go(nav.dataset.go); return; }
-
         const book = e.target.closest("[data-book]");
         if (book) {
           const provider = book.dataset.book;
           if (!acct) {
             pendingProvider = provider;
             try { localStorage.setItem(PENDING_KEY, provider); } catch {}
-            document.getElementById("roleInput").value = "Parent / Guest";
+            document.getElementById("roleInput").value = "Parent / Guardian";
             go("signup");
             return;
           }
           const msg = document.getElementById("browseMsg");
           msg.hidden = false;
-          msg.textContent = `Booking started for ${provider} as ${acct.name}.`;
+          msg.textContent = `Booking started for ${provider} under ${acct.name}.`;
         }
       });
 
@@ -453,8 +552,15 @@
           role: document.getElementById("roleInput").value,
           name: document.getElementById("nameInput").value.trim(),
           email: document.getElementById("emailInput").value.trim(),
-          studentFocus: document.getElementById("studentFocusInput").value.trim(),
-          headline: document.getElementById("headlineInput").value.trim(),
+          format: document.getElementById("formatInput").value,
+          location: document.getElementById("locationInput").value.trim(),
+          childAge: document.getElementById("childAgeInput").value.trim(),
+          childGrade: document.getElementById("childGradeInput").value,
+          childSubjects: document.getElementById("childSubjectsInput").value.trim(),
+          supportNotes: document.getElementById("supportNotesInput").value.trim(),
+          agesServed: document.getElementById("agesServedInput").value.trim(),
+          gradesServed: document.getElementById("gradesServedInput").value.trim(),
+          subjectsTaught: document.getElementById("subjectsTaughtInput").value.trim(),
           pitch: document.getElementById("pitchInput").value.trim()
         };
         try { localStorage.setItem(ACCT_KEY, JSON.stringify(acct)); } catch {}
@@ -469,11 +575,18 @@
       });
 
       if (acct) {
-        document.getElementById("roleInput").value = acct.role || "Parent / Guest";
+        document.getElementById("roleInput").value = acct.role || "Parent / Guardian";
         document.getElementById("nameInput").value = acct.name || "";
         document.getElementById("emailInput").value = acct.email || "";
-        document.getElementById("studentFocusInput").value = acct.studentFocus || "";
-        document.getElementById("headlineInput").value = acct.headline || "";
+        document.getElementById("formatInput").value = acct.format || "Online only";
+        document.getElementById("locationInput").value = acct.location || "";
+        document.getElementById("childAgeInput").value = acct.childAge || "";
+        document.getElementById("childGradeInput").value = acct.childGrade || "";
+        document.getElementById("childSubjectsInput").value = acct.childSubjects || "";
+        document.getElementById("supportNotesInput").value = acct.supportNotes || "";
+        document.getElementById("agesServedInput").value = acct.agesServed || "";
+        document.getElementById("gradesServedInput").value = acct.gradesServed || "";
+        document.getElementById("subjectsTaughtInput").value = acct.subjectsTaught || "";
         document.getElementById("pitchInput").value = acct.pitch || "";
       }
 
