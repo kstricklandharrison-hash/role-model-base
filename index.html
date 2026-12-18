@@ -8,66 +8,92 @@
     :root {
       --bg: #f4f7f9;
       --surface: #ffffff;
-      --surface-soft: #f9fafb;
-      --text: #1b2430;
+      --ink: #16202a;
       --muted: #586575;
-      --border: #dce4ec;
+      --line: #cfd8e3;
       --blue: #1d9bf0;
       --green: #3d9a37;
       --orange: #f28c38;
       --yellow: #f6c945;
       --accent: var(--blue);
-      --accent-soft: #e8f4fd;
-      --radius: 16px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100%;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
     }
 
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+    /* Full-bleed layout with classroom right-edge band */
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(72px, 12vw, 165px);
+    }
+
+    .main-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f7f9 42%, #eef3f7 100%);
+    }
+
+    .right-band {
+      display: grid;
+      grid-template-rows: 1fr 1fr 1fr 1fr;
+      border-left: 1px solid var(--line);
       position: sticky;
       top: 0;
-      z-index: 10;
+      height: 100vh;
     }
 
-    .topbar-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 12px 20px;
+    .right-band span:nth-child(1) { background: var(--blue); }
+    .right-band span:nth-child(2) { background: var(--green); }
+    .right-band span:nth-child(3) { background: var(--orange); }
+    .right-band span:nth-child(4) { background: var(--yellow); }
+
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding: 16px clamp(20px, 4vw, 56px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
     }
 
     .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--text);
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
       text-decoration: none;
     }
 
-    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
     .nav-btn {
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       background: var(--surface);
-      color: var(--text);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.88rem;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       cursor: pointer;
     }
 
@@ -77,239 +103,266 @@
       color: #fff;
     }
 
-    .wrap {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 26px 20px 56px;
+    .content {
+      padding: clamp(28px, 5vh, 56px) clamp(20px, 4vw, 56px) 72px;
+      max-width: 980px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+    /* Left-aligned stacked welcome flow */
+    .welcome-stack {
+      max-width: 560px;
     }
 
     .eyebrow {
-      margin: 0 0 6px;
-      font-size: 0.78rem;
+      margin: 0 0 8px;
+      font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--blue);
+      color: var(--accent);
     }
 
-    h1 { margin: 0 0 8px; font-size: 2rem; line-height: 1.15; }
-    h2 { margin: 0 0 8px; font-size: 1.25rem; }
-    .muted { margin: 0; color: var(--muted); font-size: 0.94rem; }
-
-    .palette-bar {
-      display: flex;
-      gap: 6px;
-      margin: 14px 0 18px;
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.06;
     }
 
-    .palette-bar span {
-      height: 8px;
-      flex: 1;
-      border-radius: 999px;
+    .kicker {
+      margin: 10px 0 20px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
-    .form-grid {
+    .palette-strip {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
+      height: 6px;
+      margin-bottom: 22px;
+    }
+
+    .palette-strip span:nth-child(1) { background: var(--blue); }
+    .palette-strip span:nth-child(2) { background: var(--green); }
+    .palette-strip span:nth-child(3) { background: var(--orange); }
+    .palette-strip span:nth-child(4) { background: var(--yellow); }
+
+    .form-stack {
+      display: grid;
       gap: 12px;
     }
 
-    .field { margin-bottom: 12px; }
     .field label {
       display: block;
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
       margin-bottom: 5px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-soft);
-      color: var(--text);
+      padding: 12px 14px;
+      border: 1px solid #9fb0c2;
+      border-radius: 0;
+      background: var(--surface);
+      color: var(--ink);
       font: inherit;
+      font-size: 0.96rem;
     }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    input[type="file"] {
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
 
     .btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
+      padding: 12px 16px;
+      border: 1px solid var(--accent);
+      border-radius: 0;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       cursor: pointer;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    .btn:hover { filter: brightness(0.94); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: #9fb0c2;
     }
 
-    .btn-green {
+    .btn-outline:hover { background: #e8eef4; }
+
+    .divider {
+      margin: 26px 0 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn-full {
+      width: 100%;
       background: var(--green);
       border-color: var(--green);
       color: #fff;
     }
 
-    .preview-card {
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      background: var(--accent-soft);
+    .notice {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-left: 4px solid var(--green);
+      background: #eaf6ed;
+      color: #184d27;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
-    .preview-top {
-      height: 96px;
-      background: linear-gradient(120deg, var(--blue), var(--green));
-      background-size: cover;
-      background-position: center;
+    /* Account & Browse views (flat edges, matching colors) */
+    .flat-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      border-radius: 0;
+      padding: 24px;
+      max-width: 820px;
     }
 
-    .preview-body { padding: 0 20px 22px; text-align: center; }
+    .acct-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
 
     .avatar {
-      width: 84px;
-      height: 84px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
-      margin: -42px auto 10px;
-      background: var(--surface);
       border: 3px solid var(--accent);
+      background: #edf5fc;
+      color: var(--accent);
       display: grid;
       place-items: center;
+      font-weight: 900;
+      font-size: 1.35rem;
       overflow: hidden;
-      font-weight: 800;
-      font-size: 1.4rem;
-      color: var(--accent);
+      flex-shrink: 0;
     }
 
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    .pill {
-      display: inline-block;
-      padding: 3px 11px;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 700;
+    .browse-filters {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 10px;
+      margin-top: 14px;
     }
 
     .browse-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
+      gap: 12px;
+      margin-top: 18px;
     }
 
-    .teacher-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    .item {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      background: #fbfcfd;
       padding: 16px;
-      background: var(--surface-soft);
+      border-radius: 0;
     }
 
-    .notice {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #e9f6ec;
-      border: 1px solid #9fd3ab;
-      color: #1f5c2e;
-      font-weight: 600;
-    }
+    .muted { color: var(--muted); font-size: 0.9rem; margin: 4px 0 0; }
 
-    @media (max-width: 820px) {
-      .grid-2, .form-grid { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+      .shell { grid-template-columns: 1fr; }
+      .right-band { display: none; }
+      .btn-row, .browse-filters { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#welcome" data-view="welcome">MentorBridge</a>
-      <nav class="nav" aria-label="Primary">
-        <button type="button" class="nav-btn active" data-view="welcome">Welcome &amp; Join</button>
-        <button type="button" class="nav-btn" data-view="account">My Account</button>
-        <button type="button" class="nav-btn" data-view="browse">Browse (Parents &amp; Guests)</button>
-      </nav>
-    </div>
-  </header>
+  <div class="shell">
+    <div class="main-col">
+      <header class="topbar">
+        <a class="brand" href="#welcome" data-view="welcome">MentorBridge</a>
+        <nav class="nav" aria-label="Primary">
+          <button type="button" class="nav-btn active" data-view="welcome">Welcome &amp; Join</button>
+          <button type="button" class="nav-btn" data-view="account">My Account</button>
+          <button type="button" class="nav-btn" data-view="browse">Browse (Parents &amp; Guests)</button>
+        </nav>
+      </header>
 
-  <main class="wrap">
-    <section id="view-welcome">
-      <div class="grid-2">
-        <div class="card">
+      <main class="content">
+        <section id="view-welcome" class="welcome-stack">
           <p class="eyebrow">Welcome to MentorBridge</p>
           <h1>Start with your educator or mentor account.</h1>
-          <p class="muted">Create your profile once, or browse as a parent/guest with no account required.</p>
+          <p class="kicker">Create your profile once, or browse as a parent/guest with no account required.</p>
 
-          <div class="palette-bar" aria-hidden="true">
-            <span style="background: var(--blue);"></span>
-            <span style="background: var(--green);"></span>
-            <span style="background: var(--orange);"></span>
-            <span style="background: var(--yellow);"></span>
+          <div class="palette-strip" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
           </div>
 
-          <form id="accountForm">
-            <div class="form-grid">
-              <div class="field">
-                <label for="accName">Display Name</label>
-                <input type="text" id="accName" required placeholder="e.g., Ms. Elena Vance, M.Ed." />
-              </div>
-              <div class="field">
-                <label for="accRole">Role</label>
-                <select id="accRole">
-                  <option value="Independent Teacher">Independent Teacher</option>
-                  <option value="Role Model / Mentor">Role Model / Mentor</option>
-                  <option value="Both">Both</option>
-                </select>
-              </div>
+          <form id="accountForm" class="form-stack">
+            <div class="field">
+              <label for="accName">Display Name</label>
+              <input type="text" id="accName" required placeholder="e.g., Ms. Elena Vance, M.Ed." />
             </div>
 
-            <div class="form-grid">
-              <div class="field">
-                <label for="accFocus">Subject or Headline</label>
-                <input type="text" id="accFocus" placeholder="e.g., Writing & Reading Foundations" />
-              </div>
-              <div class="field">
-                <label for="accLocation">City, State or Online</label>
-                <input type="text" id="accLocation" placeholder="e.g., Broad Creek, NC & Online" />
-              </div>
+            <div class="field">
+              <label for="accRole">Role</label>
+              <select id="accRole">
+                <option value="Independent Teacher">Independent Teacher</option>
+                <option value="Role Model / Mentor">Role Model / Mentor</option>
+                <option value="Both">Both</option>
+              </select>
             </div>
 
-            <div class="form-grid">
-              <div class="field">
-                <label for="accEmail">Contact Email (Demo)</label>
-                <input type="email" id="accEmail" placeholder="elena@example.org" />
-              </div>
-              <div class="field">
-                <label for="accColor">Classroom Accent</label>
-                <select id="accColor">
-                  <option value="#1d9bf0">Calm Blue</option>
-                  <option value="#3d9a37">Supportive Green</option>
-                  <option value="#f28c38">Friendly Orange</option>
-                  <option value="#d9a404">Warm Yellow</option>
-                </select>
-              </div>
+            <div class="field">
+              <label for="accFocus">Subject or Headline</label>
+              <input type="text" id="accFocus" placeholder="e.g., Writing & Reading Foundations" />
+            </div>
+
+            <div class="field">
+              <label for="accLocation">City, State or Online</label>
+              <input type="text" id="accLocation" placeholder="e.g., Broad Creek, NC & Online" />
+            </div>
+
+            <div class="field">
+              <label for="accEmail">Contact Email (Demo)</label>
+              <input type="email" id="accEmail" placeholder="elena@example.org" />
+            </div>
+
+            <div class="field">
+              <label for="accColor">Classroom Accent</label>
+              <select id="accColor">
+                <option value="#1d9bf0">Calm Blue</option>
+                <option value="#3d9a37">Supportive Green</option>
+                <option value="#f28c38">Friendly Orange</option>
+                <option value="#d9a404">Warm Yellow</option>
+              </select>
             </div>
 
             <div class="field">
@@ -317,102 +370,72 @@
               <textarea id="accBio" rows="3" placeholder="How do you help students build confidence and habits?"></textarea>
             </div>
 
-            <div class="form-grid">
-              <div class="field">
-                <label for="accAvatar">Avatar Photo</label>
-                <input type="file" id="accAvatar" accept="image/*" />
-              </div>
-              <div class="field">
-                <label for="accBanner">Banner Image</label>
-                <input type="file" id="accBanner" accept="image/*" />
-              </div>
+            <div class="field">
+              <label for="accAvatar">Avatar Photo</label>
+              <input type="file" id="accAvatar" accept="image/*" />
             </div>
 
-            <div class="actions">
-              <button type="submit" class="btn btn-primary">Save &amp; Open Account</button>
-              <button type="button" id="guestBrowseBtn" class="btn btn-green">Browse as Parent / Guest</button>
-              <button type="button" id="resetBtn" class="btn">Reset</button>
+            <div class="btn-row">
+              <button type="submit" class="btn">Save &amp; Open Account</button>
+              <button type="button" id="resetBtn" class="btn btn-outline">Reset</button>
             </div>
           </form>
 
+          <div class="divider">
+            <p class="kicker" style="margin: 0 0 10px;">Parents &amp; Non-Members</p>
+            <button type="button" id="guestBrowseBtn" class="btn btn-full">Browse Teachers Without Account</button>
+          </div>
+
           <div id="statusBox" class="notice" hidden></div>
-        </div>
+        </section>
 
-        <aside class="card">
-          <p class="eyebrow">Live Preview</p>
-          <h2>Your Profile Card</h2>
-          <p class="muted" style="margin-bottom: 14px;">Updates as you type or upload images.</p>
-
-          <div class="preview-card" id="previewCard">
-            <div class="preview-top" id="previewBanner"></div>
-            <div class="preview-body">
-              <div class="avatar" id="previewAvatar">YN</div>
-              <span class="pill" id="previewRole">Independent Teacher</span>
-              <h3 id="previewName" style="margin: 10px 0 4px;">Your Name</h3>
-              <p class="muted" id="previewFocus">Add your teaching or mentoring focus</p>
-              <p class="muted" id="previewLocation" style="font-size: 0.85rem; margin-top: 4px;">Online &amp; Local</p>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section id="view-account" hidden>
-      <div class="card" style="max-width: 620px; margin: 0 auto;">
-        <div class="preview-card" id="acctCard">
-          <div class="preview-top" id="acctBanner"></div>
-          <div class="preview-body">
+        <section id="view-account" class="flat-panel" hidden>
+          <div class="acct-head">
             <div class="avatar" id="acctAvatar">YN</div>
-            <span class="pill" id="acctRole">Independent Teacher</span>
-            <h1 id="acctName" style="margin: 10px 0 4px; font-size: 1.75rem;">Your Name</h1>
-            <p class="muted" id="acctFocus"></p>
-            <p class="muted" id="acctLocation" style="font-size: 0.85rem; margin-top: 4px;"></p>
-            <p class="muted" id="acctBio" style="margin-top: 12px;"></p>
-            <div class="actions" style="justify-content: center; margin-top: 16px;">
-              <button type="button" class="btn btn-primary" data-view="welcome">Edit Profile</button>
-              <button type="button" class="btn" data-view="browse">Browse Teachers</button>
+            <div>
+              <h1 id="acctName" style="font-size: 1.75rem;">Your Name</h1>
+              <p class="muted" id="acctRole">Independent Teacher</p>
+              <p class="muted" id="acctFocus"></p>
+              <p class="muted" id="acctLocation"></p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-browse" hidden>
-      <div class="card">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center;">
-          <div>
-            <p class="eyebrow">Open to Parents &amp; Guests</p>
-            <h1 style="margin: 0; font-size: 1.65rem;">Browse Teachers &amp; Mentors</h1>
+          <p class="muted" id="acctBio" style="margin-top: 16px;"></p>
+          <div class="btn-row" style="max-width: 360px; margin-top: 20px;">
+            <button type="button" class="btn" data-view="welcome">Edit Profile</button>
+            <button type="button" class="btn btn-outline" data-view="browse">Browse Teachers</button>
           </div>
-          <button type="button" class="btn" data-view="welcome">Educator Sign In / Join</button>
-        </div>
+        </section>
 
-        <div class="form-grid" style="margin-top: 16px;">
-          <div class="field">
-            <label for="searchInput">Search by name, subject, or location</label>
-            <input type="text" id="searchInput" placeholder="e.g., Elena, Writing, NC" />
-          </div>
-          <div class="field">
-            <label for="roleFilter">Role</label>
+        <section id="view-browse" class="flat-panel" hidden>
+          <p class="eyebrow">Open to Parents &amp; Guests</p>
+          <h1 style="font-size: 1.75rem;">Browse Teachers &amp; Mentors</h1>
+          <p class="muted">No account required to browse. A family account can be added when confirming bookings.</p>
+
+          <div class="browse-filters">
+            <input type="text" id="searchInput" placeholder="Search name, focus, or location..." />
             <select id="roleFilter">
               <option value="">All roles</option>
               <option value="teacher">Teacher</option>
               <option value="mentor">Mentor</option>
             </select>
           </div>
-        </div>
 
-        <div id="browseList" class="browse-grid"></div>
-        <div id="guestNote" class="notice" hidden></div>
-      </div>
-    </section>
-  </main>
+          <div id="browseGrid" class="browse-grid"></div>
+          <div id="guestNote" class="notice" hidden></div>
+        </section>
+      </main>
+    </div>
+
+    <aside class="right-band" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </aside>
+  </div>
 
   <script>
     (() => {
       "use strict";
 
-      const KEY = "mentorbridge_classroom_v1";
+      const KEY = "mentorbridge_classroom_band_v1";
       const PROVIDERS = [
         { name: "Ms. Elena Vance, M.Ed.", role: "teacher", focus: "Writing & Reading Foundations", place: "Raleigh, NC & Online", rate: "$45/hr" },
         { name: "Maya Lin", role: "mentor", focus: "College & Study Routines", place: "Broad Creek, NC & Online", rate: "$140/wk" },
@@ -421,22 +444,18 @@
 
       const defaults = {
         name: "", role: "Independent Teacher", focus: "", location: "",
-        email: "", bio: "", color: "#1d9bf0", avatar: "", banner: ""
+        email: "", color: "#1d9bf0", bio: "", avatar: ""
       };
 
       let state = defaults;
       try { state = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch {}
 
       const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const initials = (n) => {
         const p = String(n || "").trim().split(/\s+/).filter(Boolean);
         return p.length ? (p.length === 1 ? p[0].slice(0, 2) : p[0][0] + p[p.length - 1][0]).toUpperCase() : "YN";
       };
-      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-      function setAvatar(el, data, name) {
-        el.innerHTML = data ? `<img src="${esc(data)}" alt="${esc(name)}" />` : esc(initials(name));
-      }
 
       function readDraft() {
         return {
@@ -451,31 +470,17 @@
         };
       }
 
-      function render(d = state) {
+      function renderAccount(d = state) {
         document.documentElement.style.setProperty("--accent", d.color || "#1d9bf0");
         const name = d.name || "Your Name";
-        document.getElementById("previewName").textContent = name;
-        document.getElementById("previewRole").textContent = d.role;
-        document.getElementById("previewFocus").textContent = d.focus || "Add your teaching or mentoring focus";
-        document.getElementById("previewLocation").textContent = d.location || "Online & Local";
-        setAvatar(document.getElementById("previewAvatar"), d.avatar, name);
-        document.getElementById("previewBanner").style.backgroundImage = d.banner ? `url("${d.banner}")` : "";
-
         document.getElementById("acctName").textContent = name;
         document.getElementById("acctRole").textContent = d.role;
         document.getElementById("acctFocus").textContent = d.focus || "Independent Educator";
         document.getElementById("acctLocation").textContent = d.location || "Online & Local";
         document.getElementById("acctBio").textContent = d.bio || "Your bio will appear here once saved.";
-        setAvatar(document.getElementById("acctAvatar"), d.avatar, name);
-        document.getElementById("acctBanner").style.backgroundImage = d.banner ? `url("${d.banner}")` : "";
-      }
-
-      function showView(v) {
-        ["welcome", "account", "browse"].forEach((id) => {
-          document.getElementById(`view-${id}`).hidden = id !== v;
-        });
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
-        if (v === "browse") renderBrowse();
+        document.getElementById("acctAvatar").innerHTML = d.avatar
+          ? `<img src="${esc(d.avatar)}" alt="${esc(name)}" />`
+          : esc(initials(name));
       }
 
       function renderBrowse() {
@@ -485,51 +490,51 @@
           (!role || p.role === role) &&
           (!q || `${p.name} ${p.focus} ${p.place}`.toLowerCase().includes(q))
         );
-        document.getElementById("browseList").innerHTML = rows.length
+        document.getElementById("browseGrid").innerHTML = rows.length
           ? rows.map((p) => `
-              <article class="teacher-card">
-                <span class="pill">${esc(p.role)}</span>
-                <h3 style="margin: 8px 0 4px;">${esc(p.name)}</h3>
+              <article class="item">
+                <strong>${esc(p.name)}</strong>
                 <p class="muted">${esc(p.focus)}</p>
-                <p class="muted" style="font-size: 0.85rem; margin-top: 6px;">${esc(p.place)} • ${esc(p.rate)}</p>
-                <button type="button" class="btn btn-primary" style="margin-top: 12px;" data-guest-req="${esc(p.name)}">Request Intro</button>
+                <p class="muted">${esc(p.place)} • ${esc(p.rate)}</p>
+                <button type="button" class="btn" style="margin-top: 12px;" data-req="${esc(p.name)}">Request Intro</button>
               </article>
             `).join("")
           : "<p class='muted'>No matches.</p>";
       }
 
-      function syncForm() {
-        ["accName", "accRole", "accFocus", "accLocation", "accEmail", "accColor", "accBio"].forEach((id) => {
-          const k = id.replace("acc", "").toLowerCase();
-          document.getElementById(id).value = state[k] || defaults[k] || "";
+      function showView(v) {
+        ["welcome", "account", "browse"].forEach((id) => {
+          document.getElementById(`view-${id}`).hidden = id !== v;
         });
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+        if (v === "account") renderAccount(state);
+        if (v === "browse") renderBrowse();
       }
 
-      function handleFile(input, field) {
-        const f = input.files?.[0];
-        if (!f || !f.type.startsWith("image/")) return;
-        const r = new FileReader();
-        r.onload = () => { state[field] = String(r.result || ""); save(); render(readDraft()); };
-        r.readAsDataURL(f);
-      }
+      document.getElementById("accName").value = state.name;
+      document.getElementById("accRole").value = state.role;
+      document.getElementById("accFocus").value = state.focus;
+      document.getElementById("accLocation").value = state.location;
+      document.getElementById("accEmail").value = state.email;
+      document.getElementById("accColor").value = state.color;
+      document.getElementById("accBio").value = state.bio;
 
       document.addEventListener("click", (e) => {
         const v = e.target.closest("[data-view]");
         if (v) { e.preventDefault(); showView(v.dataset.view); return; }
-        const req = e.target.closest("[data-guest-req]");
+        const req = e.target.closest("[data-req]");
         if (req) {
           const n = document.getElementById("guestNote");
           n.hidden = false;
-          n.textContent = `Guest intro drafted for ${req.dataset.guestReq}. Add a lightweight parent account step when you connect booking.`;
+          n.textContent = `Guest intro drafted for ${req.dataset.req}.`;
         }
       });
 
-      document.getElementById("accountForm").addEventListener("input", () => render(readDraft()));
       document.getElementById("accountForm").addEventListener("submit", (e) => {
         e.preventDefault();
         state = readDraft();
         save();
-        render(state);
+        renderAccount(state);
         const s = document.getElementById("statusBox");
         s.hidden = false;
         s.textContent = "Account saved locally.";
@@ -537,20 +542,26 @@
       });
 
       document.getElementById("guestBrowseBtn").addEventListener("click", () => showView("browse"));
+
       document.getElementById("resetBtn").addEventListener("click", () => {
         localStorage.removeItem(KEY);
         state = { ...defaults };
-        syncForm();
-        render(state);
+        document.getElementById("accountForm").reset();
+        renderAccount(state);
       });
 
-      document.getElementById("accAvatar").addEventListener("change", (e) => handleFile(e.target, "avatar"));
-      document.getElementById("accBanner").addEventListener("change", (e) => handleFile(e.target, "banner"));
+      document.getElementById("accAvatar").addEventListener("change", (e) => {
+        const f = e.target.files?.[0];
+        if (!f || !f.type.startsWith("image/")) return;
+        const r = new FileReader();
+        r.onload = () => { state.avatar = String(r.result || ""); save(); renderAccount(state); };
+        r.readAsDataURL(f);
+      });
+
       document.getElementById("searchInput").addEventListener("input", renderBrowse);
       document.getElementById("roleFilter").addEventListener("change", renderBrowse);
 
-      syncForm();
-      render(state);
+      renderAccount(state);
       renderBrowse();
     })();
   </script>
