@@ -15,6 +15,7 @@
       --green: #3d9a37;
       --orange: #f28c38;
       --yellow: #f6c945;
+      --red: #b91c1c;
       --accent: var(--blue);
     }
 
@@ -32,7 +33,7 @@
     .shell {
       min-height: 100vh;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(56px, 10vw, 140px);
+      grid-template-columns: minmax(0, 1fr) clamp(48px, 8vw, 110px);
     }
 
     .main {
@@ -60,7 +61,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px clamp(20px, 5vw, 64px);
+      padding: 16px clamp(20px, 5vw, 56px);
       border-bottom: 1px solid var(--line);
     }
 
@@ -89,8 +90,8 @@
     .nav-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     .wrap {
-      padding: clamp(40px, 8vh, 88px) clamp(20px, 5vw, 64px) 72px;
-      max-width: 860px;
+      padding: clamp(32px, 6vh, 64px) clamp(20px, 5vw, 56px) 72px;
+      max-width: 1060px;
     }
 
     .eyebrow {
@@ -104,74 +105,69 @@
 
     h1 {
       margin: 0;
-      font-size: clamp(2.1rem, 4.8vw, 3.1rem);
+      font-size: clamp(2rem, 4.4vw, 3rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.05;
     }
 
     .lead {
-      margin: 14px 0 26px;
+      margin: 12px 0 24px;
       color: var(--muted);
-      font-size: 1.03rem;
-      max-width: 54ch;
+      font-size: 1rem;
+      max-width: 56ch;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 10px;
+      border: 1px solid var(--orange);
+      background: #fff5eb;
+      color: #7c3a06;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
 
     .cta-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      max-width: 620px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      max-width: 640px;
     }
 
     .btn {
-      padding: 13px 16px;
+      padding: 12px 16px;
       border: 1px solid var(--accent);
       background: var(--accent);
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       border-radius: 0;
       cursor: pointer;
     }
-    .btn:hover { filter: brightness(0.94); }
+    .btn:hover:not(:disabled) { filter: brightness(0.94); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-ghost {
       background: #fff;
       color: var(--ink);
       border-color: #9fb0c2;
     }
-    .btn-ghost:hover { background: var(--bg); }
+    .btn-ghost:hover:not(:disabled) { background: var(--bg); }
 
     .btn-sm { padding: 8px 12px; font-size: 0.72rem; }
 
     .stack { display: grid; gap: 14px; max-width: 640px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 
-    .section-tag {
-      margin: 6px 0 0;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .kid-top {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 10px;
-    }
-
-    .dob-row {
-      display: grid;
-      grid-template-columns: 1fr 0.85fr 1.1fr;
-      gap: 8px;
-    }
+    .kid-top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+    .dob-row { display: grid; grid-template-columns: 1fr 0.85fr 1.1fr; gap: 8px; }
 
     .field label {
       display: block;
@@ -182,6 +178,8 @@
       color: var(--muted);
       margin-bottom: 5px;
     }
+
+    .req { color: var(--red); }
 
     input, select, textarea {
       width: 100%;
@@ -203,11 +201,101 @@
       font-size: 0.9rem;
       color: var(--ink);
     }
-    .check-box input {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      flex-shrink: 0;
+    .check-box input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+
+    /* 21-step application layout */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 255px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .step-nav {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 10px;
+      display: grid;
+      gap: 4px;
+      max-height: 75vh;
+      overflow-y: auto;
+      position: sticky;
+      top: 16px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-item:hover { background: #e8eef4; }
+    .step-item.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .step-item.done:not(.active) {
+      border-left: 3px solid var(--green);
+      background: #fff;
+    }
+    .step-item.incomplete:not(.active) {
+      border-left: 3px solid var(--orange);
+      background: #fffaf4;
+    }
+
+    .step-card {
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      background: #fff;
+      padding: 24px;
+    }
+
+    .step-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .err-box {
+      padding: 11px 13px;
+      border-left: 4px solid var(--red);
+      background: #fef2f2;
+      color: #7f1d1d;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .review-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 0.88rem;
     }
 
     .kid-box {
@@ -218,12 +306,10 @@
       display: grid;
       gap: 10px;
     }
-
     .kid-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
       font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.12em;
@@ -269,10 +355,15 @@
       max-width: 640px;
     }
 
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .step-nav { position: static; max-height: 220px; }
+    }
+
     @media (max-width: 720px) {
       .shell { grid-template-columns: 1fr; }
       .band { display: none; }
-      .cta-row, .row-2, .kid-top, .dob-row { grid-template-columns: 1fr; }
+      .row-2, .row-3, .kid-top, .dob-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -306,15 +397,13 @@
           <p class="eyebrow">Join MentorBridge</p>
           <h1>Create your account</h1>
           <p class="lead">Pick your role to open the next page.</p>
-
           <div id="pendingBookingBanner" class="pending-box" hidden></div>
-
           <form id="roleStepForm" class="stack">
             <div class="field">
-              <label for="roleSelect">I am joining as</label>
+              <label for="roleSelect">I am joining as <span class="req">*</span></label>
               <select id="roleSelect">
                 <option value="Parent / Guardian">Parent / Guardian</option>
-                <option value="Independent Teacher">Independent Teacher</option>
+                <option value="Independent Teacher / Mentor">Independent Teacher / Mentor</option>
                 <option value="Role Model / Mentor">Role Model / Mentor</option>
                 <option value="Both">Both (Teacher &amp; Mentor)</option>
               </select>
@@ -331,27 +420,24 @@
           <p class="eyebrow">Parent / Guardian Setup</p>
           <h1>Family &amp; kid details</h1>
           <p class="lead">Tell us about your household, each child, budget, and how you want to meet.</p>
-
           <form id="parentForm" class="stack">
             <div class="row-2">
               <div class="field">
-                <label for="parentName">Your Name</label>
+                <label for="parentName">Your Name <span class="req">*</span></label>
                 <input id="parentName" type="text" required placeholder="Parent or guardian name" />
               </div>
               <div class="field">
-                <label for="parentEmail">Email</label>
+                <label for="parentEmail">Email <span class="req">*</span></label>
                 <input id="parentEmail" type="email" required placeholder="you@example.org" />
               </div>
             </div>
-
             <div class="field">
-              <label>Kid(s)</label>
+              <label>Kid(s) <span class="req">*</span></label>
               <div id="kidsList" class="stack" style="max-width: none;"></div>
               <button type="button" class="btn btn-ghost btn-sm" id="addKidBtn" style="margin-top: 8px; width: fit-content;">
                 + Add Another Kid
               </button>
             </div>
-
             <div class="row-2">
               <div class="field">
                 <label for="supportType">Tutoring or Homeschooling</label>
@@ -370,10 +456,9 @@
                 </select>
               </div>
             </div>
-
             <div class="row-2">
               <div class="field">
-                <label for="homeAddress">Home Address</label>
+                <label for="homeAddress">Home Address <span class="req">*</span></label>
                 <input id="homeAddress" type="text" required placeholder="Street address, City, State, ZIP" />
               </div>
               <div class="field">
@@ -388,7 +473,6 @@
                 </select>
               </div>
             </div>
-
             <div class="cta-row" style="max-width: none;">
               <button type="submit" class="btn">Save Parent Account</button>
               <button type="button" class="btn btn-ghost" data-go="signup">Change Role</button>
@@ -396,97 +480,34 @@
           </form>
         </section>
 
-        <!-- 3B. EDUCATOR / MENTOR / BOTH APPLICATION PAGE -->
+        <!-- 3B. 21-STEP EDUCATOR / MENTOR APPLICATION WIZARD -->
         <section id="page-educator-setup" hidden>
-          <p class="eyebrow" id="eduEyebrow">Educator Application</p>
-          <h1 id="eduTitle">Apply to join MentorBridge</h1>
-          <p class="lead" id="eduLead">Complete your application so families can review your background and fit.</p>
+          <p class="eyebrow" id="eduEyebrow">Independent Teacher / Mentor application</p>
+          <h1 id="eduTitle">Independent Teacher / Mentor application</h1>
+          <p class="lead">Fields marked with <span class="req">*</span> are required. Drafts save automatically as you move forward.</p>
 
-          <form id="educatorForm" class="stack">
-            <div class="section-tag">1. Applicant Details</div>
-            <div class="row-2">
-              <div class="field">
-                <label for="eduName">Full Name</label>
-                <input id="eduName" type="text" required placeholder="e.g., Ms. Elena Vance, M.Ed." />
-              </div>
-              <div class="field">
-                <label for="eduEmail">Email</label>
-                <input id="eduEmail" type="email" required placeholder="you@example.org" />
-              </div>
-            </div>
-            <div class="row-2">
-              <div class="field">
-                <label for="eduLocation">City, State or Time Zone</label>
-                <input id="eduLocation" type="text" required placeholder="e.g., Raleigh, NC (EST)" />
-              </div>
-              <div class="field">
-                <label for="eduFormat">Session Format</label>
-                <select id="eduFormat">
-                  <option value="Online">Online</option>
-                  <option value="In person">In person</option>
-                  <option value="Both">Both (Online &amp; In person)</option>
-                </select>
-              </div>
-            </div>
+          <div class="app-shell">
+            <aside class="step-nav" id="stepNav" aria-label="Application sections"></aside>
 
-            <div class="section-tag">2. Teaching &amp; Mentoring Qualifications</div>
-            <div class="row-2">
-              <div class="field">
-                <label for="eduFocus">Subjects / Focus Areas</label>
-                <input id="eduFocus" type="text" required placeholder="e.g., Phonics, Math, Study Skills" />
+            <div class="step-card">
+              <div class="step-meta">
+                <span id="stepCounter">Step 1 of 21</span>
+                <span id="stepSaveState">Draft saved</span>
               </div>
-              <div class="field">
-                <label for="eduExperience">Years of Experience</label>
-                <select id="eduExperience">
-                  <option value="1–2 years">1–2 years</option>
-                  <option value="3–5 years">3–5 years</option>
-                  <option value="6–10 years">6–10 years</option>
-                  <option value="10+ years">10+ years</option>
-                </select>
-              </div>
-            </div>
-            <div class="row-2">
-              <div class="field">
-                <label for="eduGrades">Grades / Ages Served</label>
-                <input id="eduGrades" type="text" required placeholder="e.g., Grades 2–8 (Ages 7–14)" />
-              </div>
-              <div class="field">
-                <label for="eduCredential">License, Degree, or Credential</label>
-                <input id="eduCredential" type="text" required placeholder="e.g., State Teaching License, M.Ed." />
-              </div>
-            </div>
+              <h2 id="stepHeading" style="margin: 0 0 14px; font-size: 1.35rem;">Personal Info</h2>
 
-            <div class="section-tag">3. Compensation &amp; Safety Readiness</div>
-            <div class="row-2">
-              <div class="field">
-                <label for="eduRate">Target Rate</label>
-                <input id="eduRate" type="text" required placeholder="e.g., $45/hr or $140/wk" />
-              </div>
-              <div class="field">
-                <label for="eduBgCheck">Background Check Status</label>
-                <select id="eduBgCheck">
-                  <option value="Ready to complete upon review">Ready to complete upon review</option>
-                  <option value="Current clearance on file">Current clearance on file</option>
-                  <option value="District / school verified">District / school verified</option>
-                </select>
-              </div>
-            </div>
+              <div id="stepError" class="err-box" style="margin-bottom: 14px;" hidden></div>
 
-            <div class="field">
-              <label for="eduStatement">Application Statement (Why You Teach or Mentor)</label>
-              <textarea id="eduStatement" rows="4" required placeholder="Share your approach to student confidence, classroom/session structure, and parent communication."></textarea>
-            </div>
+              <form id="stepForm" class="stack" style="max-width: none;">
+                <div id="stepFields" class="stack" style="max-width: none;"></div>
 
-            <label class="check-box">
-              <input id="eduAttest" type="checkbox" required />
-              <span>I certify that the experience and credential details above are accurate and agree to youth-safety review standards.</span>
-            </label>
-
-            <div class="cta-row" style="max-width: none;">
-              <button type="submit" class="btn">Submit Application</button>
-              <button type="button" class="btn btn-ghost" data-go="signup">Change Role</button>
+                <div class="cta-row" style="max-width: none; margin-top: 8px;">
+                  <button type="button" class="btn btn-ghost" id="prevStepBtn">Previous</button>
+                  <button type="submit" class="btn" id="nextStepBtn">Save &amp; Next</button>
+                </div>
+              </form>
             </div>
-          </form>
+          </div>
         </section>
 
         <!-- 4. BROWSE -->
@@ -502,9 +523,10 @@
         <!-- 5. ACCOUNT -->
         <section id="page-account" hidden>
           <p class="eyebrow">Account Ready</p>
+          <div id="acctBadge" class="badge" hidden>Pending Review</div>
           <h1 id="acctName">No account yet</h1>
           <p class="lead" id="acctMeta">Sign up to save your profile in this browser.</p>
-          <div id="acctDetails" class="card" style="max-width: 640px; margin-bottom: 20px;" hidden></div>
+          <div id="acctDetails" class="card" style="max-width: 680px; margin-bottom: 20px;" hidden></div>
           <div id="acctNextStep" class="msg" hidden style="margin-bottom: 20px;"></div>
           <div class="cta-row">
             <button type="button" class="btn" id="editAcctBtn">Edit Profile</button>
@@ -519,372 +541,198 @@
   <script>
     (() => {
       "use strict";
-      const ACCT_KEY = "mentorbridge_parent_flow_v5";
+      const STORAGE_KEY = "mentorbridge_parent_flow_v8";
       const PENDING_KEY = "mentorbridge_pending_booking_v1";
+
+      const STEPS = [
+        "Personal Info",
+        "Current Employment Status",
+        "Postal Address",
+        "Vacancy Desired",
+        "Position Desired",
+        "Referral Source",
+        "Experience",
+        "Education",
+        "Education (cont.)",
+        "Certifications",
+        "Extracurricular",
+        "License",
+        "Statement [Certified]",
+        "Language Skills",
+        "References",
+        "Supplemental Materials [Certified]",
+        "Additional Information",
+        "Disclosures",
+        "Legal Information",
+        "EEO Form",
+        "Confirmation"
+      ];
+
+      const REQUIRED_STEPS = new Set([0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 13, 14, 15, 17, 18, 20]);
 
       const MONTHS = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"];
       const GRADES = ["Pre-K / K", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"];
-
       const PEOPLE = [
         { name: "Ms. Elena Vance, M.Ed.", role: "Teacher", detail: "Writing & Homeschooling • Grades 3–8 • $45/hr" },
         { name: "Maya Lin", role: "Mentor", detail: "Study Routines • Grades 9–12 • Online • $140/wk" },
         { name: "Jordan Morales", role: "Mentor", detail: "Math Tutoring • Grades 4–8 • $40/hr" }
       ];
 
-      let acct = null;
-      let selectedRole = "Parent / Guardian";
+      let store = { acct: null, app: {}, currentStep: 0, completedSteps: [], submitted: false };
+      try { store = { ...store, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; } catch {}
+      let selectedRole = store.acct?.role || "Parent / Guardian";
       let pendingProvider = "";
-      try { acct = JSON.parse(localStorage.getItem(ACCT_KEY) || "null"); } catch {}
       try { pendingProvider = localStorage.getItem(PENDING_KEY) || ""; } catch {}
-      if (acct?.role) selectedRole = acct.role;
 
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-      const isEducatorRole = (r) => r === "Independent Teacher" || r === "Role Model / Mentor" || r === "Both";
+      const isEducatorRole = (r) => r === "Independent Teacher / Mentor" || r === "Role Model / Mentor" || r === "Both";
+      const saveStore = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch {} };
 
       function parseDobParts(dob) {
         if (!dob) return { month: "", day: "", year: "" };
         if (typeof dob === "string") {
-          const slashMatch = dob.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-          if (slashMatch) return { month: slashMatch[1], day: slashMatch[2], year: slashMatch[3] };
-          const isoMatch = dob.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-          if (isoMatch) return { month: isoMatch[2], day: isoMatch[3], year: isoMatch[1] };
+          const m1 = dob.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+          if (m1) return { month: m1[1], day: m1[2], year: m1[3] };
+          const m2 = dob.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          if (m2) return { month: m2[2], day: m2[3], year: m2[1] };
         }
         return { month: dob.month || "", day: dob.day || "", year: dob.year || "" };
       }
-
-      function formatDob(dob) {
+      const formatDob = (dob) => {
         const { month, day, year } = parseDobParts(dob);
         return month && day && year ? `${month}/${day}/${year}` : "";
-      }
-
-      function daysInMonth(year, month) {
-        const y = Number(year) || new Date().getFullYear();
-        const m = Number(month) || 1;
-        return new Date(y, m, 0).getDate();
-      }
-
+      };
       function populateDaySelect(select, year, month, selectedDay = "") {
-        const maxDay = daysInMonth(year, month);
+        const maxDay = new Date(Number(year) || new Date().getFullYear(), Number(month) || 1, 0).getDate();
         const current = selectedDay || select.value;
         select.innerHTML = `<option value="">DD</option>`;
         for (let d = 1; d <= maxDay; d += 1) {
           const val = String(d).padStart(2, "0");
           const opt = document.createElement("option");
-          opt.value = val;
-          opt.textContent = val;
+          opt.value = val; opt.textContent = val;
           if (val === current) opt.selected = true;
           select.appendChild(opt);
         }
       }
-
       function createKidRow(kid = { name: "", dob: "", grade: "" }, index = 0) {
         const nowYear = new Date().getFullYear();
-        const minYear = nowYear - 18;
-        const maxYear = nowYear - 2;
-        const dob = parseDobParts(kid.dob);
-
-        const div = document.createElement("div");
-        div.className = "kid-box";
-        div.dataset.kidRow = "1";
-
         const years = [];
-        for (let y = maxYear; y >= minYear; y -= 1) years.push(y);
-
+        for (let y = nowYear - 2; y >= nowYear - 18; y -= 1) years.push(y);
+        const dob = parseDobParts(kid.dob);
+        const div = document.createElement("div");
+        div.className = "kid-box"; div.dataset.kidRow = "1";
         div.innerHTML = `
-          <div class="kid-head">
-            <span>Child ${index + 1}</span>
-            <button type="button" class="btn btn-ghost btn-sm" data-remove-kid>Remove</button>
-          </div>
+          <div class="kid-head"><span>Child ${index + 1}</span><button type="button" class="btn btn-ghost btn-sm" data-remove-kid>Remove</button></div>
           <div class="kid-top">
-            <div class="field" style="margin:0;">
-              <label>Kid's Name</label>
-              <input type="text" class="kid-name" required placeholder="First name" value="${esc(kid.name)}" />
-            </div>
-            <div class="field" style="margin:0;">
-              <label>Grade</label>
-              <select class="kid-grade" required>
-                <option value="">Select</option>
-                ${GRADES.map((g) => `<option value="${g}" ${kid.grade === g ? "selected" : ""}>${g}</option>`).join("")}
-              </select>
-            </div>
+            <div class="field" style="margin:0;"><label>Kid's Name <span class="req">*</span></label><input type="text" class="kid-name" required value="${esc(kid.name)}" /></div>
+            <div class="field" style="margin:0;"><label>Grade <span class="req">*</span></label><select class="kid-grade" required><option value="">Select</option>${GRADES.map((g) => `<option value="${g}" ${kid.grade === g ? "selected" : ""}>${g}</option>`).join("")}</select></div>
           </div>
-          <div class="field" style="margin:0;">
-            <label>Date of Birth (MM/DD/YYYY)</label>
-            <div class="dob-row">
-              <select class="kid-dob-month" required aria-label="Birth month (MM)">
-                <option value="">MM</option>
-                ${MONTHS.map((m) => `<option value="${m}" ${dob.month === m ? "selected" : ""}>${m}</option>`).join("")}
-              </select>
-              <select class="kid-dob-day" required aria-label="Birth day (DD)"></select>
-              <select class="kid-dob-year" required aria-label="Birth year (YYYY)">
-                <option value="">YYYY</option>
-                ${years.map((y) => `<option value="${y}" ${String(dob.year) === String(y) ? "selected" : ""}>${y}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-        `;
-
-        const monthEl = div.querySelector(".kid-dob-month");
-        const dayEl = div.querySelector(".kid-dob-day");
-        const yearEl = div.querySelector(".kid-dob-year");
-        populateDaySelect(dayEl, dob.year, dob.month, dob.day);
-
-        const onDateChange = () => populateDaySelect(dayEl, yearEl.value, monthEl.value, dayEl.value);
-        monthEl.addEventListener("change", onDateChange);
-        yearEl.addEventListener("change", onDateChange);
-
+          <div class="field" style="margin:0;"><label>Date of Birth (MM/DD/YYYY) <span class="req">*</span></label><div class="dob-row">
+            <select class="kid-dob-month" required><option value="">MM</option>${MONTHS.map((m) => `<option value="${m}" ${dob.month === m ? "selected" : ""}>${m}</option>`).join("")}</select>
+            <select class="kid-dob-day" required></select>
+            <select class="kid-dob-year" required><option value="">YYYY</option>${years.map((y) => `<option value="${y}" ${String(dob.year) === String(y) ? "selected" : ""}>${y}</option>`).join("")}</select>
+          </div></div>`;
+        const mEl = div.querySelector(".kid-dob-month"), dEl = div.querySelector(".kid-dob-day"), yEl = div.querySelector(".kid-dob-year");
+        populateDaySelect(dEl, dob.year, dob.month, dob.day);
+        const sync = () => populateDaySelect(dEl, yEl.value, mEl.value, dEl.value);
+        mEl.addEventListener("change", sync); yEl.addEventListener("change", sync);
         return div;
       }
-
       function renumberKids() {
         const rows = [...document.querySelectorAll("#kidsList [data-kid-row]")];
-        rows.forEach((row, i) => {
-          row.querySelector(".kid-head span").textContent = `Child ${i + 1}`;
-          row.querySelector("[data-remove-kid]").hidden = rows.length === 1;
-        });
+        rows.forEach((r, i) => { r.querySelector(".kid-head span").textContent = `Child ${i + 1}`; r.querySelector("[data-remove-kid]").hidden = rows.length === 1; });
       }
-
       function renderKids(kids = []) {
         const list = document.getElementById("kidsList");
-        const source = kids.length ? kids : [{ name: "", dob: "", grade: "" }];
         list.innerHTML = "";
-        source.forEach((k, i) => list.appendChild(createKidRow(k, i)));
+        (kids.length ? kids : [{ name: "", dob: "", grade: "" }]).forEach((k, i) => list.appendChild(createKidRow(k, i)));
         renumberKids();
       }
 
-      function syncPendingBanner() {
-        const el = document.getElementById("pendingBookingBanner");
-        if (pendingProvider) {
-          el.hidden = false;
-          el.textContent = `Complete parent setup to request a session with ${pendingProvider}.`;
-        } else {
-          el.hidden = true;
-          el.textContent = "";
-        }
-      }
+      const reqStar = (on) => (on ? ' <span class="req">*</span>' : "");
 
-      function renderEducatorCopy() {
-        document.getElementById("eduEyebrow").textContent = `${selectedRole} Application`;
-        document.getElementById("eduTitle").textContent =
-          selectedRole === "Independent Teacher" ? "Teacher application" :
-          selectedRole === "Role Model / Mentor" ? "Mentor application" :
-          "Teacher & mentor application";
-        document.getElementById("eduLead").textContent =
-          selectedRole === "Role Model / Mentor"
-            ? "Share your mentoring background, grade fit, and safety readiness for families."
-            : "Complete your teaching application, credentials, and availability for review.";
-      }
-
-      function renderAccount(justJoined = false) {
-        const navBtn = document.getElementById("navAccountBtn");
-        const detailsEl = document.getElementById("acctDetails");
-        if (!acct) {
-          navBtn.textContent = "Account";
-          document.getElementById("acctName").textContent = "No account yet";
-          document.getElementById("acctMeta").textContent = "Sign up to save your profile in this browser.";
-          detailsEl.hidden = true;
-          document.getElementById("acctNextStep").hidden = true;
-          return;
-        }
-
-        navBtn.textContent = acct.name.trim().split(/\s+/)[0] || "Account";
-        document.getElementById("acctName").textContent = acct.name;
-        document.getElementById("acctMeta").textContent = `${acct.role} • ${acct.email}`;
-
-        const lines = [];
-        if (acct.role === "Parent / Guardian") {
-          lines.push(`Support: ${acct.supportType} • Format: ${acct.meetingFormat}`);
-          if (acct.budget) lines.push(`Budget: ${acct.budget}`);
-          lines.push(`Home address: ${acct.homeAddress}`);
-          if (Array.isArray(acct.kids) && acct.kids.length) {
-            acct.kids.forEach((k, i) => {
-              const dobStr = formatDob(k.dob);
-              lines.push(`Child ${i + 1}: ${k.name} • ${[dobStr ? `DOB: ${dobStr}` : "", k.grade].filter(Boolean).join(" • ")}`);
-            });
+      function stepFieldsHtml(idx, d) {
+        const v = (k) => esc(d[k] || "");
+        const sel = (k, opt) => (d[k] === opt ? "selected" : "");
+        switch (idx) {
+          case 0: return `<div class="row-2"><div class="field"><label>Legal Name${reqStar(true)}</label><input name="fullName" required value="${v("fullName")}" /></div><div class="field"><label>Preferred / Display Name</label><input name="displayName" value="${v("displayName")}" /></div></div><div class="row-2"><div class="field"><label>Email${reqStar(true)}</label><input type="email" name="email" required value="${v("email")}" /></div><div class="field"><label>Phone${reqStar(true)}</label><input type="tel" name="phone" required value="${v("phone")}" /></div></div>`;
+          case 1: return `<div class="field"><label>Current Employment Status${reqStar(true)}</label><select name="empStatus" required><option value="">Select status</option><option ${sel("empStatus","Employed full-time")}>Employed full-time</option><option ${sel("empStatus","Employed part-time")}>Employed part-time</option><option ${sel("empStatus","Independent educator / contractor")}>Independent educator / contractor</option><option ${sel("empStatus","Seeking new placement")}>Seeking new placement</option></select></div><div class="field"><label>Current Employer / School</label><input name="currentEmployer" value="${v("currentEmployer")}" /></div>`;
+          case 2: return `<div class="field"><label>Street Address${reqStar(true)}</label><input name="street" required value="${v("street")}" /></div><div class="row-3"><div class="field"><label>City${reqStar(true)}</label><input name="city" required value="${v("city")}" /></div><div class="field"><label>State${reqStar(true)}</label><input name="state" required value="${v("state")}" /></div><div class="field"><label>ZIP Code${reqStar(true)}</label><input name="zip" required value="${v("zip")}" /></div></div>`;
+          case 3: return `<div class="field"><label>Vacancy Desired${reqStar(true)}</label><select name="vacancyType" required><option value="">Select vacancy</option><option ${sel("vacancyType","Independent Tutoring")}>Independent Tutoring</option><option ${sel("vacancyType","Homeschool Support")}>Homeschool Support</option><option ${sel("vacancyType","Youth Mentorship")}>Youth Mentorship</option><option ${sel("vacancyType","Both Tutoring & Mentorship")}>Both Tutoring &amp; Mentorship</option></select></div><div class="field"><label>Format${reqStar(true)}</label><select name="format" required><option value="">Select format</option><option ${sel("format","Online")}>Online</option><option ${sel("format","In person")}>In person</option><option ${sel("format","Both")}>Both</option></select></div>`;
+          case 4: return `<div class="field"><label>Primary Position Desired${reqStar(true)}</label><input name="positionDesired" required value="${v("positionDesired")}" placeholder="e.g., Elementary Reading Specialist / Mentor" /></div><div class="row-2"><div class="field"><label>Grades / Ages${reqStar(true)}</label><input name="gradesServed" required value="${v("gradesServed")}" placeholder="e.g., Grades 2–8" /></div><div class="field"><label>Target Rate${reqStar(true)}</label><input name="targetRate" required value="${v("targetRate")}" placeholder="e.g., $45/hr" /></div></div>`;
+          case 5: return `<div class="field"><label>How Did You Hear About MentorBridge?${reqStar(true)}</label><select name="referralSource" required><option value="">Select source</option><option ${sel("referralSource","NC SchoolSpring / Job Board")}>NC SchoolSpring / Job Board</option><option ${sel("referralSource","Educator Referral")}>Educator Referral</option><option ${sel("referralSource","Parent / Family Referral")}>Parent / Family Referral</option><option ${sel("referralSource","Search / Social")}>Search / Social</option></select></div><div class="field"><label>Referrer Name (Optional)</label><input name="referrerName" value="${v("referrerName")}" /></div>`;
+          case 6: return `<div class="row-2"><div class="field"><label>Years of Experience${reqStar(true)}</label><input name="yearsExp" required value="${v("yearsExp")}" placeholder="e.g., 6 years" /></div><div class="field"><label>Most Recent Role${reqStar(true)}</label><input name="recentRole" required value="${v("recentRole")}" /></div></div><div class="field"><label>Experience Summary${reqStar(true)}</label><textarea name="expSummary" rows="4" required>${v("expSummary")}</textarea></div>`;
+          case 7: return `<div class="row-2"><div class="field"><label>Highest Degree${reqStar(true)}</label><input name="degree" required value="${v("degree")}" placeholder="e.g., M.Ed. Elementary Education" /></div><div class="field"><label>Institution${reqStar(true)}</label><input name="institution" required value="${v("institution")}" /></div></div><div class="field"><label>Graduation Year (Optional)</label><input name="gradYear" value="${v("gradYear")}" /></div>`;
+          case 8: return `<div class="field"><label>Additional Coursework / Major / GPA Notes (Optional)</label><textarea name="eduCont" rows="3">${v("eduCont")}</textarea></div>`;
+          case 9: return `<div class="field"><label>Certifications &amp; Endorsements${reqStar(true)}</label><textarea name="certifications" rows="3" required placeholder="List endorsements, CPR, Orton-Gillingham, or N/A">${v("certifications")}</textarea></div>`;
+          case 10: return `<div class="field"><label>Extracurricular, Coaching &amp; Youth Activities (Optional)</label><textarea name="extracurricular" rows="3">${v("extracurricular")}</textarea></div>`;
+          case 11: return `<div class="row-2"><div class="field"><label>License State (Optional)</label><input name="licenseState" value="${v("licenseState")}" placeholder="e.g., NC" /></div><div class="field"><label>License Number / Status (Optional)</label><input name="licenseStatus" value="${v("licenseStatus")}" placeholder="Active / Pending / N/A" /></div></div>`;
+          case 12: return `<div class="field"><label>Certified Statement${reqStar(true)}</label><textarea name="certifiedStatement" rows="4" required>${v("certifiedStatement")}</textarea></div><label class="check-box"><input type="checkbox" name="stmtCert" required ${d.stmtCert ? "checked" : ""} /><span>I certify this statement is true and complete.${reqStar(true)}</span></label>`;
+          case 13: return `<div class="field"><label>Languages Spoken &amp; Proficiency${reqStar(true)}</label><input name="languages" required value="${v("languages")}" placeholder="e.g., English (Native), Spanish (Conversational)" /></div>`;
+          case 14: return `<div class="row-3"><div class="field"><label>Reference Name${reqStar(true)}</label><input name="refName" required value="${v("refName")}" /></div><div class="field"><label>Relationship${reqStar(true)}</label><input name="refRelation" required value="${v("refRelation")}" /></div><div class="field"><label>Phone / Email${reqStar(true)}</label><input name="refContact" required value="${v("refContact")}" /></div></div>`;
+          case 15: return `<div class="field"><label>Portfolio, Sample Lesson, or Resume Link (Optional)</label><input name="supplementalUrl" value="${v("supplementalUrl")}" placeholder="https://..." /></div><label class="check-box"><input type="checkbox" name="suppCert" required ${d.suppCert ? "checked" : ""} /><span>I certify supplemental materials are my own work.${reqStar(true)}</span></label>`;
+          case 16: return `<div class="field"><label>Additional Information (Optional)</label><textarea name="additionalInfo" rows="3">${v("additionalInfo")}</textarea></div>`;
+          case 17: return `<div class="field"><label>Background &amp; Safety Disclosures${reqStar(true)}</label><select name="disclosureStatus" required><option value="">Select status</option><option ${sel("disclosureStatus","No disclosures to report")}>No disclosures to report</option><option ${sel("disclosureStatus","Disclosure attached / will explain")}>Disclosure attached / will explain</option></select></div><div class="field"><label>Disclosure Notes (Optional)</label><textarea name="disclosureNotes" rows="2">${v("disclosureNotes")}</textarea></div>`;
+          case 18: return `<div class="field"><label>Legal Work Authorization${reqStar(true)}</label><select name="legalAuth" required><option value="">Select authorization</option><option ${sel("legalAuth","Authorized to work in the US")}>Authorized to work in the US</option><option ${sel("legalAuth","Independent contractor / verification pending")}>Independent contractor / verification pending</option></select></div><label class="check-box"><input type="checkbox" name="legalConsent" required ${d.legalConsent ? "checked" : ""} /><span>I consent to required background and reference checks.${reqStar(true)}</span></label>`;
+          case 19: return `<div class="row-2"><div class="field"><label>Gender (Optional / EEO)</label><select name="eeoGender"><option ${sel("eeoGender","Decline to self-identify")}>Decline to self-identify</option><option ${sel("eeoGender","Female")}>Female</option><option ${sel("eeoGender","Male")}>Male</option><option ${sel("eeoGender","Non-binary")}>Non-binary</option></select></div><div class="field"><label>Race / Ethnicity (Optional / EEO)</label><select name="eeoRace"><option ${sel("eeoRace","Decline to self-identify")}>Decline to self-identify</option><option ${sel("eeoRace","Black or African American")}>Black or African American</option><option ${sel("eeoRace","White")}>White</option><option ${sel("eeoRace","Hispanic or Latino")}>Hispanic or Latino</option><option ${sel("eeoRace","Asian")}>Asian</option><option ${sel("eeoRace","Two or more races")}>Two or more races</option></select></div></div>`;
+          case 20: {
+            const missing = [...REQUIRED_STEPS].filter((i) => i < 20 && !store.completedSteps.includes(i));
+            const rows = STEPS.slice(0, 20).map((label, i) => {
+              const sec = d[`step_${i}`] || {};
+              const preview = Object.values(sec).filter((x) => typeof x === "string" && x.trim()).join(" • ") || "Not entered";
+              const tag = REQUIRED_STEPS.has(i) && !store.completedSteps.includes(i) ? " • Required" : "";
+              return `<div class="review-row"><div><strong>${i + 1}. ${esc(label)}${tag}</strong><div class="muted">${esc(preview)}</div></div><button type="button" class="btn btn-ghost btn-sm" data-jump-step="${i}">Edit</button></div>`;
+            }).join("");
+            const warn = missing.length
+              ? `<div class="pending-box">Missing required steps before submit: ${missing.map((i) => `${i + 1} (${STEPS[i]})`).join(", ")}.</div>`
+              : "";
+            return `${warn}<div class="review-list">${rows}</div><label class="check-box"><input type="checkbox" name="finalConfirm" required ${d.finalConfirm ? "checked" : ""} /><span>I confirm all required sections are accurate and submit my MentorBridge application.${reqStar(true)}</span></label>`;
           }
-        } else {
-          if (acct.location) lines.push(`Location: ${acct.location} • Format: ${acct.format}`);
-          if (acct.focus) lines.push(`Focus: ${acct.focus} • Experience: ${acct.experience || "N/A"}`);
-          if (acct.grades) lines.push(`Grades / ages served: ${acct.grades}`);
-          if (acct.credential) lines.push(`Credential: ${acct.credential}`);
-          if (acct.rate) lines.push(`Target rate: ${acct.rate}`);
-          if (acct.bgCheck) lines.push(`Background check: ${acct.bgCheck}`);
-          if (acct.statement) lines.push(`Statement: ${acct.statement}`);
-        }
-
-        detailsEl.hidden = lines.length === 0;
-        detailsEl.innerHTML = lines.map((l) => `<p class="muted" style="margin:4px 0;">${esc(l)}</p>`).join("");
-
-        const nextBox = document.getElementById("acctNextStep");
-        if (pendingProvider) {
-          nextBox.hidden = false;
-          nextBox.textContent = `Session request ready for ${pendingProvider} under ${acct.name}.`;
-          pendingProvider = "";
-          try { localStorage.removeItem(PENDING_KEY); } catch {}
-        } else if (justJoined) {
-          nextBox.hidden = false;
-          nextBox.textContent = isEducatorRole(acct.role)
-            ? `${acct.role} application saved locally for review.`
-            : `${acct.role} account saved locally.`;
-        } else {
-          nextBox.hidden = true;
+          default: return "";
         }
       }
 
-      function renderBrowse() {
-        const q = document.getElementById("searchInput").value.trim().toLowerCase();
-        const rows = PEOPLE.filter((p) => !q || `${p.name} ${p.role} ${p.detail}`.toLowerCase().includes(q));
-        document.getElementById("browseList").innerHTML = rows.map((p) => `
-          <article class="card">
-            <strong>${esc(p.name)}</strong>
-            <p class="muted">${esc(p.role)}</p>
-            <p class="muted">${esc(p.detail)}</p>
-            <button type="button" class="btn btn-sm" style="margin-top:12px;" data-book="${esc(p.name)}">Book</button>
-          </article>
-        `).join("") || "<p class='muted'>No matches.</p>";
+      function collectCurrentStepData() {
+        const form = document.getElementById("stepForm");
+        const idx = store.currentStep;
+        if (idx === 20) {
+          return { finalConfirm: !!form.querySelector('[name="finalConfirm"]')?.checked };
+        }
+        const obj = {};
+        new FormData(form).forEach((val, key) => { obj[key] = String(val).trim(); });
+        form.querySelectorAll('input[type="checkbox"]').forEach((cb) => { obj[cb.name] = cb.checked; });
+        return obj;
       }
 
-      function go(page, justJoined = false) {
-        ["welcome", "signup", "parent-setup", "educator-setup", "browse", "account"].forEach((id) => {
-          document.getElementById(`page-${id}`).hidden = id !== page;
-        });
-        document.querySelectorAll(".nav-btn").forEach((el) => {
-          el.classList.toggle("active", el.dataset.go === page);
-        });
-        if (page === "signup") {
-          document.getElementById("roleSelect").value = selectedRole;
-          syncPendingBanner();
-        }
-        if (page === "educator-setup") renderEducatorCopy();
-        if (page === "browse") renderBrowse();
-        if (page === "account") renderAccount(justJoined);
+      function isStepComplete(idx, data) {
+        if (!REQUIRED_STEPS.has(idx)) return true;
+        if (!data) return false;
+        if (idx === 12) return !!(data.certifiedStatement && data.stmtCert);
+        if (idx === 15) return !!data.suppCert;
+        if (idx === 18) return !!(data.legalAuth && data.legalConsent);
+        if (idx === 20) return !!data.finalConfirm;
+        const requiredKeys = {
+          0: ["fullName", "email", "phone"],
+          1: ["empStatus"],
+          2: ["street", "city", "state", "zip"],
+          3: ["vacancyType", "format"],
+          4: ["positionDesired", "gradesServed", "targetRate"],
+          5: ["referralSource"],
+          6: ["yearsExp", "recentRole", "expSummary"],
+          7: ["degree", "institution"],
+          9: ["certifications"],
+          13: ["languages"],
+          14: ["refName", "refRelation", "refContact"],
+          17: ["disclosureStatus"]
+        }[idx] || [];
+        return requiredKeys.every((k) => Boolean(String(data[k] || "").trim()));
       }
 
-      document.getElementById("addKidBtn").addEventListener("click", () => {
-        const list = document.getElementById("kidsList");
-        list.appendChild(createKidRow({}, list.querySelectorAll("[data-kid-row]").length));
-        renumberKids();
-      });
+      function setStepError(msg = "") {
+        const el = document.getElementById("stepError");
+        el.hidden = !msg;
+        el.textContent = msg;
+      }
 
-      document.addEventListener("click", (e) => {
-        const rm = e.target.closest("[data-remove-kid]");
-        if (rm) {
-          rm.closest("[data-kid-row]")?.remove();
-          renumberKids();
-          return;
-        }
-        const nav = e.target.closest("[data-go]");
-        if (nav) { e.preventDefault(); go(nav.dataset.go); return; }
-        const book = e.target.closest("[data-book]");
-        if (book) {
-          const provider = book.dataset.book;
-          if (!acct) {
-            pendingProvider = provider;
-            selectedRole = "Parent / Guardian";
-            try { localStorage.setItem(PENDING_KEY, provider); } catch {}
-            go("signup");
-            return;
-          }
-          const msg = document.getElementById("browseMsg");
-          msg.hidden = false;
-          msg.textContent = `Booking started for ${provider} under ${acct.name}.`;
-        }
-      });
-
-      document.getElementById("roleStepForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        selectedRole = document.getElementById("roleSelect").value;
-        go(selectedRole === "Parent / Guardian" ? "parent-setup" : "educator-setup");
-      });
-
-      document.getElementById("parentForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const kids = [...document.querySelectorAll("#kidsList [data-kid-row]")].map((row) => {
-          const month = row.querySelector(".kid-dob-month").value;
-          const day = row.querySelector(".kid-dob-day").value;
-          const year = row.querySelector(".kid-dob-year").value;
-          return {
-            name: row.querySelector(".kid-name").value.trim(),
-            grade: row.querySelector(".kid-grade").value,
-            dob: month && day && year ? `${month}/${day}/${year}` : ""
-          };
-        });
-        acct = {
-          role: "Parent / Guardian",
-          name: document.getElementById("parentName").value.trim(),
-          email: document.getElementById("parentEmail").value.trim(),
-          kids,
-          supportType: document.getElementById("supportType").value,
-          meetingFormat: document.getElementById("meetingFormat").value,
-          homeAddress: document.getElementById("homeAddress").value.trim(),
-          budget: document.getElementById("budgetOption").value
-        };
-        try { localStorage.setItem(ACCT_KEY, JSON.stringify(acct)); } catch {}
-        go("account", true);
-      });
-
-      document.getElementById("educatorForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        acct = {
-          role: selectedRole,
-          name: document.getElementById("eduName").value.trim(),
-          email: document.getElementById("eduEmail").value.trim(),
-          location: document.getElementById("eduLocation").value.trim(),
-          format: document.getElementById("eduFormat").value,
-          focus: document.getElementById("eduFocus").value.trim(),
-          experience: document.getElementById("eduExperience").value,
-          grades: document.getElementById("eduGrades").value.trim(),
-          credential: document.getElementById("eduCredential").value.trim(),
-          rate: document.getElementById("eduRate").value.trim(),
-          bgCheck: document.getElementById("eduBgCheck").value,
-          statement: document.getElementById("eduStatement").value.trim()
-        };
-        try { localStorage.setItem(ACCT_KEY, JSON.stringify(acct)); } catch {}
-        go("account", true);
-      });
-
-      document.getElementById("editAcctBtn").addEventListener("click", () => {
-        if (!acct) { go("signup"); return; }
-        selectedRole = acct.role;
-        if (acct.role === "Parent / Guardian") {
-          document.getElementById("parentName").value = acct.name || "";
-          document.getElementById("parentEmail").value = acct.email || "";
-          document.getElementById("supportType").value = acct.supportType || "Tutoring";
-          document.getElementById("meetingFormat").value = acct.meetingFormat || "Online";
-          document.getElementById("homeAddress").value = acct.homeAddress || "";
-          document.getElementById("budgetOption").value = acct.budget || "Flexible / Open";
-          renderKids(acct.kids || []);
-          go("parent-setup");
-        } else {
-          document.getElementById("eduName").value = acct.name || "";
-          document.getElementById("eduEmail").value = acct.email || "";
-          document.getElementById("eduLocation").value = acct.location || "";
-          document.getElementById("eduFormat").value = acct.format || "Online";
-          document.getElementById("eduFocus").value = acct.focus || "";
-          document.getElementById("eduExperience").value = acct.experience || "1–2 years";
-          document.getElementById("eduGrades").value = acct.grades || "";
-          document.getElementById("eduCredential").value = acct.credential || "";
-          document.getElementById("eduRate").value = acct.rate || "";
-          document.getElementById("eduBgCheck").value = acct.bgCheck || "Ready to complete upon review";
-          document.getElementById("eduStatement").value = acct.statement || "";
-          document.getElementById("eduAttest").checked = true;
-          go("educator-setup");
-        }
-      });
-
-      document.getElementById("signOutBtn").addEventListener("click", () => {
-        acct = null;
-        try { localStorage.removeItem(ACCT_KEY); } catch {}
-        renderAccount(false);
-        go("welcome");
-      });
-
-      document.getElementById("searchInput").addEventListener("input", renderBrowse);
-
-      renderKids(acct?.role === "Parent / Guardian" ? acct.kids : []);
-      renderAccount(false);
-      renderBrowse();
-    })();
-  </script>
-</body>
-</html>
+      function renderWizard() {
+        const idx = store.currentStep
