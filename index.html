@@ -6,43 +6,44 @@
   <title>MentorBridge — Role Models &amp; Independent Teachers</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+<script src="filterTeacherProfiles.js"></script>
+<script src="browse.js"></script>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#browse" data-screen="browse">MentorBridge</a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <button type="button" class="nav-tab active" data-screen="browse">Browse &amp; Book</button>
+        <button type="button" class="nav-tab" data-screen="browse">Browse &amp; Book</button>
         <button type="button" class="nav-tab" data-screen="join">Join / Pitch</button>
-        <button type="button" class="nav-tab" data-screen="account">Teacher Account</button>
+        <button type="button" class="nav-tab active" data-screen="account">Teacher Account</button>
       </nav>
     </div>
     <div class="demo-banner" role="note">
-      Concept Demo • Separate Screens for Easy Viewing • Placeholder Profiles, Demo Uploads &amp; Booking Flow Only
+      Demo Presentation Mode • Pre-Filled Teacher Account Sample • Placeholder Data &amp; Booking Flow Only
     </div>
   </header>
 
   <main class="container">
-    <!-- SCREEN 1: BROWSE PROFILES + BOOKING -->
-    <section id="screen-browse" class="screen-panel">
+    <!-- SCREEN 1: BROWSE PROFILES + RIGHT-ON-PAGE BOOKING -->
+    <section id="screen-browse" class="screen-panel" hidden>
       <section class="hero">
         <p class="eyebrow">Structured Mentorship &amp; Independent Teaching</p>
         <h1>Teachers &amp; mentors who care about your child’s future as much as you do</h1>
         <p class="hero-sub">
-          Explore mentors and independent teachers, see how they support steady growth and long-term habits,
-          and book a session directly.
+          Explore verified mentors and independent teachers, see how they support steady growth and long-term habits,
+          and book a session directly on the page.
         </p>
       </section>
 
       <section id="profiles" class="section">
         <div class="section-head">
           <div>
-            <h2>Sample Role-Model Profiles</h2>
-            <p class="muted">Filter by verification status or open a profile to preview details and book.</p>
+            <h2>Approved Role-Model Profiles</h2>
+            <p class="muted">Only background-checked and verified profiles are listed for families.</p>
           </div>
           <div class="filter-group" role="group" aria-label="Filter role models">
-            <button type="button" class="filter-btn active" data-filter="all">All</button>
-            <button type="button" class="filter-btn" data-filter="verified">Verified Only</button>
-            <button type="button" class="filter-btn" data-filter="screening">Screening</button>
+            <button type="button" class="filter-btn active" data-filter="all">All Approved</button>
+            <button type="button" class="filter-btn" data-filter="verified">Verified</button>
           </div>
         </div>
         <div id="roleModelGrid" class="card-grid"></div>
@@ -65,7 +66,7 @@
             <h2 id="detailName">Select a Role Model or Teacher</h2>
             <p id="detailRole" class="muted">Click "Preview Profile" or "Book Session" on any card above.</p>
           </div>
-          <button type="button" id="jumpToBookingBtn" class="btn btn-primary">Book This Person</button>
+          <button type="button" id="jumpToBookingBtn" class="btn btn-primary">Book Right Here</button>
         </div>
         <div class="detail-body">
           <div class="detail-block">
@@ -73,12 +74,12 @@
             <p id="detailWhy" class="prose-block"></p>
           </div>
           <div class="detail-block">
-            <h3>How I Help Your Child Succeed</h3>
+            <h3>How I Help Your Child Succeed &amp; Grow for the Future</h3>
             <ul id="detailSuccessList" class="clean-list"></ul>
           </div>
           <div class="detail-meta-row">
             <div class="meta-box">
-              <strong>Session Recordings</strong>
+              <strong>Session Recordings &amp; Recaps</strong>
               <p id="detailRecording"></p>
             </div>
             <div class="meta-box">
@@ -94,13 +95,13 @@
         <div class="section-head">
           <div>
             <h2>Direct Session Booking (Concept Demo)</h2>
-            <p class="muted">Choose a mentor or teacher, select online or in-person/local format, and set recording preferences.</p>
+            <p class="muted">Choose an approved mentor or teacher, select online or in-person/local format, and set recording preferences right on this page.</p>
           </div>
         </div>
         <form id="bookingForm" class="card-form" novalidate>
           <div class="form-grid">
             <div class="field">
-              <label for="bookingProvider">Role Model or Independent Teacher</label>
+              <label for="bookingProvider">Approved Role Model or Independent Teacher</label>
               <select id="bookingProvider" name="bookingProvider" required></select>
             </div>
             <div class="field">
@@ -128,7 +129,7 @@
             </div>
           </div>
           <div class="field">
-            <label for="bookingGoal">Student Focus / Goal (Keep brief)</label>
+            <label for="bookingGoal">Student Focus / Long-Term Goal (Keep brief)</label>
             <input type="text" id="bookingGoal" name="bookingGoal" placeholder="Example: Building confidence in fractions and steady weekly study habits" />
           </div>
           <div class="form-actions">
@@ -155,7 +156,7 @@
         <div class="form-grid">
           <div class="field">
             <label for="pitchName">Public Display Name</label>
-            <input type="text" id="pitchName" name="pitchName" placeholder="Example: Jordan M. or Ms. Elena V." required />
+            <input type="text" id="pitchName" name="pitchName" placeholder="Example: Jordan M. or Ms. Elena Vance, M.Ed." required />
           </div>
           <div class="field">
             <label for="pitchRoleType">Role Type</label>
@@ -276,7 +277,7 @@
           </div>
           <div class="field">
             <label for="bgExperienceNote">Credentials &amp; Screening Notes</label>
-            <input type="text" id="bgExperienceNote" name="bgExperienceNote" placeholder="Example: Teaching license / CPR / prior youth mentoring notes" />
+            <input type="text" id="bgExperienceNote" name="bgExperienceNote" placeholder="Example: M.Ed. • Certified Educator • Background & Registry Cleared" />
           </div>
         </div>
 
@@ -308,17 +309,18 @@
       </form>
     </section>
 
-    <!-- SCREEN 3: SEPARATE TEACHER ACCOUNT (INSPIRED BY YOUR SCREEN) -->
-    <section id="screen-account" class="screen-panel" hidden>
+    <!-- SCREEN 3: SEPARATE TEACHER ACCOUNT (PRE-FILLED DEMO PRESENTATION) -->
+    <section id="screen-account" class="screen-panel">
       <div class="screen-top-bar">
         <div>
-          <span class="badge">Separate Account Screen</span>
+          <span class="badge">Teacher Account • Approved &amp; Active</span>
           <h2>Teacher Account</h2>
-          <p class="muted">For approved teachers to set up and view their profile card.</p>
+          <p class="muted">Demo presentation view showing how a completed, verified teacher account looks to families and reviewers.</p>
         </div>
         <div class="form-actions">
+          <button type="button" class="btn" data-screen="browse">View Public Directory</button>
           <button type="button" class="btn" data-screen="join">Back to Join Page</button>
-          <button type="button" id="useDefaultTeacherPageBtn" class="btn">Use Default Page</button>
+          <button type="button" id="useDefaultTeacherPageBtn" class="btn">Reset / Blank Page</button>
         </div>
       </div>
 
@@ -333,10 +335,13 @@
             </div>
 
             <div class="editorial-identity">
-              <span class="badge" id="teacherSessionBadge">Default Page Mode</span>
-              <h3 id="teacherViewName" class="editorial-name">Default Teacher Page</h3>
-              <p id="teacherViewFocus" class="editorial-role">Standard MentorBridge layout • No custom banner</p>
-              <p id="teacherViewContactLine" class="editorial-contact">MentorBridge Demo • Ready for Profile Setup</p>
+              <div class="editorial-badge-row">
+                <span class="badge" id="teacherSessionBadge">Verified Educator • Background Checked</span>
+                <span class="editorial-pill" id="teacherStatsPill">14 Active Families • 52 Sessions • 4.9★</span>
+              </div>
+              <h3 id="teacherViewName" class="editorial-name">Ms. Elena Vance, M.Ed.</h3>
+              <p id="teacherViewFocus" class="editorial-role">Independent Homeschool &amp; Online Teacher • Writing &amp; Foundations • Ages 8–14</p>
+              <p id="teacherViewContactLine" class="editorial-contact">North Carolina &amp; Online • Recordings/Recaps with family consent</p>
             </div>
           </div>
 
@@ -344,34 +349,51 @@
 
           <div class="editorial-columns">
             <div class="editorial-col">
-              <h4>PROFILE SUMMARY</h4>
+              <h4>WHY I LOVE TEACHING &amp; FUTURE CARE</h4>
               <p id="teacherViewSummary" class="editorial-text"></p>
             </div>
             <div class="editorial-col">
-              <h4>GRADES &amp; SPECIALTIES</h4>
+              <h4>HOW KIDS SUCCEED, GRADES &amp; SPECIALTIES</h4>
               <p id="teacherViewScope" class="editorial-text"></p>
+              <div id="teacherVideoBox" class="account-video-box"></div>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- Account Setup Controls Below the Profile Card -->
+      <!-- Account Setup & Customization Controls -->
       <div class="card-form mt-20">
         <div class="form-grid">
           <div class="field">
-            <label for="teacherAuthMode">Account Action</label>
+            <label for="teacherAuthMode">Account Status</label>
             <select id="teacherAuthMode">
-              <option value="signin">Sign In (Demo)</option>
-              <option value="signup">Create Account (After Approval Email)</option>
+              <option value="signin">Active Verified Account (Demo)</option>
+              <option value="signup">Newly Approved Account Setup</option>
             </select>
           </div>
           <div class="field">
             <label for="teacherAccountName">Teacher Display Name</label>
-            <input type="text" id="teacherAccountName" placeholder="Example: Dr. Jessica Jones or Ms. Elena V." />
+            <input type="text" id="teacherAccountName" placeholder="Example: Ms. Elena Vance, M.Ed." />
           </div>
           <div class="field">
             <label for="teacherSubjectFocus">Title / Teaching Focus</label>
-            <input type="text" id="teacherSubjectFocus" placeholder="Example: Independent Educator • Reading & Study Skills" />
+            <input type="text" id="teacherSubjectFocus" placeholder="Example: Independent Homeschool & Online Teacher • Writing & Foundations" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="teacherBioInput">Why I Love Teaching &amp; Caring for Your Child’s Future (Up to 5 Sentences)</label>
+          <textarea id="teacherBioInput" rows="3"></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="teacherVideoInput">Intro Video URL (YouTube / MP4)</label>
+            <input type="url" id="teacherVideoInput" placeholder="https://www.youtube.com/embed/ysz5S6PUM-U" />
+          </div>
+          <div class="field">
+            <label for="teacherRecordingInput">Session Recording &amp; Recap Policy</label>
+            <input type="text" id="teacherRecordingInput" placeholder="Online class recordings & weekly recaps with parent consent" />
           </div>
         </div>
 
