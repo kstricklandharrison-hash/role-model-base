@@ -158,7 +158,7 @@
 
     .dob-row {
       display: grid;
-      grid-template-columns: 1.35fr 0.75fr 1fr;
+      grid-template-columns: 1fr 0.85fr 1.1fr;
       gap: 8px;
     }
 
@@ -436,14 +436,10 @@
   <script>
     (() => {
       "use strict";
-      const ACCT_KEY = "mentorbridge_parent_flow_v3";
+      const ACCT_KEY = "mentorbridge_parent_flow_v4";
       const PENDING_KEY = "mentorbridge_pending_booking_v1";
 
-      const MONTHS = [
-        ["01", "Jan"], ["02", "Feb"], ["03", "Mar"], ["04", "Apr"],
-        ["05", "May"], ["06", "Jun"], ["07", "Jul"], ["08", "Aug"],
-        ["09", "Sep"], ["10", "Oct"], ["11", "Nov"], ["12", "Dec"]
-      ];
+      const MONTHS = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"];
       const GRADES = ["Pre-K / K", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"];
 
       const PEOPLE = [
@@ -461,16 +457,24 @@
 
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-      function normalizeDob(dob) {
+      function parseDobParts(dob) {
+        if (!dob) return { month: "", day: "", year: "" };
         if (typeof dob === "string") {
-          const [y = "", m = "", d = ""] = dob.split("-");
-          return { year: y, month: m, day: d };
+          const slashMatch = dob.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+          if (slashMatch) return { month: slashMatch[1], day: slashMatch[2], year: slashMatch[3] };
+          const isoMatch = dob.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          if (isoMatch) return { month: isoMatch[2], day: isoMatch[3], year: isoMatch[1] };
         }
         return {
-          month: dob?.month || "",
-          day: dob?.day || "",
-          year: dob?.year || ""
+          month: dob.month || "",
+          day: dob.day || "",
+          year: dob.year || ""
         };
+      }
+
+      function formatDob(dob) {
+        const { month, day, year } = parseDobParts(dob);
+        return month && day && year ? `${month}/${day}/${year}` : "";
       }
 
       function daysInMonth(year, month) {
@@ -479,35 +483,25 @@
         return new Date(y, m, 0).getDate();
       }
 
-      function calcAge(dobObj) {
-        const dob = normalizeDob(dobObj);
-        if (!dob.year || !dob.month || !dob.day) return null;
-        const today = new Date();
-        let age = today.getFullYear() - Number(dob.year);
-        const mDiff = (today.getMonth() + 1) - Number(dob.month);
-        if (mDiff < 0 || (mDiff === 0 && today.getDate() < Number(dob.day))) age -= 1;
-        return age >= 0 ? age : null;
-      }
-
       function populateDaySelect(select, year, month, selectedDay = "") {
         const maxDay = daysInMonth(year, month);
         const current = selectedDay || select.value;
-        select.innerHTML = `<option value="">Day</option>`;
+        select.innerHTML = `<option value="">DD</option>`;
         for (let d = 1; d <= maxDay; d += 1) {
           const val = String(d).padStart(2, "0");
           const opt = document.createElement("option");
           opt.value = val;
-          opt.textContent = String(d);
+          opt.textContent = val;
           if (val === current) opt.selected = true;
           select.appendChild(opt);
         }
       }
 
-      function createKidRow(kid = { name: "", dob: {}, grade: "" }, index = 0) {
+      function createKidRow(kid = { name: "", dob: "", grade: "" }, index = 0) {
         const nowYear = new Date().getFullYear();
         const minYear = nowYear - 18;
         const maxYear = nowYear - 2;
-        const dob = normalizeDob(kid.dob);
+        const dob = parseDobParts(kid.dob);
 
         const div = document.createElement("div");
         div.className = "kid-box";
@@ -535,15 +529,15 @@
             </div>
           </div>
           <div class="field" style="margin:0;">
-            <label>Date of Birth (Dropdowns)</label>
+            <label>Date of Birth (MM/DD/YYYY)</label>
             <div class="dob-row">
-              <select class="kid-dob-month dob-select" required aria-label="Birth month">
-                <option value="">Month</option>
-                ${MONTHS.map(([val, label]) => `<option value="${val}" ${dob.month === val ? "selected" : ""}>${label}</option>`).join("")}
+              <select class="kid-dob-month" required aria-label="Birth month (MM)">
+                <option value="">MM</option>
+                ${MONTHS.map((m) => `<option value="${m}" ${dob.month === m ? "selected" : ""}>${m}</option>`).join("")}
               </select>
-              <select class="kid-dob-day dob-select" required aria-label="Birth day"></select>
-              <select class="kid-dob-year dob-select" required aria-label="Birth year">
-                <option value="">Year</option>
+              <select class="kid-dob-day" required aria-label="Birth day (DD)"></select>
+              <select class="kid-dob-year" required aria-label="Birth year (YYYY)">
+                <option value="">YYYY</option>
                 ${years.map((y) => `<option value="${y}" ${String(dob.year) === String(y) ? "selected" : ""}>${y}</option>`).join("")}
               </select>
             </div>
@@ -572,7 +566,7 @@
 
       function renderKids(kids = []) {
         const list = document.getElementById("kidsList");
-        const source = kids.length ? kids : [{ name: "", dob: {}, grade: "" }];
+        const source = kids.length ? kids : [{ name: "", dob: "", grade: "" }];
         list.innerHTML = "";
         source.forEach((k, i) => list.appendChild(createKidRow(k, i)));
         renumberKids();
@@ -612,11 +606,8 @@
           lines.push(`Home address: ${acct.homeAddress}`);
           if (Array.isArray(acct.kids) && acct.kids.length) {
             acct.kids.forEach((k, i) => {
-              const dob = normalizeDob(k.dob);
-              const dobStr = dob.month && dob.day && dob.year ? `${dob.month}/${dob.day}/${dob.year}` : "";
-              const age = calcAge(dob);
-              const agePart = age !== null ? `Age ${age}` : "";
-              lines.push(`Child ${i + 1}: ${k.name} • ${[agePart, dobStr, k.grade].filter(Boolean).join(" • ")}`);
+              const dobStr = formatDob(k.dob);
+              lines.push(`Child ${i + 1}: ${k.name} • ${[dobStr ? `DOB: ${dobStr}` : "", k.grade].filter(Boolean).join(" • ")}`);
             });
           }
         } else {
@@ -712,15 +703,16 @@
 
       document.getElementById("parentForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const kids = [...document.querySelectorAll("#kidsList [data-kid-row]")].map((row) => ({
-          name: row.querySelector(".kid-name").value.trim(),
-          grade: row.querySelector(".kid-grade").value,
-          dob: {
-            month: row.querySelector(".kid-dob-month").value,
-            day: row.querySelector(".kid-dob-day").value,
-            year: row.querySelector(".kid-dob-year").value
-          }
-        }));
+        const kids = [...document.querySelectorAll("#kidsList [data-kid-row]")].map((row) => {
+          const month = row.querySelector(".kid-dob-month").value;
+          const day = row.querySelector(".kid-dob-day").value;
+          const year = row.querySelector(".kid-dob-year").value;
+          return {
+            name: row.querySelector(".kid-name").value.trim(),
+            grade: row.querySelector(".kid-grade").value,
+            dob: month && day && year ? `${month}/${day}/${year}` : ""
+          };
+        });
         acct = {
           role: "Parent / Guardian",
           name: document.getElementById("parentName").value.trim(),
