@@ -72,7 +72,7 @@
       text-decoration: none;
     }
 
-    .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .nav-btn {
       border: 1px solid var(--line);
@@ -89,8 +89,8 @@
     .nav-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     .wrap {
-      padding: clamp(44px, 9vh, 110px) clamp(20px, 5vw, 64px) 72px;
-      max-width: 760px;
+      padding: clamp(44px, 9vh, 100px) clamp(20px, 5vw, 64px) 72px;
+      max-width: 780px;
     }
 
     .eyebrow {
@@ -104,24 +104,24 @@
 
     h1 {
       margin: 0;
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-size: clamp(2.1rem, 4.8vw, 3.2rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.05;
     }
 
     .lead {
-      margin: 14px 0 28px;
+      margin: 14px 0 26px;
       color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 44ch;
+      font-size: 1.04rem;
+      max-width: 46ch;
     }
 
     .cta-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      max-width: 460px;
+      max-width: 480px;
     }
 
     .btn {
@@ -148,7 +148,7 @@
     .stack {
       display: grid;
       gap: 12px;
-      max-width: 460px;
+      max-width: 480px;
     }
 
     .field label {
@@ -161,7 +161,7 @@
       margin-bottom: 5px;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 12px 13px;
       border: 1px solid #9fb0c2;
@@ -189,13 +189,24 @@
 
     .msg {
       margin-top: 14px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-left: 4px solid var(--green);
       background: #eaf6ed;
       color: #184d27;
       font-size: 0.88rem;
       font-weight: 600;
-      max-width: 460px;
+      max-width: 480px;
+    }
+
+    .pending-box {
+      margin-bottom: 14px;
+      padding: 11px 13px;
+      border-left: 4px solid var(--orange);
+      background: #fff5eb;
+      color: #7c3a06;
+      font-size: 0.88rem;
+      font-weight: 600;
+      max-width: 480px;
     }
 
     @media (max-width: 640px) {
@@ -214,12 +225,12 @@
           <button type="button" class="nav-btn active" data-go="welcome">Home</button>
           <button type="button" class="nav-btn" data-go="signup">Join</button>
           <button type="button" class="nav-btn" data-go="browse">Browse</button>
-          <button type="button" class="nav-btn" data-go="account">Account</button>
+          <button type="button" class="nav-btn" data-go="account" id="navAccountBtn">Account</button>
         </nav>
       </header>
 
       <main class="wrap">
-        <!-- 1. SIMPLE WELCOME PAGE -->
+        <!-- 1. WELCOME -->
         <section id="page-welcome">
           <p class="eyebrow">MentorBridge</p>
           <h1>Teachers, mentors, and families in one place.</h1>
@@ -230,55 +241,83 @@
           </div>
         </section>
 
-        <!-- 2. DEDICATED SIGN-UP PAGE -->
+        <!-- 2. JOIN / SIGN UP -->
         <section id="page-signup" hidden>
-          <p class="eyebrow">Sign Up</p>
+          <p class="eyebrow">Join MentorBridge</p>
           <h1>Create your account</h1>
-          <p class="lead">Educators, mentors, or parents setting up a booking profile.</p>
+          <p class="lead" id="signupLead">Choose your role to set up your profile and next step.</p>
+
+          <div id="pendingBookingBanner" class="pending-box" hidden></div>
 
           <form id="signupForm" class="stack">
+            <div class="field">
+              <label for="roleInput">I am joining as</label>
+              <select id="roleInput">
+                <option value="Parent / Guest">Parent / Guest (Book sessions)</option>
+                <option value="Independent Teacher">Independent Teacher</option>
+                <option value="Role Model / Mentor">Role Model / Mentor</option>
+                <option value="Both">Both (Teacher &amp; Mentor)</option>
+              </select>
+            </div>
+
             <div class="field">
               <label for="nameInput">Name</label>
               <input id="nameInput" type="text" required placeholder="Your name" />
             </div>
+
             <div class="field">
               <label for="emailInput">Email</label>
               <input id="emailInput" type="email" required placeholder="you@example.org" />
             </div>
-            <div class="field">
-              <label for="roleInput">I am a</label>
-              <select id="roleInput">
-                <option value="Parent / Guest">Parent / Guest</option>
-                <option value="Independent Teacher">Independent Teacher</option>
-                <option value="Role Model / Mentor">Role Model / Mentor</option>
-              </select>
+
+            <!-- Parent-only field -->
+            <div class="field" id="parentFields">
+              <label for="studentFocusInput">Student Grade or Age Focus</label>
+              <input id="studentFocusInput" type="text" placeholder="e.g., Grade 4 reading support" />
             </div>
+
+            <!-- Educator/mentor-only fields -->
+            <div id="educatorFields" class="stack" hidden>
+              <div class="field">
+                <label for="headlineInput">Headline / Subjects</label>
+                <input id="headlineInput" type="text" placeholder="e.g., Writing & Foundations • Raleigh, NC" />
+              </div>
+              <div class="field">
+                <label for="pitchInput">Why I Teach or Mentor (1–5 sentences)</label>
+                <textarea id="pitchInput" rows="3" placeholder="Short, clear note for families."></textarea>
+              </div>
+            </div>
+
             <div class="cta-row" style="max-width: none;">
-              <button type="submit" class="btn">Create Account</button>
+              <button type="submit" class="btn" id="joinSubmitBtn">Continue</button>
               <button type="button" class="btn btn-ghost" data-go="welcome">Back</button>
             </div>
           </form>
         </section>
 
-        <!-- 3. DEDICATED BROWSE PAGE -->
+        <!-- 3. BROWSE -->
         <section id="page-browse" hidden>
           <p class="eyebrow">Guest &amp; Parent Browse</p>
           <h1>Browse educators</h1>
-          <p class="lead">No sign-up needed to browse. Make an account whenever you want to book.</p>
+          <p class="lead">No sign-up needed to browse. Create an account when you want to book.</p>
 
-          <input id="searchInput" type="text" placeholder="Search by name, subject, or city..." style="max-width: 460px;" />
+          <input id="searchInput" type="text" placeholder="Search by name, subject, or city..." style="max-width: 480px;" />
           <div id="browseList" class="cards"></div>
           <div id="browseMsg" class="msg" hidden></div>
         </section>
 
-        <!-- 4. ACCOUNT PAGE -->
+        <!-- 4. ACCOUNT -->
         <section id="page-account" hidden>
-          <p class="eyebrow">Account</p>
+          <p class="eyebrow">Account Ready</p>
           <h1 id="acctName">No account yet</h1>
           <p class="lead" id="acctMeta">Sign up to save your profile in this browser.</p>
+          <p class="muted" id="acctExtra" style="margin-bottom: 22px;"></p>
+
+          <div id="acctNextStep" class="msg" hidden style="margin-bottom: 20px;"></div>
+
           <div class="cta-row">
-            <button type="button" class="btn" data-go="signup">Edit / Sign Up</button>
-            <button type="button" class="btn btn-ghost" data-go="browse">Browse</button>
+            <button type="button" class="btn" data-go="signup">Edit Profile</button>
+            <button type="button" class="btn btn-ghost" id="signOutBtn">Sign Out</button>
           </div>
         </section>
       </main>
@@ -289,7 +328,9 @@
   <script>
     (() => {
       "use strict";
-      const KEY = "mentorbridge_simple_acct_v1";
+      const ACCT_KEY = "mentorbridge_simple_acct_v1";
+      const PENDING_KEY = "mentorbridge_pending_booking_v1";
+
       const PEOPLE = [
         { name: "Ms. Elena Vance, M.Ed.", role: "Teacher", detail: "Writing & Foundations • Raleigh, NC • $45/hr" },
         { name: "Maya Lin", role: "Mentor", detail: "Study Routines • Broad Creek, NC • $140/wk" },
@@ -297,15 +338,63 @@
       ];
 
       let acct = null;
-      try { acct = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
+      let pendingProvider = "";
+      try { acct = JSON.parse(localStorage.getItem(ACCT_KEY) || "null"); } catch {}
+      try { pendingProvider = localStorage.getItem(PENDING_KEY) || ""; } catch {}
 
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const isEducatorRole = (r) => r === "Independent Teacher" || r === "Role Model / Mentor" || r === "Both";
 
-      function renderAccount() {
-        document.getElementById("acctName").textContent = acct ? acct.name : "No account yet";
-        document.getElementById("acctMeta").textContent = acct
-          ? `${acct.role} • ${acct.email}`
-          : "Sign up to save your profile in this browser.";
+      function syncRoleFields() {
+        const role = document.getElementById("roleInput").value;
+        const edu = isEducatorRole(role);
+        document.getElementById("parentFields").hidden = edu;
+        document.getElementById("educatorFields").hidden = !edu;
+        document.getElementById("joinSubmitBtn").textContent = edu ? "Create Educator Profile" : "Create Family Account";
+      }
+
+      function syncPendingBanner() {
+        const el = document.getElementById("pendingBookingBanner");
+        if (pendingProvider) {
+          el.hidden = false;
+          el.textContent = `Complete sign-up to request a session with ${pendingProvider}.`;
+        } else {
+          el.hidden = true;
+          el.textContent = "";
+        }
+      }
+
+      function renderAccount(justJoined = false) {
+        const navAcct = document.getElementById("navAccountBtn");
+        if (!acct) {
+          navAcct.textContent = "Account";
+          document.getElementById("acctName").textContent = "No account yet";
+          document.getElementById("acctMeta").textContent = "Sign up to save your profile in this browser.";
+          document.getElementById("acctExtra").textContent = "";
+          document.getElementById("acctNextStep").hidden = true;
+          return;
+        }
+
+        const first = acct.name.trim().split(/\s+/)[0] || "Account";
+        navAcct.textContent = first;
+        document.getElementById("acctName").textContent = acct.name;
+        document.getElementById("acctMeta").textContent = `${acct.role} • ${acct.email}`;
+        document.getElementById("acctExtra").textContent = isEducatorRole(acct.role)
+          ? (acct.headline || acct.pitch || "Educator profile saved locally.")
+          : (acct.studentFocus ? `Student focus: ${acct.studentFocus}` : "Family booking profile saved locally.");
+
+        const nextBox = document.getElementById("acctNextStep");
+        if (pendingProvider) {
+          nextBox.hidden = false;
+          nextBox.textContent = `Session request ready for ${pendingProvider} under ${acct.name}.`;
+          pendingProvider = "";
+          try { localStorage.removeItem(PENDING_KEY); } catch {}
+        } else if (justJoined && isEducatorRole(acct.role)) {
+          nextBox.hidden = false;
+          nextBox.textContent = "Profile saved. Next step: add your intro video and verification documents when ready.";
+        } else if (!justJoined) {
+          nextBox.hidden = true;
+        }
       }
 
       function renderBrowse() {
@@ -321,16 +410,22 @@
         `).join("") || "<p class='muted'>No matches.</p>";
       }
 
-      function go(page) {
+      function go(page, justJoined = false) {
         ["welcome", "signup", "browse", "account"].forEach((id) => {
           document.getElementById(`page-${id}`).hidden = id !== page;
         });
-        document.querySelectorAll("[data-go]").forEach((el) => {
-          if (el.classList.contains("nav-btn")) el.classList.toggle("active", el.dataset.go === page);
+        document.querySelectorAll(".nav-btn").forEach((el) => {
+          el.classList.toggle("active", el.dataset.go === page);
         });
+        if (page === "signup") {
+          syncRoleFields();
+          syncPendingBanner();
+        }
         if (page === "browse") renderBrowse();
-        if (page === "account") renderAccount();
+        if (page === "account") renderAccount(justJoined);
       }
+
+      document.getElementById("roleInput").addEventListener("change", syncRoleFields);
 
       document.addEventListener("click", (e) => {
         const nav = e.target.closest("[data-go]");
@@ -338,35 +433,52 @@
 
         const book = e.target.closest("[data-book]");
         if (book) {
+          const provider = book.dataset.book;
           if (!acct) {
+            pendingProvider = provider;
+            try { localStorage.setItem(PENDING_KEY, provider); } catch {}
+            document.getElementById("roleInput").value = "Parent / Guest";
             go("signup");
             return;
           }
           const msg = document.getElementById("browseMsg");
           msg.hidden = false;
-          msg.textContent = `Booking started for ${book.dataset.book} as ${acct.name}.`;
+          msg.textContent = `Booking started for ${provider} as ${acct.name}.`;
         }
       });
 
       document.getElementById("signupForm").addEventListener("submit", (e) => {
         e.preventDefault();
         acct = {
+          role: document.getElementById("roleInput").value,
           name: document.getElementById("nameInput").value.trim(),
           email: document.getElementById("emailInput").value.trim(),
-          role: document.getElementById("roleInput").value
+          studentFocus: document.getElementById("studentFocusInput").value.trim(),
+          headline: document.getElementById("headlineInput").value.trim(),
+          pitch: document.getElementById("pitchInput").value.trim()
         };
-        try { localStorage.setItem(KEY, JSON.stringify(acct)); } catch {}
-        renderAccount();
-        go("account");
+        try { localStorage.setItem(ACCT_KEY, JSON.stringify(acct)); } catch {}
+        go("account", true);
+      });
+
+      document.getElementById("signOutBtn").addEventListener("click", () => {
+        acct = null;
+        try { localStorage.removeItem(ACCT_KEY); } catch {}
+        renderAccount(false);
+        go("welcome");
       });
 
       if (acct) {
+        document.getElementById("roleInput").value = acct.role || "Parent / Guest";
         document.getElementById("nameInput").value = acct.name || "";
         document.getElementById("emailInput").value = acct.email || "";
-        document.getElementById("roleInput").value = acct.role || "Parent / Guest";
+        document.getElementById("studentFocusInput").value = acct.studentFocus || "";
+        document.getElementById("headlineInput").value = acct.headline || "";
+        document.getElementById("pitchInput").value = acct.pitch || "";
       }
 
-      renderAccount();
+      syncRoleFields();
+      renderAccount(false);
       renderBrowse();
     })();
   </script>
