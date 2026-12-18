@@ -177,22 +177,6 @@
       font: inherit;
     }
 
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--ink);
-      line-height: 1.4;
-    }
-
-    .check-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      flex-shrink: 0;
-    }
-
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -263,11 +247,11 @@
           </div>
         </section>
 
-        <!-- 2. STEP 1: ONLY ROLE SELECTION -->
+        <!-- 2. JOIN: ONLY "I AM JOINING AS" -->
         <section id="page-signup" hidden>
           <p class="eyebrow">Join MentorBridge</p>
           <h1>Create your account</h1>
-          <p class="lead">Choose who you are joining as to open the right setup page next.</p>
+          <p class="lead">Pick your role to open the next page.</p>
 
           <div id="pendingBookingBanner" class="pending-box" hidden></div>
 
@@ -289,7 +273,7 @@
           </form>
         </section>
 
-        <!-- 3. STEP 2: ROLE-SPECIFIC SETUP PAGE -->
+        <!-- 3. ROLE-SPECIFIC SETUP PAGE -->
         <section id="page-setup" hidden>
           <p class="eyebrow" id="setupEyebrow">Role Setup</p>
           <h1 id="setupTitle">Set up your profile</h1>
@@ -368,11 +352,6 @@
                 <textarea id="pitchInput" rows="3" placeholder="How do you work with kids and families?"></textarea>
               </div>
             </div>
-
-            <label class="check-row">
-              <input id="safetyAckInput" type="checkbox" required />
-              <span>I confirm I am an adult guardian or verified educator and agree to keep youth sessions inside approved channels.</span>
-            </label>
 
             <div class="cta-row" style="max-width: none;">
               <button type="submit" class="btn">Save Account</button>
