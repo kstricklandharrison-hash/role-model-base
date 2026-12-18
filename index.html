@@ -114,7 +114,7 @@
       margin: 14px 0 26px;
       color: var(--muted);
       font-size: 1.03rem;
-      max-width: 52ch;
+      max-width: 54ch;
     }
 
     .cta-row {
@@ -150,6 +150,17 @@
     .stack { display: grid; gap: 14px; max-width: 640px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
+    .section-tag {
+      margin: 6px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
     .kid-top {
       display: grid;
       grid-template-columns: 1.4fr 1fr;
@@ -180,6 +191,23 @@
       background: #fff;
       color: var(--ink);
       font: inherit;
+    }
+
+    .check-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .check-box input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
     }
 
     .kid-box {
@@ -368,17 +396,18 @@
           </form>
         </section>
 
-        <!-- 3B. EDUCATOR / MENTOR / BOTH SETUP PAGE -->
+        <!-- 3B. EDUCATOR / MENTOR / BOTH APPLICATION PAGE -->
         <section id="page-educator-setup" hidden>
-          <p class="eyebrow" id="eduEyebrow">Educator Setup</p>
-          <h1 id="eduTitle">Set up your profile</h1>
-          <p class="lead">Share your teaching or mentoring details for families.</p>
+          <p class="eyebrow" id="eduEyebrow">Educator Application</p>
+          <h1 id="eduTitle">Apply to join MentorBridge</h1>
+          <p class="lead" id="eduLead">Complete your application so families can review your background and fit.</p>
 
           <form id="educatorForm" class="stack">
+            <div class="section-tag">1. Applicant Details</div>
             <div class="row-2">
               <div class="field">
-                <label for="eduName">Your Name</label>
-                <input id="eduName" type="text" required placeholder="Full name" />
+                <label for="eduName">Full Name</label>
+                <input id="eduName" type="text" required placeholder="e.g., Ms. Elena Vance, M.Ed." />
               </div>
               <div class="field">
                 <label for="eduEmail">Email</label>
@@ -387,20 +416,74 @@
             </div>
             <div class="row-2">
               <div class="field">
-                <label for="eduFocus">Subjects / Focus</label>
-                <input id="eduFocus" type="text" placeholder="e.g., Reading, Math, Study Skills" />
+                <label for="eduLocation">City, State or Time Zone</label>
+                <input id="eduLocation" type="text" required placeholder="e.g., Raleigh, NC (EST)" />
               </div>
               <div class="field">
-                <label for="eduFormat">Format</label>
+                <label for="eduFormat">Session Format</label>
                 <select id="eduFormat">
                   <option value="Online">Online</option>
                   <option value="In person">In person</option>
-                  <option value="Both">Both</option>
+                  <option value="Both">Both (Online &amp; In person)</option>
                 </select>
               </div>
             </div>
+
+            <div class="section-tag">2. Teaching &amp; Mentoring Qualifications</div>
+            <div class="row-2">
+              <div class="field">
+                <label for="eduFocus">Subjects / Focus Areas</label>
+                <input id="eduFocus" type="text" required placeholder="e.g., Phonics, Math, Study Skills" />
+              </div>
+              <div class="field">
+                <label for="eduExperience">Years of Experience</label>
+                <select id="eduExperience">
+                  <option value="1–2 years">1–2 years</option>
+                  <option value="3–5 years">3–5 years</option>
+                  <option value="6–10 years">6–10 years</option>
+                  <option value="10+ years">10+ years</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="eduGrades">Grades / Ages Served</label>
+                <input id="eduGrades" type="text" required placeholder="e.g., Grades 2–8 (Ages 7–14)" />
+              </div>
+              <div class="field">
+                <label for="eduCredential">License, Degree, or Credential</label>
+                <input id="eduCredential" type="text" required placeholder="e.g., State Teaching License, M.Ed." />
+              </div>
+            </div>
+
+            <div class="section-tag">3. Compensation &amp; Safety Readiness</div>
+            <div class="row-2">
+              <div class="field">
+                <label for="eduRate">Target Rate</label>
+                <input id="eduRate" type="text" required placeholder="e.g., $45/hr or $140/wk" />
+              </div>
+              <div class="field">
+                <label for="eduBgCheck">Background Check Status</label>
+                <select id="eduBgCheck">
+                  <option value="Ready to complete upon review">Ready to complete upon review</option>
+                  <option value="Current clearance on file">Current clearance on file</option>
+                  <option value="District / school verified">District / school verified</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="eduStatement">Application Statement (Why You Teach or Mentor)</label>
+              <textarea id="eduStatement" rows="4" required placeholder="Share your approach to student confidence, classroom/session structure, and parent communication."></textarea>
+            </div>
+
+            <label class="check-box">
+              <input id="eduAttest" type="checkbox" required />
+              <span>I certify that the experience and credential details above are accurate and agree to youth-safety review standards.</span>
+            </label>
+
             <div class="cta-row" style="max-width: none;">
-              <button type="submit" class="btn">Save Profile</button>
+              <button type="submit" class="btn">Submit Application</button>
               <button type="button" class="btn btn-ghost" data-go="signup">Change Role</button>
             </div>
           </form>
@@ -436,7 +519,7 @@
   <script>
     (() => {
       "use strict";
-      const ACCT_KEY = "mentorbridge_parent_flow_v4";
+      const ACCT_KEY = "mentorbridge_parent_flow_v5";
       const PENDING_KEY = "mentorbridge_pending_booking_v1";
 
       const MONTHS = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"];
@@ -456,6 +539,7 @@
       if (acct?.role) selectedRole = acct.role;
 
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const isEducatorRole = (r) => r === "Independent Teacher" || r === "Role Model / Mentor" || r === "Both";
 
       function parseDobParts(dob) {
         if (!dob) return { month: "", day: "", year: "" };
@@ -465,11 +549,7 @@
           const isoMatch = dob.match(/^(\d{4})-(\d{2})-(\d{2})$/);
           if (isoMatch) return { month: isoMatch[2], day: isoMatch[3], year: isoMatch[1] };
         }
-        return {
-          month: dob.month || "",
-          day: dob.day || "",
-          year: dob.year || ""
-        };
+        return { month: dob.month || "", day: dob.day || "", year: dob.year || "" };
       }
 
       function formatDob(dob) {
@@ -583,6 +663,18 @@
         }
       }
 
+      function renderEducatorCopy() {
+        document.getElementById("eduEyebrow").textContent = `${selectedRole} Application`;
+        document.getElementById("eduTitle").textContent =
+          selectedRole === "Independent Teacher" ? "Teacher application" :
+          selectedRole === "Role Model / Mentor" ? "Mentor application" :
+          "Teacher & mentor application";
+        document.getElementById("eduLead").textContent =
+          selectedRole === "Role Model / Mentor"
+            ? "Share your mentoring background, grade fit, and safety readiness for families."
+            : "Complete your teaching application, credentials, and availability for review.";
+      }
+
       function renderAccount(justJoined = false) {
         const navBtn = document.getElementById("navAccountBtn");
         const detailsEl = document.getElementById("acctDetails");
@@ -611,8 +703,13 @@
             });
           }
         } else {
-          if (acct.focus) lines.push(`Focus: ${acct.focus}`);
-          if (acct.format) lines.push(`Format: ${acct.format}`);
+          if (acct.location) lines.push(`Location: ${acct.location} • Format: ${acct.format}`);
+          if (acct.focus) lines.push(`Focus: ${acct.focus} • Experience: ${acct.experience || "N/A"}`);
+          if (acct.grades) lines.push(`Grades / ages served: ${acct.grades}`);
+          if (acct.credential) lines.push(`Credential: ${acct.credential}`);
+          if (acct.rate) lines.push(`Target rate: ${acct.rate}`);
+          if (acct.bgCheck) lines.push(`Background check: ${acct.bgCheck}`);
+          if (acct.statement) lines.push(`Statement: ${acct.statement}`);
         }
 
         detailsEl.hidden = lines.length === 0;
@@ -626,7 +723,9 @@
           try { localStorage.removeItem(PENDING_KEY); } catch {}
         } else if (justJoined) {
           nextBox.hidden = false;
-          nextBox.textContent = `${acct.role} account saved locally.`;
+          nextBox.textContent = isEducatorRole(acct.role)
+            ? `${acct.role} application saved locally for review.`
+            : `${acct.role} account saved locally.`;
         } else {
           nextBox.hidden = true;
         }
@@ -656,10 +755,7 @@
           document.getElementById("roleSelect").value = selectedRole;
           syncPendingBanner();
         }
-        if (page === "educator-setup") {
-          document.getElementById("eduEyebrow").textContent = `${selectedRole} Setup`;
-          document.getElementById("eduTitle").textContent = `${selectedRole} profile`;
-        }
+        if (page === "educator-setup") renderEducatorCopy();
         if (page === "browse") renderBrowse();
         if (page === "account") renderAccount(justJoined);
       }
@@ -733,8 +829,15 @@
           role: selectedRole,
           name: document.getElementById("eduName").value.trim(),
           email: document.getElementById("eduEmail").value.trim(),
+          location: document.getElementById("eduLocation").value.trim(),
+          format: document.getElementById("eduFormat").value,
           focus: document.getElementById("eduFocus").value.trim(),
-          format: document.getElementById("eduFormat").value
+          experience: document.getElementById("eduExperience").value,
+          grades: document.getElementById("eduGrades").value.trim(),
+          credential: document.getElementById("eduCredential").value.trim(),
+          rate: document.getElementById("eduRate").value.trim(),
+          bgCheck: document.getElementById("eduBgCheck").value,
+          statement: document.getElementById("eduStatement").value.trim()
         };
         try { localStorage.setItem(ACCT_KEY, JSON.stringify(acct)); } catch {}
         go("account", true);
@@ -755,8 +858,16 @@
         } else {
           document.getElementById("eduName").value = acct.name || "";
           document.getElementById("eduEmail").value = acct.email || "";
-          document.getElementById("eduFocus").value = acct.focus || "";
+          document.getElementById("eduLocation").value = acct.location || "";
           document.getElementById("eduFormat").value = acct.format || "Online";
+          document.getElementById("eduFocus").value = acct.focus || "";
+          document.getElementById("eduExperience").value = acct.experience || "1–2 years";
+          document.getElementById("eduGrades").value = acct.grades || "";
+          document.getElementById("eduCredential").value = acct.credential || "";
+          document.getElementById("eduRate").value = acct.rate || "";
+          document.getElementById("eduBgCheck").value = acct.bgCheck || "Ready to complete upon review";
+          document.getElementById("eduStatement").value = acct.statement || "";
+          document.getElementById("eduAttest").checked = true;
           go("educator-setup");
         }
       });
