@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MentorBridge — Welcome &amp; Account</title>
+  <title>MentorBridge — Welcome &amp; Educator Account</title>
   <style>
     :root {
-      --bg: #f6f5fa;
+      --bg: #fbf8f4;
+      --bg-warm: #f3ece2;
       --surface: #ffffff;
-      --surface-alt: #f0eef7;
-      --text: #1c1926;
-      --muted: #666178;
-      --border: #e3dff0;
-      --accent: #7c5dfa;
-      --accent-hover: #6443e8;
-      --accent-soft: #efeaff;
-      --showcase-tint: color-mix(in srgb, var(--accent) 12%, #ffffff);
-      --success-bg: #eef7f1;
-      --success-border: #8ec5a5;
-      --radius: 18px;
+      --surface-soft: #fdfaf6;
+      --text: #1f2421;
+      --muted: #5c635e;
+      --border: #e5ddd2;
+      --accent: #c85a32;
+      --accent-hover: #ad4925;
+      --accent-soft: #fbece6;
+      --sage: #2f5d50;
+      --sage-soft: #e7f1ed;
+      --ok-bg: #edf7f2;
+      --ok-border: #8ec5ad;
     }
 
     *,
@@ -31,8 +32,10 @@
       display: none !important;
     }
 
+    html,
     body {
       margin: 0;
+      min-height: 100%;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -44,18 +47,50 @@
       outline-offset: 2px;
     }
 
+    .stage-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(200, 90, 50, 0.08), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(47, 93, 80, 0.08), transparent 48%),
+        linear-gradient(180deg, #fcf9f5 0%, #f5efe6 100%);
+    }
+
+    .stage-bg::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(11vw, 140px);
+      height: 100%;
+      background: linear-gradient(170deg, #e07a52 0%, #c85a32 55%, #9f4120 100%);
+      clip-path: polygon(28% 0, 100% 0, 100% 100%, 0% 100%);
+      opacity: 0.9;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: var(--surface);
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 12px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -64,16 +99,40 @@
     }
 
     .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       color: var(--text);
       text-decoration: none;
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
     }
 
     .nav {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
+    }
+
+    .visitor-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
     }
 
     .nav-btn {
@@ -82,173 +141,218 @@
       color: var(--text);
       padding: 8px 14px;
       border-radius: 999px;
+      font-size: 0.85rem;
       font-weight: 600;
-      font-size: 0.9rem;
       cursor: pointer;
     }
 
     .nav-btn.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
+      color: #fff;
     }
 
     .wrap {
-      max-width: 1080px;
+      width: 100%;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 32px 24px 64px;
+      flex: 1;
     }
 
     .welcome-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+      gap: 28px;
       align-items: start;
     }
 
-    .card {
+    .hero-card,
+    .preview-panel,
+    .account-shell {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(31, 36, 33, 0.05);
+      overflow: hidden;
     }
 
-    .eyebrow {
-      margin: 0 0 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
+    .hero-card {
+      padding: 30px;
     }
 
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
-      line-height: 1.15;
-    }
-
-    h2 {
-      margin: 0 0 8px;
-      font-size: 1.25rem;
-    }
-
-    .muted {
+    .hero-title {
       margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
 
-    .cta-row {
+    .hero-kicker {
+      margin: 10px 0 20px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .guest-banner {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--sage-soft);
+      border: 1px solid #c5ddd4;
+      margin-bottom: 20px;
+    }
+
+    .guest-banner strong {
+      display: block;
+      color: var(--sage);
+      font-size: 0.92rem;
+    }
+
+    .guest-banner span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .form-stack {
+      display: grid;
+      gap: 13px;
+    }
+
+    .form-row-2,
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      border-radius: 10px;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
     }
 
     .btn {
+      padding: 11px 16px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 11px;
       cursor: pointer;
     }
 
     .btn:hover {
-      background: var(--surface-alt);
+      background: var(--bg-warm);
     }
 
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
+      color: #fff;
     }
 
     .btn-primary:hover {
       background: var(--accent-hover);
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+    .btn-sage {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
     }
 
-    .field {
-      margin-bottom: 14px;
+    .btn-sage:hover {
+      filter: brightness(0.95);
     }
 
-    .field label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: var(--text);
-      background: var(--surface);
-    }
-
-    input[type="file"] {
-      width: 100%;
-      padding: 8px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg);
-      font-size: 0.88rem;
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
     }
 
     .status {
       margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--success-bg);
-      border: 1px solid var(--success-border);
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--sage);
       font-size: 0.9rem;
+      font-weight: 600;
     }
 
-    /* Profile Showcase Card */
-    .showcase {
-      background: var(--showcase-tint);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      overflow: hidden;
-      max-width: 560px;
-      margin: 0 auto 20px;
-    }
-
-    .showcase-banner {
-      height: 150px;
-      background: linear-gradient(135deg, var(--accent-soft), var(--surface-alt));
+    .preview-banner,
+    .account-banner {
+      background: linear-gradient(135deg, var(--accent-soft), var(--sage-soft));
       background-size: cover;
       background-position: center;
     }
 
-    .showcase-body {
-      padding: 0 22px 24px;
+    .preview-banner {
+      height: 120px;
     }
 
-    .avatar-wrap {
-      width: 104px;
-      height: 104px;
+    .account-banner {
+      height: 185px;
+    }
+
+    .preview-body,
+    .account-body {
+      padding: 0 24px 26px;
+    }
+
+    .avatar-ring {
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
       padding: 4px;
       background: var(--surface);
-      margin: -52px auto 10px;
-      box-shadow: 0 8px 20px rgba(28, 25, 38, 0.12);
+      border: 2px solid var(--accent);
+      margin: -44px auto 10px;
       overflow: hidden;
     }
 
@@ -266,94 +370,166 @@
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 800;
-      font-size: 1.7rem;
+      font-size: 1.4rem;
     }
 
     .center {
       text-align: center;
     }
 
-    .pill {
+    .tag {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
-    .showcase-name {
-      margin: 8px 0 4px;
-      font-size: 1.45rem;
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 6px 0 0;
+    }
+
+    .account-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      border-radius: 24px;
     }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       text-align: center;
-      margin: 18px 0 12px;
-      padding: 10px 0;
-      border-top: 1px solid rgba(28, 25, 38, 0.08);
-      border-bottom: 1px solid rgba(28, 25, 38, 0.08);
+      margin: 20px 0 14px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
     }
 
     .stats strong {
       display: block;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
     }
 
     .stats span {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
     .tabs {
       display: flex;
       justify-content: center;
-      flex-wrap: wrap;
       gap: 8px;
-      margin: 14px 0;
+      margin: 16px 0;
     }
 
-    .tab-pill {
+    .tab-btn {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-soft);
       color: var(--text);
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .tab-pill.active {
+    .tab-btn.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
+      color: #fff;
     }
 
     .tiles {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 10px;
     }
 
     .tile {
       aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      background: var(--surface);
+      border-radius: 14px;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       display: grid;
       place-items: center;
       text-align: center;
-      padding: 8px;
-      font-size: 0.82rem;
+      padding: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Browse Directory */
+    .browse-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(31, 36, 33, 0.05);
+    }
+
+    .browse-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .provider-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .provider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .provider-top h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
       font-weight: 600;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .welcome-grid {
         grid-template-columns: 1fr;
       }
@@ -361,195 +537,273 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#welcome" data-view="welcome">MentorBridge</a>
-      <nav class="nav" aria-label="Primary">
-        <button type="button" class="nav-btn active" data-view="welcome">Welcome &amp; Join</button>
-        <button type="button" class="nav-btn" data-view="account">My Account</button>
-        <button type="button" class="nav-btn" data-view="browse">Browse</button>
-      </nav>
-    </div>
-  </header>
+  <div class="stage-bg" aria-hidden="true"></div>
 
-  <main class="wrap">
-    <!-- STEP 1: WELCOME & CREATE ACCOUNT -->
-    <section id="view-welcome" aria-label="Welcome and create account">
-      <div class="welcome-grid">
-        <div class="card">
-          <p class="eyebrow">Welcome to MentorBridge</p>
-          <h1>Start with your educator or mentor account.</h1>
-          <p class="muted">
-            Create your profile once, save it locally in your browser, and preview how families will see your card.
-          </p>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#welcome" data-view="welcome">
+          <span class="brand-mark">M</span>
+          <span>MentorBridge</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <span id="visitorModeChip" class="visitor-chip">Parent / Guest Mode</span>
+          <button type="button" class="nav-btn active" data-view="welcome">Welcome &amp; Join</button>
+          <button type="button" class="nav-btn" data-view="browse">Browse Teachers</button>
+          <button type="button" class="nav-btn" data-view="account">My Account</button>
+        </nav>
+      </div>
+    </header>
 
-          <form id="accountForm" class="field" style="margin-top: 18px;">
-            <div class="form-grid">
-              <div class="field">
-                <label for="accName">Display Name</label>
-                <input type="text" id="accName" required placeholder="e.g., Ms. Elena Vance, M.Ed." />
+    <main class="wrap">
+      <!-- WELCOME / JOIN & PARENT GUEST ENTRY -->
+      <section id="view-welcome" aria-label="MentorBridge Welcome and Account Setup">
+        <div class="welcome-grid">
+          <div class="hero-card">
+            <h1 class="hero-title">Welcome to MentorBridge</h1>
+            <p class="hero-kicker">
+              Parents can browse teachers and mentors for free right away. Educators can create an account below.
+            </p>
+
+            <div class="guest-banner">
+              <div>
+                <strong>Looking for a tutor or mentor for your child?</strong>
+                <span>No account required to search profiles, check rates, or test a session request.</span>
               </div>
-              <div class="field">
-                <label for="accRole">Role</label>
-                <select id="accRole">
-                  <option value="Independent Teacher">Independent Teacher</option>
-                  <option value="Role Model / Mentor">Role Model / Mentor</option>
-                  <option value="Both">Both</option>
-                </select>
-              </div>
+              <button type="button" id="browseAsGuestBtn" class="btn btn-sage">Browse as Parent / Guest</button>
             </div>
 
-            <div class="form-grid">
-              <div class="field">
-                <label for="accFocus">Subject or Headline</label>
-                <input type="text" id="accFocus" placeholder="e.g., Writing & Reading Foundations" />
+            <form id="accountForm" class="form-stack">
+              <div class="form-row-2">
+                <div>
+                  <label class="field-label" for="accEmail">Educator Email</label>
+                  <input type="email" id="accEmail" placeholder="you@example.org" autocomplete="email" />
+                </div>
+                <div>
+                  <label class="field-label" for="accPasscode">Passcode (Demo)</label>
+                  <input type="password" id="accPasscode" placeholder="Optional demo passcode" autocomplete="current-password" />
+                </div>
               </div>
-              <div class="field">
-                <label for="accLocation">City, State or Online</label>
-                <input type="text" id="accLocation" placeholder="e.g., Raleigh, NC & Online" />
+
+              <div class="form-row-2">
+                <div>
+                  <label class="field-label" for="accName">Display Name</label>
+                  <input type="text" id="accName" required placeholder="e.g., Ms. Elena Vance, M.Ed." />
+                </div>
+                <div>
+                  <label class="field-label" for="accRole">Role</label>
+                  <select id="accRole">
+                    <option value="Independent Teacher">Independent Teacher</option>
+                    <option value="Role Model / Mentor">Role Model / Mentor</option>
+                    <option value="Both">Both</option>
+                  </select>
+                </div>
               </div>
-            </div>
 
-            <div class="form-grid">
-              <div class="field">
-                <label for="accEmail">Contact Email (Demo)</label>
-                <input type="email" id="accEmail" placeholder="elena@example.org" />
+              <div class="form-row-2">
+                <div>
+                  <label class="field-label" for="accFocus">Focus / Subject</label>
+                  <input type="text" id="accFocus" placeholder="e.g., Writing & Foundations" />
+                </div>
+                <div>
+                  <label class="field-label" for="accLocation">City, State or Online</label>
+                  <input type="text" id="accLocation" placeholder="e.g., Broad Creek, NC & Online" />
+                </div>
               </div>
-              <div class="field">
-                <label for="accAccent">Theme Color</label>
-                <select id="accAccent">
-                  <option value="#7c5dfa">Violet</option>
-                  <option value="#2c4c3b">Forest Green</option>
-                  <option value="#b45309">Warm Amber</option>
-                  <option value="#1d4ed8">Cobalt Blue</option>
-                </select>
+
+              <div>
+                <label class="field-label" for="accBio">Short Pitch</label>
+                <textarea id="accBio" rows="2" placeholder="How do you help students build confidence and habits?"></textarea>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="accBio">Short Bio</label>
-              <textarea id="accBio" rows="3" placeholder="How do you help students build confidence and habits?"></textarea>
-            </div>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="accAvatar">Avatar Photo (Optional)</label>
-                <input type="file" id="accAvatar" accept="image/*" />
+              <div class="form-row-2">
+                <div>
+                  <label class="field-label" for="accAvatar">Avatar Photo</label>
+                  <input type="file" id="accAvatar" accept="image/*" />
+                </div>
+                <div>
+                  <label class="field-label" for="accBanner">Banner Image</label>
+                  <input type="file" id="accBanner" accept="image/*" />
+                </div>
               </div>
-              <div class="field">
-                <label for="accBanner">Banner Image (Optional)</label>
-                <input type="file" id="accBanner" accept="image/*" />
+
+              <div class="action-row">
+                <button type="submit" class="btn btn-primary">Save Educator Account</button>
+                <button type="button" id="resetAccountBtn" class="btn">Reset Demo</button>
               </div>
-            </div>
+            </form>
 
-            <div class="cta-row">
-              <button type="submit" class="btn btn-primary">Save &amp; Open Account</button>
-              <button type="button" id="resetAccountBtn" class="btn">Reset Demo</button>
-            </div>
-          </form>
+            <div id="saveStatus" class="status" hidden></div>
+          </div>
 
-          <div id="saveStatus" class="status" hidden></div>
-        </div>
-
-        <aside class="card">
-          <p class="eyebrow">Live Preview</p>
-          <h2>Your Profile Card</h2>
-          <p class="muted" style="margin-bottom: 14px;">Updates as you type or upload images.</p>
-          <div class="showcase" style="margin: 0;">
-            <div id="previewBanner" class="showcase-banner"></div>
-            <div class="showcase-body">
-              <div class="avatar-wrap">
+          <aside class="preview-panel" aria-label="Live profile preview">
+            <div id="previewBanner" class="preview-banner"></div>
+            <div class="preview-body center">
+              <div class="avatar-ring">
                 <img id="previewAvatarImg" class="avatar-img" alt="Preview avatar" hidden />
                 <span id="previewAvatarInitials" class="avatar-initials">MB</span>
               </div>
-              <div class="center">
-                <span id="previewRolePill" class="pill">Independent Teacher</span>
-                <h3 id="previewName" class="showcase-name">Your Name</h3>
-                <p id="previewFocus" class="muted"></p>
-                <p id="previewLocation" class="muted" style="font-size: 0.85rem; margin-top: 4px;"></p>
-              </div>
+              <span id="previewRole" class="tag">Independent Teacher</span>
+              <h2 id="previewName" style="margin: 10px 0 4px;">Your Name</h2>
+              <p id="previewFocus" class="muted">Add your teaching or mentoring focus</p>
+              <p id="previewLocation" class="muted" style="font-size: 0.84rem;">Online &amp; Local</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- BROWSE TEACHERS & MENTORS (PARENTS / GUESTS + MEMBERS) -->
+      <section id="view-browse" hidden aria-label="Browse teachers and mentors">
+        <div class="browse-panel">
+          <div class="browse-head">
+            <div>
+              <span class="tag">Open to Parents &amp; Guests</span>
+              <h1 style="margin: 8px 0 4px; font-size: 1.75rem;">Browse Teachers &amp; Mentors</h1>
+              <p class="muted" style="margin: 0;">No sign-in needed to explore verified profiles or draft a session note.</p>
+            </div>
+            <button type="button" class="btn" data-view="welcome">Educator Sign In / Join</button>
+          </div>
+
+          <div class="filter-grid">
+            <div>
+              <label class="field-label" for="filterQuery">Name, Subject, or City</label>
+              <input type="text" id="filterQuery" placeholder="e.g., Elena, Writing, Raleigh" />
+            </div>
+            <div>
+              <label class="field-label" for="filterRole">Role</label>
+              <select id="filterRole">
+                <option value="">All roles</option>
+                <option value="teacher">Independent Teachers</option>
+                <option value="mentor">Role Models &amp; Mentors</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="filterAge">Student Age</label>
+              <input type="number" id="filterAge" min="1" max="120" placeholder="e.g., 10" />
+            </div>
+            <div>
+              <label class="field-label" for="filterCadence">Pay Cadence</label>
+              <select id="filterCadence">
+                <option value="">Any cadence</option>
+                <option value="hour">Hourly</option>
+                <option value="week">Weekly</option>
+                <option value="month">Monthly</option>
+              </select>
             </div>
           </div>
-        </aside>
-      </div>
-    </section>
 
-    <!-- STEP 2: ACCOUNT SHOWCASE -->
-    <section id="view-account" hidden aria-label="Account showcase">
-      <div class="showcase">
-        <div id="acctBanner" class="showcase-banner"></div>
-        <div class="showcase-body">
-          <div class="avatar-wrap">
-            <img id="acctAvatarImg" class="avatar-img" alt="Account avatar" hidden />
-            <span id="acctAvatarInitials" class="avatar-initials">MB</span>
-          </div>
+          <div id="providerGrid" class="provider-grid" aria-live="polite"></div>
 
-          <div class="center">
-            <span id="acctRolePill" class="pill">Independent Teacher</span>
-            <h1 id="acctName" class="showcase-name">Your Name</h1>
+          <div id="guestInquiryBox" class="status" hidden style="margin-top: 20px;"></div>
+        </div>
+      </section>
+
+      <!-- ACCOUNT SHOWCASE -->
+      <section id="view-account" hidden aria-label="Account showcase">
+        <div class="account-shell">
+          <div id="acctBanner" class="account-banner"></div>
+          <div class="account-body center">
+            <div class="avatar-ring" style="width: 106px; height: 106px; margin-top: -53px;">
+              <img id="acctAvatarImg" class="avatar-img" alt="Account avatar" hidden />
+              <span id="acctAvatarInitials" class="avatar-initials">MB</span>
+            </div>
+
+            <span id="acctRole" class="tag">Independent Teacher</span>
+            <h1 id="acctName" style="margin: 10px 0 4px; font-size: 1.8rem;">Your Name</h1>
             <p id="acctFocus" class="muted"></p>
-            <p id="acctMeta" class="muted" style="font-size: 0.85rem; margin-top: 4px;"></p>
+            <p id="acctLocation" class="muted" style="font-size: 0.86rem;"></p>
 
-            <div class="cta-row" style="justify-content: center;">
+            <div class="action-row" style="justify-content: center; margin-top: 16px;">
               <button type="button" class="btn btn-primary" data-view="welcome">Edit Profile</button>
-              <button type="button" class="btn" data-view="browse">Go to Browse</button>
+              <button type="button" class="btn" data-view="browse">Browse Teachers</button>
             </div>
-          </div>
 
-          <div class="stats">
-            <div><strong>0</strong><span>Families</span></div>
-            <div><strong>0</strong><span>Sessions</span></div>
-            <div><strong>New</strong><span>Status</span></div>
-          </div>
+            <div class="stats">
+              <div><strong>0</strong><span>Families</span></div>
+              <div><strong>0</strong><span>Sessions</span></div>
+              <div><strong>Ready</strong><span>Status</span></div>
+            </div>
 
-          <p id="acctBio" class="center muted"></p>
+            <p id="acctBio" class="muted" style="max-width: 48ch; margin: 0 auto;"></p>
 
-          <div class="tabs" role="tablist">
-            <button type="button" class="tab-pill active" data-tab="highlights">Highlights</button>
-            <button type="button" class="tab-pill" data-tab="about">About</button>
-          </div>
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="highlights">Highlights</button>
+              <button type="button" class="tab-btn" data-tab="contact">Contact</button>
+            </div>
 
-          <div id="tab-highlights" class="tiles">
-            <div class="tile">Lesson Routines</div>
-            <div class="tile">Study Checklists</div>
-            <div class="tile">Weekly Recaps</div>
-          </div>
+            <div id="tab-highlights" class="tiles">
+              <div class="tile">Lesson Routines</div>
+              <div class="tile">Study Checklists</div>
+              <div class="tile">Weekly Recaps</div>
+            </div>
 
-          <div id="tab-about" class="card" style="padding: 16px;" hidden>
-            <p id="acctEmailOut" class="muted">No contact email saved yet.</p>
+            <div id="tab-contact" class="preview-panel" style="padding: 16px;" hidden>
+              <p id="acctEmailOut" class="muted" style="margin: 0;">No email saved yet.</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- STEP 3: BROWSE PLACEHOLDER -->
-    <section id="view-browse" hidden aria-label="Browse">
-      <div class="card center">
-        <p class="eyebrow">Next Milestone</p>
-        <h2>Browse &amp; Verification</h2>
-        <p class="muted" style="max-width: 50ch; margin: 0 auto 16px;">
-          Your account foundation is saved. Next, we can wire in your searchable teacher directory, filters, and session booking.
-        </p>
-        <button type="button" class="btn btn-primary" data-view="welcome">Back to Welcome &amp; Join</button>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <script>
     (() => {
       "use strict";
 
       const STORAGE_KEY = "mentorbridge_account_v1";
-      const DEFAULT_ACCENT = "#7c5dfa";
+
+      const PROVIDERS = [
+        {
+          id: "t1",
+          displayName: "Ms. Elena Vance, M.Ed.",
+          title: "Independent Homeschool & Online Teacher",
+          role: "teacher",
+          minAge: 8,
+          maxAge: 14,
+          city: "Raleigh",
+          state: "NC",
+          zipCode: "27601",
+          rates: [
+            { cadence: "hour", amount: 45 },
+            { cadence: "month", amount: 600 }
+          ],
+          summary: "Structured writing checklists, reading warm-ups, and weekly parent recaps."
+        },
+        {
+          id: "t2",
+          displayName: "Maya Lin",
+          title: "College & Career Mentor",
+          role: "mentor",
+          minAge: 18,
+          maxAge: 99,
+          city: "Broad Creek",
+          state: "NC",
+          zipCode: "28532",
+          rates: [{ cadence: "week", amount: 140 }],
+          summary: "Essay coaching, study routines, and portfolio feedback online."
+        },
+        {
+          id: "t3",
+          displayName: "Jordan Morales",
+          title: "Math & Confidence Mentor",
+          role: "mentor",
+          minAge: 9,
+          maxAge: 15,
+          city: "Durham",
+          state: "NC",
+          zipCode: "27701",
+          rates: [{ cadence: "hour", amount: 40 }],
+          summary: "Step-by-step problem solving with zero-pressure check-ins."
+        }
+      ];
 
       const defaultAccount = {
+        email: "",
         name: "",
         role: "Independent Teacher",
         focus: "",
         location: "",
-        email: "",
         bio: "",
-        accent: DEFAULT_ACCENT,
         avatarDataUrl: "",
         bannerDataUrl: ""
       };
@@ -568,9 +822,16 @@
       function saveAccount() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(account));
-        } catch {
-          // Ignore storage quota errors in restricted browsers
-        }
+        } catch {}
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
       function getInitials(name) {
@@ -603,42 +864,40 @@
         el.style.backgroundImage = dataUrl ? `url("${dataUrl.replace(/"/g, "%22")}")` : "";
       }
 
-      function syncFormFromAccount() {
+      function syncForm() {
+        document.getElementById("accEmail").value = account.email;
         document.getElementById("accName").value = account.name;
         document.getElementById("accRole").value = account.role;
         document.getElementById("accFocus").value = account.focus;
         document.getElementById("accLocation").value = account.location;
-        document.getElementById("accEmail").value = account.email;
-        document.getElementById("accAccent").value = account.accent || DEFAULT_ACCENT;
         document.getElementById("accBio").value = account.bio;
       }
 
-      function readDraftFromForm() {
+      function readFormDraft() {
         return {
           ...account,
+          email: document.getElementById("accEmail").value.trim(),
           name: document.getElementById("accName").value.trim(),
           role: document.getElementById("accRole").value,
           focus: document.getElementById("accFocus").value.trim(),
           location: document.getElementById("accLocation").value.trim(),
-          email: document.getElementById("accEmail").value.trim(),
-          accent: document.getElementById("accAccent").value || DEFAULT_ACCENT,
           bio: document.getElementById("accBio").value.trim()
         };
       }
 
       function renderAll(draft = account) {
-        const accent = /^#[0-9a-fA-F]{6}$/.test(draft.accent) ? draft.accent : DEFAULT_ACCENT;
-        document.documentElement.style.setProperty("--accent", accent);
-        document.documentElement.style.setProperty("--accent-hover", accent);
+        const hasSavedAccount = Boolean(account.name);
+        document.getElementById("visitorModeChip").textContent = hasSavedAccount
+          ? `Signed in: ${account.name}`
+          : "Parent / Guest Mode";
 
         const displayName = draft.name || "Your Name";
         const initials = getInitials(displayName);
 
-        // Welcome live preview
         document.getElementById("previewName").textContent = displayName;
-        document.getElementById("previewRolePill").textContent = draft.role;
+        document.getElementById("previewRole").textContent = draft.role;
         document.getElementById("previewFocus").textContent = draft.focus || "Add your teaching or mentoring focus";
-        document.getElementById("previewLocation").textContent = draft.location || "Location or Online";
+        document.getElementById("previewLocation").textContent = draft.location || "Online & Local";
         applyBanner(document.getElementById("previewBanner"), draft.bannerDataUrl);
         applyAvatar(
           document.getElementById("previewAvatarImg"),
@@ -647,15 +906,14 @@
           initials
         );
 
-        // Account showcase
         document.getElementById("acctName").textContent = displayName;
-        document.getElementById("acctRolePill").textContent = draft.role;
+        document.getElementById("acctRole").textContent = draft.role;
         document.getElementById("acctFocus").textContent = draft.focus || "Independent Educator";
-        document.getElementById("acctMeta").textContent = draft.location || "Online & Local";
-        document.getElementById("acctBio").textContent = draft.bio || "Your bio will appear here once saved.";
+        document.getElementById("acctLocation").textContent = draft.location || "Online & Local";
+        document.getElementById("acctBio").textContent = draft.bio || "Your pitch will appear here once saved.";
         document.getElementById("acctEmailOut").textContent = draft.email
           ? `Contact email: ${draft.email}`
-          : "No contact email saved yet.";
+          : "No email saved yet.";
         applyBanner(document.getElementById("acctBanner"), draft.bannerDataUrl);
         applyAvatar(
           document.getElementById("acctAvatarImg"),
@@ -665,14 +923,71 @@
         );
       }
 
+      function renderProviders() {
+        const grid = document.getElementById("providerGrid");
+        if (!grid) return;
+
+        const q = (document.getElementById("filterQuery")?.value || "").trim().toLowerCase();
+        const role = document.getElementById("filterRole")?.value || "";
+        const ageVal = Number(document.getElementById("filterAge")?.value || 0);
+        const cadence = document.getElementById("filterCadence")?.value || "";
+
+        const matches = PROVIDERS.filter((p) => {
+          if (role && p.role !== role) return false;
+          if (ageVal > 0 && (ageVal < p.minAge || ageVal > p.maxAge)) return false;
+          if (cadence && !p.rates.some((r) => r.cadence === cadence)) return false;
+          if (q) {
+            const hay = `${p.displayName} ${p.title} ${p.city} ${p.state} ${p.summary}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!matches.length) {
+          grid.innerHTML = "<p class='muted'>No teachers or mentors match those filters.</p>";
+          return;
+        }
+
+        grid.innerHTML = matches
+          .map((p) => {
+            const rateText = p.rates.map((r) => `$${r.amount}/${r.cadence}`).join(" · ");
+            return `
+              <article class="provider-card">
+                <div>
+                  <div class="provider-top">
+                    <div>
+                      <h3>${escapeHtml(p.displayName)}</h3>
+                      <p class="muted" style="margin:2px 0 0;">${escapeHtml(p.title)}</p>
+                    </div>
+                    <span class="tag">${escapeHtml(p.role)}</span>
+                  </div>
+                  <p class="muted" style="margin-top:10px;">${escapeHtml(p.summary)}</p>
+                  <div class="meta-chips">
+                    <span class="chip">${escapeHtml(p.city)}, ${escapeHtml(p.state)}</span>
+                    <span class="chip">Ages ${p.minAge}–${p.maxAge >= 99 ? "Adult" : p.maxAge}</span>
+                    <span class="chip">${escapeHtml(rateText)}</span>
+                  </div>
+                </div>
+                <div class="action-row">
+                  <button type="button" class="btn btn-primary btn-sm" data-request-provider="${escapeHtml(p.displayName)}">
+                    Request Intro (Guest)
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
       function showView(viewName) {
-        ["welcome", "account", "browse"].forEach((name) => {
+        ["welcome", "browse", "account"].forEach((name) => {
           const el = document.getElementById(`view-${name}`);
           if (el) el.hidden = name !== viewName;
         });
         document.querySelectorAll(".nav-btn").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.view === viewName);
         });
+        if (viewName === "browse") renderProviders();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -690,56 +1005,69 @@
         const target = event.target instanceof Element ? event.target : null;
         if (!target) return;
 
-        const viewTrigger = target.closest("[data-view]");
-        if (viewTrigger) {
+        const viewBtn = target.closest("[data-view]");
+        if (viewBtn) {
           event.preventDefault();
-          showView(viewTrigger.dataset.view);
+          showView(viewBtn.dataset.view);
           return;
         }
 
-        const tabTrigger = target.closest("[data-tab]");
-        if (tabTrigger) {
-          const tab = tabTrigger.dataset.tab;
-          document.querySelectorAll("[data-tab]").forEach((btn) => {
-            btn.classList.toggle("active", btn === tabTrigger);
-          });
+        const requestBtn = target.closest("[data-request-provider]");
+        if (requestBtn) {
+          const box = document.getElementById("guestInquiryBox");
+          box.hidden = false;
+          box.textContent = `Demo guest request drafted for ${requestBtn.dataset.requestProvider}. Connect your booking form or messaging flow next.`;
+          return;
+        }
+
+        const tabBtn = target.closest("[data-tab]");
+        if (tabBtn) {
+          const tab = tabBtn.dataset.tab;
+          document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b === tabBtn));
           document.getElementById("tab-highlights").hidden = tab !== "highlights";
-          document.getElementById("tab-about").hidden = tab !== "about";
+          document.getElementById("tab-contact").hidden = tab !== "contact";
         }
       });
 
+      document.getElementById("browseAsGuestBtn").addEventListener("click", () => {
+        showView("browse");
+      });
+
+      ["filterQuery", "filterRole", "filterAge", "filterCadence"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", renderProviders);
+        document.getElementById(id).addEventListener("change", renderProviders);
+      });
+
       document.getElementById("accountForm").addEventListener("input", () => {
-        renderAll(readDraftFromForm());
+        renderAll(readFormDraft());
       });
 
       document.getElementById("accountForm").addEventListener("submit", (event) => {
         event.preventDefault();
-        account = readDraftFromForm();
+        account = readFormDraft();
         saveAccount();
         renderAll(account);
-
         const status = document.getElementById("saveStatus");
         status.hidden = false;
-        status.textContent = "Account saved locally. Opening your profile showcase...";
+        status.textContent = "Educator profile saved locally. Opening your Account showcase...";
         showView("account");
       });
 
       document.getElementById("resetAccountBtn").addEventListener("click", () => {
         localStorage.removeItem(STORAGE_KEY);
         account = { ...defaultAccount };
-        syncFormFromAccount();
+        syncForm();
         renderAll(account);
-
         const status = document.getElementById("saveStatus");
         status.hidden = false;
-        status.textContent = "Demo account cleared.";
+        status.textContent = "Demo account reset. Back in Parent / Guest mode.";
       });
 
       document.getElementById("accAvatar").addEventListener("change", (event) => {
         readImageFile(event.target, (dataUrl) => {
           account.avatarDataUrl = dataUrl;
           saveAccount();
-          renderAll(readDraftFromForm());
+          renderAll(readFormDraft());
         });
       });
 
@@ -747,12 +1075,13 @@
         readImageFile(event.target, (dataUrl) => {
           account.bannerDataUrl = dataUrl;
           saveAccount();
-          renderAll(readDraftFromForm());
+          renderAll(readFormDraft());
         });
       });
 
-      syncFormFromAccount();
+      syncForm();
       renderAll(account);
+      renderProviders();
     })();
   </script>
 </body>
