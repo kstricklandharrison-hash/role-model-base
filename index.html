@@ -90,7 +90,7 @@
 
     .wrap {
       padding: clamp(40px, 8vh, 88px) clamp(20px, 5vw, 64px) 72px;
-      max-width: 840px;
+      max-width: 860px;
     }
 
     .eyebrow {
@@ -114,14 +114,14 @@
       margin: 14px 0 26px;
       color: var(--muted);
       font-size: 1.03rem;
-      max-width: 50ch;
+      max-width: 52ch;
     }
 
     .cta-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      max-width: 560px;
+      max-width: 620px;
     }
 
     .btn {
@@ -145,28 +145,21 @@
     }
     .btn-ghost:hover { background: var(--bg); }
 
-    .btn-sm {
-      padding: 8px 12px;
-      font-size: 0.72rem;
-    }
+    .btn-sm { padding: 8px 12px; font-size: 0.72rem; }
 
-    .stack {
-      display: grid;
-      gap: 14px;
-      max-width: 600px;
-    }
+    .stack { display: grid; gap: 14px; max-width: 640px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    .row-2 {
+    .kid-top {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .row-3 {
-      display: grid;
-      grid-template-columns: 1.4fr 0.7fr 1fr auto;
+      grid-template-columns: 1.4fr 1fr;
       gap: 10px;
-      align-items: end;
+    }
+
+    .dob-row {
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr 1fr;
+      gap: 8px;
     }
 
     .field label {
@@ -234,7 +227,7 @@
       color: #184d27;
       font-size: 0.88rem;
       font-weight: 600;
-      max-width: 600px;
+      max-width: 640px;
     }
 
     .pending-box {
@@ -245,13 +238,13 @@
       color: #7c3a06;
       font-size: 0.88rem;
       font-weight: 600;
-      max-width: 600px;
+      max-width: 640px;
     }
 
     @media (max-width: 720px) {
       .shell { grid-template-columns: 1fr; }
       .band { display: none; }
-      .cta-row, .row-2, .row-3 { grid-template-columns: 1fr; }
+      .cta-row, .row-2, .kid-top, .dob-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -428,7 +421,7 @@
           <p class="eyebrow">Account Ready</p>
           <h1 id="acctName">No account yet</h1>
           <p class="lead" id="acctMeta">Sign up to save your profile in this browser.</p>
-          <div id="acctDetails" class="card" style="max-width: 600px; margin-bottom: 20px;" hidden></div>
+          <div id="acctDetails" class="card" style="max-width: 640px; margin-bottom: 20px;" hidden></div>
           <div id="acctNextStep" class="msg" hidden style="margin-bottom: 20px;"></div>
           <div class="cta-row">
             <button type="button" class="btn" id="editAcctBtn">Edit Profile</button>
@@ -443,8 +436,15 @@
   <script>
     (() => {
       "use strict";
-      const ACCT_KEY = "mentorbridge_parent_flow_v1";
+      const ACCT_KEY = "mentorbridge_parent_flow_v3";
       const PENDING_KEY = "mentorbridge_pending_booking_v1";
+
+      const MONTHS = [
+        ["01", "Jan"], ["02", "Feb"], ["03", "Mar"], ["04", "Apr"],
+        ["05", "May"], ["06", "Jun"], ["07", "Jul"], ["08", "Aug"],
+        ["09", "Sep"], ["10", "Oct"], ["11", "Nov"], ["12", "Dec"]
+      ];
+      const GRADES = ["Pre-K / K", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"];
 
       const PEOPLE = [
         { name: "Ms. Elena Vance, M.Ed.", role: "Teacher", detail: "Writing & Homeschooling • Grades 3–8 • $45/hr" },
@@ -461,35 +461,104 @@
 
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-      function createKidRow(kid = { name: "", age: "", grade: "" }, index = 0) {
+      function normalizeDob(dob) {
+        if (typeof dob === "string") {
+          const [y = "", m = "", d = ""] = dob.split("-");
+          return { year: y, month: m, day: d };
+        }
+        return {
+          month: dob?.month || "",
+          day: dob?.day || "",
+          year: dob?.year || ""
+        };
+      }
+
+      function daysInMonth(year, month) {
+        const y = Number(year) || new Date().getFullYear();
+        const m = Number(month) || 1;
+        return new Date(y, m, 0).getDate();
+      }
+
+      function calcAge(dobObj) {
+        const dob = normalizeDob(dobObj);
+        if (!dob.year || !dob.month || !dob.day) return null;
+        const today = new Date();
+        let age = today.getFullYear() - Number(dob.year);
+        const mDiff = (today.getMonth() + 1) - Number(dob.month);
+        if (mDiff < 0 || (mDiff === 0 && today.getDate() < Number(dob.day))) age -= 1;
+        return age >= 0 ? age : null;
+      }
+
+      function populateDaySelect(select, year, month, selectedDay = "") {
+        const maxDay = daysInMonth(year, month);
+        const current = selectedDay || select.value;
+        select.innerHTML = `<option value="">Day</option>`;
+        for (let d = 1; d <= maxDay; d += 1) {
+          const val = String(d).padStart(2, "0");
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = String(d);
+          if (val === current) opt.selected = true;
+          select.appendChild(opt);
+        }
+      }
+
+      function createKidRow(kid = { name: "", dob: {}, grade: "" }, index = 0) {
+        const nowYear = new Date().getFullYear();
+        const minYear = nowYear - 18;
+        const maxYear = nowYear - 2;
+        const dob = normalizeDob(kid.dob);
+
         const div = document.createElement("div");
         div.className = "kid-box";
         div.dataset.kidRow = "1";
+
+        const years = [];
+        for (let y = maxYear; y >= minYear; y -= 1) years.push(y);
+
         div.innerHTML = `
           <div class="kid-head">
             <span>Child ${index + 1}</span>
             <button type="button" class="btn btn-ghost btn-sm" data-remove-kid>Remove</button>
           </div>
-          <div class="row-3">
+          <div class="kid-top">
             <div class="field" style="margin:0;">
               <label>Kid's Name</label>
               <input type="text" class="kid-name" required placeholder="First name" value="${esc(kid.name)}" />
             </div>
             <div class="field" style="margin:0;">
-              <label>Age</label>
-              <input type="number" class="kid-age" min="3" max="18" required placeholder="Age" value="${esc(kid.age)}" />
-            </div>
-            <div class="field" style="margin:0;">
               <label>Grade</label>
               <select class="kid-grade" required>
                 <option value="">Select</option>
-                ${["Pre-K / K", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"]
-                  .map((g) => `<option value="${g}" ${kid.grade === g ? "selected" : ""}>${g}</option>`).join("")}
+                ${GRADES.map((g) => `<option value="${g}" ${kid.grade === g ? "selected" : ""}>${g}</option>`).join("")}
               </select>
             </div>
-            <span></span>
+          </div>
+          <div class="field" style="margin:0;">
+            <label>Date of Birth (Dropdowns)</label>
+            <div class="dob-row">
+              <select class="kid-dob-month dob-select" required aria-label="Birth month">
+                <option value="">Month</option>
+                ${MONTHS.map(([val, label]) => `<option value="${val}" ${dob.month === val ? "selected" : ""}>${label}</option>`).join("")}
+              </select>
+              <select class="kid-dob-day dob-select" required aria-label="Birth day"></select>
+              <select class="kid-dob-year dob-select" required aria-label="Birth year">
+                <option value="">Year</option>
+                ${years.map((y) => `<option value="${y}" ${String(dob.year) === String(y) ? "selected" : ""}>${y}</option>`).join("")}
+              </select>
+            </div>
           </div>
         `;
+
+        const monthEl = div.querySelector(".kid-dob-month");
+        const dayEl = div.querySelector(".kid-dob-day");
+        const yearEl = div.querySelector(".kid-dob-year");
+        populateDaySelect(dayEl, dob.year, dob.month, dob.day);
+
+        const onDateChange = () => populateDaySelect(dayEl, yearEl.value, monthEl.value, dayEl.value);
+        monthEl.addEventListener("change", onDateChange);
+        yearEl.addEventListener("change", onDateChange);
+
         return div;
       }
 
@@ -497,14 +566,13 @@
         const rows = [...document.querySelectorAll("#kidsList [data-kid-row]")];
         rows.forEach((row, i) => {
           row.querySelector(".kid-head span").textContent = `Child ${i + 1}`;
-          const rm = row.querySelector("[data-remove-kid]");
-          rm.hidden = rows.length === 1;
+          row.querySelector("[data-remove-kid]").hidden = rows.length === 1;
         });
       }
 
       function renderKids(kids = []) {
         const list = document.getElementById("kidsList");
-        const source = kids.length ? kids : [{ name: "", age: "", grade: "" }];
+        const source = kids.length ? kids : [{ name: "", dob: {}, grade: "" }];
         list.innerHTML = "";
         source.forEach((k, i) => list.appendChild(createKidRow(k, i)));
         renumberKids();
@@ -544,7 +612,11 @@
           lines.push(`Home address: ${acct.homeAddress}`);
           if (Array.isArray(acct.kids) && acct.kids.length) {
             acct.kids.forEach((k, i) => {
-              lines.push(`Child ${i + 1}: ${k.name} (Age ${k.age}, ${k.grade})`);
+              const dob = normalizeDob(k.dob);
+              const dobStr = dob.month && dob.day && dob.year ? `${dob.month}/${dob.day}/${dob.year}` : "";
+              const age = calcAge(dob);
+              const agePart = age !== null ? `Age ${age}` : "";
+              lines.push(`Child ${i + 1}: ${k.name} • ${[agePart, dobStr, k.grade].filter(Boolean).join(" • ")}`);
             });
           }
         } else {
@@ -642,8 +714,12 @@
         e.preventDefault();
         const kids = [...document.querySelectorAll("#kidsList [data-kid-row]")].map((row) => ({
           name: row.querySelector(".kid-name").value.trim(),
-          age: row.querySelector(".kid-age").value.trim(),
-          grade: row.querySelector(".kid-grade").value
+          grade: row.querySelector(".kid-grade").value,
+          dob: {
+            month: row.querySelector(".kid-dob-month").value,
+            day: row.querySelector(".kid-dob-day").value,
+            year: row.querySelector(".kid-dob-year").value
+          }
         }));
         acct = {
           role: "Parent / Guardian",
