@@ -1,77 +1,112 @@
-<section id="mb-browse-filters" class="section card-form" aria-label="Search and filter teachers and mentors">
-  <div class="form-grid">
-    <div class="field">
-      <label for="mb-filter-name">Name or Role</label>
-      <input
-        type="text"
-        id="mb-filter-name"
-        data-mb-filter
-        autocomplete="off"
-        placeholder="e.g., Elena or Mentor"
-      />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MentorBridge</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#browse" data-screen="browse">MentorBridge</a>
+      <nav class="nav-links" aria-label="Primary">
+        <button type="button" class="nav-tab active" data-screen="browse">Browse</button>
+        <button type="button" class="nav-tab" data-screen="join">Join</button>
+        <button type="button" class="nav-tab" data-screen="account">Teacher Account</button>
+      </nav>
     </div>
+  </header>
 
-    <div class="field">
-      <label for="mb-filter-city-state">City or State</label>
-      <input
-        type="text"
-        id="mb-filter-city-state"
-        data-mb-filter
-        autocomplete="off"
-        placeholder="e.g., Raleigh or NC"
-      />
-    </div>
+  <main class="container">
+    <section id="screen-browse" aria-label="Browse">
+      <section id="mb-browse-filters" class="section card-form" aria-label="Search and filter teachers and mentors">
+        <div class="form-grid">
+          <div class="field">
+            <label for="mb-filter-name">Name or Role</label>
+            <input
+              type="text"
+              id="mb-filter-name"
+              data-mb-filter
+              autocomplete="off"
+              placeholder="e.g., Elena or Mentor"
+            />
+          </div>
 
-    <div class="field">
-      <label for="mb-filter-zip">ZIP Code</label>
-      <input
-        type="text"
-        id="mb-filter-zip"
-        data-mb-filter
-        inputmode="numeric"
-        maxlength="10"
-        autocomplete="postal-code"
-        placeholder="e.g., 27601"
-      />
-    </div>
+          <div class="field">
+            <label for="mb-filter-city-state">City or State</label>
+            <input
+              type="text"
+              id="mb-filter-city-state"
+              data-mb-filter
+              autocomplete="off"
+              placeholder="e.g., Raleigh or NC"
+            />
+          </div>
 
-    <div class="field">
-      <label for="mb-filter-age">Student Age</label>
-      <input
-        type="number"
-        id="mb-filter-age"
-        data-mb-filter
-        min="1"
-        max="120"
-        step="1"
-        inputmode="numeric"
-        placeholder="e.g., 10"
-      />
-    </div>
+          <div class="field">
+            <label for="mb-filter-zip">ZIP Code</label>
+            <input
+              type="text"
+              id="mb-filter-zip"
+              data-mb-filter
+              inputmode="numeric"
+              maxlength="10"
+              autocomplete="postal-code"
+              placeholder="e.g., 27601"
+            />
+          </div>
 
-    <div class="field">
-      <label for="mb-filter-level">Level</label>
-      <select id="mb-filter-level" data-mb-filter>
-        <option value="">All levels</option>
-        <option value="early_childhood">Early Childhood</option>
-        <option value="elementary">Elementary</option>
-        <option value="middle_school">Middle School</option>
-        <option value="high_school">High School</option>
-        <option value="college">College</option>
-        <option value="adult_non_grade">Adult / Non-Grade</option>
-      </select>
-    </div>
+          <div class="field">
+            <label for="mb-filter-age">Student Age</label>
+            <input
+              type="number"
+              id="mb-filter-age"
+              data-mb-filter
+              min="1"
+              max="120"
+              step="1"
+              inputmode="numeric"
+              placeholder="e.g., 10"
+            />
+          </div>
 
-    <div class="field">
-      <label for="mb-filter-cadence">Pay Cadence</label>
-      <select id="mb-filter-cadence" data-mb-filter>
-        <option value="">Any cadence</option>
-        <option value="hour">Hourly</option>
-        <option value="week">Weekly</option>
-        <option value="month">Monthly</option>
-      </select>
-    </div>
-  </div>
+          <div class="field">
+            <label for="mb-filter-level">Level</label>
+            <select id="mb-filter-level" data-mb-filter>
+              <option value="">All levels</option>
+              <option value="early_childhood">Early Childhood</option>
+              <option value="elementary">Elementary</option>
+              <option value="middle_school">Middle School</option>
+              <option value="high_school">High School</option>
+              <option value="college">College</option>
+              <option value="adult_non_grade">Adult / Non-Grade</option>
+            </select>
+          </div>
 
-  <div id="mb-browse-results" class="card-grid" aria-live="polite"></div>
-</section>
+          <div class="field">
+            <label for="mb-filter-cadence">Pay Cadence</label>
+            <select id="mb-filter-cadence" data-mb-filter>
+              <option value="">Any cadence</option>
+              <option value="hour">Hourly</option>
+              <option value="week">Weekly</option>
+              <option value="month">Monthly</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="mb-browse-results" class="card-grid" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section id="screen-join" hidden aria-label="Join"></section>
+    <section id="screen-account" hidden aria-label="Teacher Account">
+      <span id="teacherInitialsFallback" class="editorial-initials">EM</span>
+    </section>
+  </main>
+
+  <script src="./filterTeacherProfiles.js" defer></script>
+  <script src="./browse.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>
