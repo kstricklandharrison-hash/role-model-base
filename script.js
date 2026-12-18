@@ -2,6 +2,38 @@
   "use strict";
 
   const MAX_SENTENCES = 5;
+  const TEACHER_STORAGE_KEY = "mentorbridge_teacher_demo_v3";
+  const TEACHER_DEFAULT_ACCENT = "#7c5dfa";
+
+  const MB_TEACHERS = [
+    {
+      id: "t1",
+      displayName: "Ms. Elena Vance, M.Ed.",
+      title: "Independent Homeschool & Online Teacher",
+      role: "teacher",
+      levels: ["early_childhood", "elementary", "middle_school"],
+      ageRange: { minAge: 8, maxAge: 14, openEnded: false },
+      grades: ["K-2", "3-5", "6-8"],
+      location: { city: "Raleigh", state: "NC", zipCode: "27601" },
+      modality: ["online", "in_person"],
+      payRates: [
+        { cadence: "hour", currency: "USD", minAmount: 45 },
+        { cadence: "month", currency: "USD", minAmount: 600 }
+      ]
+    },
+    {
+      id: "t2",
+      displayName: "Maya Lin",
+      title: "College & Career Mentor",
+      role: "mentor",
+      levels: ["college", "adult_non_grade"],
+      ageRange: { minAge: 18, maxAge: null, openEnded: true },
+      grades: ["none"],
+      location: { city: "Broad Creek", state: "NC", zipCode: "28532" },
+      modality: ["online"],
+      payRates: [{ cadence: "week", currency: "USD", minAmount: 140 }]
+    }
+  ];
 
   const profiles = [
     {
@@ -11,15 +43,15 @@
       status: "Verified",
       headline: "Math & Study Habits Mentor • Ages 9–14",
       whyLoveTeaching:
-        "I love seeing a student shift from 'I cannot do this' to explaining a solution out loud. Math clicks faster when kids feel safe asking questions without judgment. Watching steady confidence carry over into other classes is why I mentor. I keep sessions focused, encouraging, and practical. Every small win builds real momentum.",
+        "I love seeing a student shift from 'I cannot do this' to explaining a solution out loud. Math clicks faster when kids feel safe asking questions without judgment.",
       howHelpSucceed: [
-        "Breaks multi-step problems into short, clear checkpoints",
-        "Asks students to teach back the rule in their own words",
+        "Breaks multi-step problems into short checkpoints",
+        "Asks students to teach back the rule",
         "Builds a calm 20-minute daily review habit"
       ],
-      recordingOption: "Online session recordings or written recap notes (with family permission)",
+      recordingOption: "Online session recordings or written recap notes",
       introVideoUrl: "https://www.youtube.com/embed/ysz5S6PUM-U",
-      introVideoLabel: "60-second mentoring style intro (sample placeholder)"
+      introVideoLabel: "60-second mentoring style intro"
     },
     {
       id: "maya-r",
@@ -28,32 +60,27 @@
       status: "Verified",
       headline: "Reading Confidence & Leadership Mentor • Ages 8–13",
       whyLoveTeaching:
-        "Helping a hesitant reader find a book or topic that sparks curiosity is one of the best parts of mentoring. I love watching quiet students speak up with steady confidence. Clear structure helps young learners feel grounded from day one. I focus on effort and growth rather than perfection.",
+        "Helping a hesitant reader find a topic that sparks curiosity is one of the best parts of mentoring. Clear structure helps young learners feel grounded.",
       howHelpSucceed: [
         "Pairs structured reading practice with high-interest topics",
-        "Tracks weekly reading milestones so progress feels visible",
-        "Encourages calm self-checking before asking for rescue help"
+        "Tracks weekly reading milestones",
+        "Encourages calm self-checking"
       ],
-      recordingOption: "Written session recap notes & approved online practice clips on request",
+      recordingOption: "Written session recap notes on request",
       introVideoUrl: "",
-      introVideoLabel: "No intro video added yet (text & recap summary only)"
+      introVideoLabel: "No intro video added yet"
     },
     {
       id: "devon-t",
       name: "Devon T.",
       category: "role-model",
       status: "Screening",
-      headline: "Goal-Setting & Sports/Focus Mentor • Ages 10–16",
-      whyLoveTeaching:
-        "I enjoy helping young people connect daily discipline with goals they actually care about. When a student learns how to reset after a tough day, their focus changes everywhere. I keep expectations clear, steady, and supportive. Consistency matters more than flashy pep talks.",
-      howHelpSucceed: [
-        "Sets one clear weekly goal with simple daily check-ins",
-        "Uses quick focus resets for homework and practice blocks",
-        "Reinforces accountability and respectful communication"
-      ],
-      recordingOption: "Session recap sheet after each meeting (no video recording during screening)",
+      headline: "Goal-Setting Mentor • Ages 10–16",
+      whyLoveTeaching: "Supporting young people in building daily routines.",
+      howHelpSucceed: ["Sets one clear weekly goal"],
+      recordingOption: "No recording during screening",
       introVideoUrl: "",
-      introVideoLabel: "Optional intro video slot ready"
+      introVideoLabel: "Pending screening"
     },
     {
       id: "elena-v",
@@ -62,32 +89,15 @@
       status: "Verified",
       headline: "Independent Homeschool & Online Teacher • Writing & Foundations",
       whyLoveTeaching:
-        "Teaching independently lets me tailor explanations to how an individual child actually thinks. I love watching structured sentences and clear reasoning click into place. Patiently guiding students through rough drafts builds lasting pride in their work. Clear routines remove guesswork for both students and parents.",
+        "Teaching independently lets me tailor explanations to how an individual child thinks. Clear routines remove guesswork for families.",
       howHelpSucceed: [
-        "Uses step-by-step checklists from outline to final draft",
-        "Checks understanding with quick warm-ups at the start of class",
-        "Shares clear weekly skill targets with families"
+        "Step-by-step checklists from outline to final draft",
+        "Quick warm-ups at the start of class",
+        "Weekly skill targets shared with families"
       ],
-      recordingOption: "Online class recordings available for review (with parent consent)",
+      recordingOption: "Online class recordings available with parent consent",
       introVideoUrl: "https://www.youtube.com/embed/ysz5S6PUM-U",
-      introVideoLabel: "Welcome & teaching walkthrough video (sample demo)"
-    },
-    {
-      id: "marcus-h",
-      name: "Mr. Marcus H.",
-      category: "teacher",
-      status: "Verified",
-      headline: "Independent Online Teacher • STEM & Problem Solving",
-      whyLoveTeaching:
-        "I love helping students see how everyday science and problem solving fit together. When a learner spots their own mistake and fixes it calmly, real mastery begins. I keep lessons active, structured, and easy to follow at home.",
-      howHelpSucceed: [
-        "Demonstrates worked examples before guided student practice",
-        "Turns common mistakes into a quick 'spot-the-trap' review",
-        "Provides concise recap notes for at-home reinforcement"
-      ],
-      recordingOption: "Online session recording + step recap available upon family request",
-      introVideoUrl: "",
-      introVideoLabel: "No intro video added yet"
+      introVideoLabel: "Welcome & teaching walkthrough video"
     }
   ];
 
@@ -100,145 +110,22 @@
       .replace(/'/g, "&#39;");
   }
 
-  function isPublicApproved(profile) {
-    return Boolean(profile) && profile.status === "Verified";
+  function norm(value) {
+    return String(value ?? "").trim().toLowerCase();
   }
 
-  function getApprovedProfiles() {
-    return profiles.filter(isPublicApproved);
-  }
-
-  const screenPanels = {
-    browse: document.getElementById("screen-browse"),
-    join: document.getElementById("screen-join"),
-    account: document.getElementById("screen-account")
-  };
-  const navTabs = document.querySelectorAll(".nav-tab");
-
-  const roleModelGrid = document.getElementById("roleModelGrid");
-  const teacherGrid = document.getElementById("teacherGrid");
-  const filterButtons = document.querySelectorAll(".filter-btn");
-
-  const detailName = document.getElementById("detailName");
-  const detailRole = document.getElementById("detailRole");
-  const detailStatus = document.getElementById("detailStatus");
-  const detailWhy = document.getElementById("detailWhy");
-  const detailSuccessList = document.getElementById("detailSuccessList");
-  const detailRecording = document.getElementById("detailRecording");
-  const detailVideoInfo = document.getElementById("detailVideoInfo");
-  const detailVideoPreview = document.getElementById("detailVideoPreview");
-  const jumpToBookingBtn = document.getElementById("jumpToBookingBtn");
-
-  const bookingProvider = document.getElementById("bookingProvider");
-  const bookingFormat = document.getElementById("bookingFormat");
-  const bookingSlot = document.getElementById("bookingSlot");
-  const bookingRecording = document.getElementById("bookingRecording");
-  const bookingGoal = document.getElementById("bookingGoal");
-  const bookingForm = document.getElementById("bookingForm");
-  const bookingConfirmation = document.getElementById("bookingConfirmation");
-
-  const pitchForm = document.getElementById("pitchForm");
-  const pitchWhy = document.getElementById("pitchWhy");
-  const sentenceCounter = document.getElementById("sentenceCounter");
-  const sentenceWarning = document.getElementById("sentenceWarning");
-  const pitchPreviewOutput = document.getElementById("pitchPreviewOutput");
-  const approvalEmailNotice = document.getElementById("approvalEmailNotice");
-  const previewAccountAfterApprovalBtn = document.getElementById("previewAccountAfterApprovalBtn");
-
-  const idUploadInput = document.getElementById("idUploadInput");
-  const credentialsUploadInput = document.getElementById("credentialsUploadInput");
-  const idFileStatus = document.getElementById("idFileStatus");
-  const credentialsFileStatus = document.getElementById("credentialsFileStatus");
-  const bgLegalNameInput = document.getElementById("bgLegalName");
-  const bgJurisdictionInput = document.getElementById("bgJurisdiction");
-  const bgExperienceNoteInput = document.getElementById("bgExperienceNote");
-  const bgConsentCheckbox = document.getElementById("bgConsentCheckbox");
-  const fillVerificationSampleBtn = document.getElementById("fillVerificationSampleBtn");
-
-  const pitchVideoModeEl = document.getElementById("pitchVideoMode");
-  const videoUrlPanelEl = document.getElementById("videoUrlPanel");
-  const videoUploadPanelEl = document.getElementById("videoUploadPanel");
-  const videoRecordPanelEl = document.getElementById("videoRecordPanel");
-  const pitchVideoFileInputEl = document.getElementById("pitchVideoFileInput");
-  const pitchVideoFileStatusEl = document.getElementById("pitchVideoFileStatus");
-  const startRecordVideoBtnEl = document.getElementById("startRecordVideoBtn");
-  const stopRecordVideoBtnEl = document.getElementById("stopRecordVideoBtn");
-  const clearRecordedVideoBtnEl = document.getElementById("clearRecordedVideoBtn");
-  const recordVideoStatusEl = document.getElementById("recordVideoStatus");
-  const pitchRecordedVideoPreviewEl = document.getElementById("pitchRecordedVideoPreview");
-
-  const idSourceModeEl = document.getElementById("idSourceMode");
-  const idUploadPanelEl = document.getElementById("idUploadPanel");
-  const idCameraPanelEl = document.getElementById("idCameraPanel");
-  const startIdCameraBtnEl = document.getElementById("startIdCameraBtn");
-  const captureIdPhotoBtnEl = document.getElementById("captureIdPhotoBtn");
-  const clearIdSourceBtnEl = document.getElementById("clearIdSourceBtn");
-  const idCameraLiveVideoEl = document.getElementById("idCameraLiveVideo");
-  const idCapturedImagePreviewEl = document.getElementById("idCapturedImagePreview");
-
-  const credentialsSourceModeEl = document.getElementById("credentialsSourceMode");
-  const credentialsUploadPanelEl = document.getElementById("credentialsUploadPanel");
-  const credentialsCameraPanelEl = document.getElementById("credentialsCameraPanel");
-  const startCredCameraBtnEl = document.getElementById("startCredCameraBtn");
-  const captureCredPhotoBtnEl = document.getElementById("captureCredPhotoBtn");
-  const clearCredSourceBtnEl = document.getElementById("clearCredSourceBtn");
-  const credCameraLiveVideoEl = document.getElementById("credCameraLiveVideo");
-  const credCapturedImagePreviewEl = document.getElementById("credCapturedImagePreview");
-
-  let activeFilter = "all";
-  const initialApproved = getApprovedProfiles();
-  let selectedProfileId = initialApproved.length ? initialApproved[0].id : "";
-
-  let mediaRecorder = null;
-  let recordedChunks = [];
-  let activeStream = null;
-  let activeVideoObjectUrl = "";
-  let activeVideoSummary = "";
-  let discardingRecording = false;
-
-  let idStream = null;
-  let idCapturedSummary = "";
-
-  let credStream = null;
-  let credCapturedSummary = "";
-
-  function showScreen(screenName) {
-    Object.entries(screenPanels).forEach(([key, panel]) => {
-      if (panel) panel.hidden = key !== screenName;
-    });
-    navTabs.forEach((tab) => {
-      tab.classList.toggle("active", tab.dataset.screen === screenName);
-    });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function stopStream(streamRef) {
-    if (streamRef && typeof streamRef.getTracks === "function") {
-      streamRef.getTracks().forEach((track) => track.stop());
-    }
-  }
-
-  function countSentences(text) {
-    const cleaned = String(text ?? "").trim();
-    if (!cleaned) return 0;
-    const matches = cleaned.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g);
-    return matches ? matches.length : 0;
+  function normZip(zip) {
+    return String(zip ?? "").replace(/[^0-9]/g, "").slice(0, 5);
   }
 
   function toEmbedUrl(url) {
     const trimmed = String(url ?? "").trim();
     if (!trimmed) return "";
-
-    const embedMatch = trimmed.match(/^https?:\/\/(?:www\.)?youtube\.com\/embed\/([A-Za-z0-9_-]{6,})/);
-    if (embedMatch) return `https://www.youtube.com/embed/${embedMatch[1]}`;
-
-    const watchMatch = trimmed.match(/^https?:\/\/(?:www\.)?youtube\.com\/watch\?.*[?&]v=([A-Za-z0-9_-]{6,})/);
-    if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
-
-    const shortMatch = trimmed.match(/^https?:\/\/youtu\.be\/([A-Za-z0-9_-]{6,})/);
-    if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
-
-    return "";
+    const m =
+      trimmed.match(/^https?:\/\/(?:www\.)?youtube\.com\/embed\/([A-Za-z0-9_-]{6,})/) ||
+      trimmed.match(/^https?:\/\/(?:www\.)?youtube\.com\/watch\?.*[?&]v=([A-Za-z0-9_-]{6,})/) ||
+      trimmed.match(/^https?:\/\/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+    return m ? `https://www.youtube.com/embed/${m[1]}` : "";
   }
 
   function getInitials(name) {
@@ -247,1125 +134,563 @@
       .trim()
       .split(/\s+/)
       .filter(Boolean);
-    if (words.length === 0) return "EV";
+    if (!words.length) return "EV";
     if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
     return (words[0][0] + words[words.length - 1][0]).toUpperCase();
   }
 
-  function createProfileCard(profile) {
-    const card = document.createElement("article");
-    card.className = "profile-card";
+  function filterTeacherProfiles(list, filters) {
+    const f = filters || {};
+    const nameQ = norm(f.name);
+    const cityStateQ = norm(f.cityState);
+    const zipQ = normZip(f.zipCode);
+    const levelQ = norm(f.level);
+    const cadenceQ = norm(f.payCadence);
+    const ageNum = f.age !== "" && f.age != null && Number.isFinite(Number(f.age)) ? Number(f.age) : null;
 
-    const bulletsHtml = (profile.howHelpSucceed || [])
-      .map((item) => `<li>${escapeHtml(item)}</li>`)
-      .join("");
-    const videoTag = profile.introVideoUrl
-      ? `<span class="info-tag">Intro video included</span>`
-      : `<span class="info-tag">Optional video slot</span>`;
-
-    card.innerHTML = `
-      <div>
-        <div class="card-top">
-          <div>
-            <h3>${escapeHtml(profile.name)}</h3>
-            <p class="muted">${escapeHtml(profile.headline)}</p>
-          </div>
-          <span class="badge">${escapeHtml(profile.status)}</span>
-        </div>
-
-        <p class="why-quote">${escapeHtml(profile.whyLoveTeaching)}</p>
-
-        <ul class="clean-list">${bulletsHtml}</ul>
-      </div>
-
-      <div>
-        <div class="tag-row">
-          <span class="info-tag">${escapeHtml(profile.recordingOption)}</span>
-          ${videoTag}
-        </div>
-
-        <div class="card-actions">
-          <button type="button" class="btn" data-preview-id="${escapeHtml(profile.id)}">Preview Profile</button>
-          <button type="button" class="btn btn-primary" data-book-id="${escapeHtml(profile.id)}">Book Session</button>
-        </div>
-      </div>
-    `;
-
-    return card;
+    return (list || []).filter((t) => {
+      const loc = t.location || {};
+      if (nameQ) {
+        const hay = `${t.displayName ?? ""} ${t.title ?? ""} ${t.role ?? ""}`.toLowerCase();
+        if (!hay.includes(nameQ)) return false;
+      }
+      if (cityStateQ) {
+        const city = norm(loc.city);
+        const state = norm(loc.state);
+        if (!`${city}, ${state}`.includes(cityStateQ) && !city.includes(cityStateQ) && state !== cityStateQ) {
+          return false;
+        }
+      }
+      if (zipQ && normZip(loc.zipCode) !== zipQ) return false;
+      if (levelQ && !(t.levels || []).map(norm).includes(levelQ)) return false;
+      if (ageNum !== null) {
+        if (ageNum < 1) return false;
+        const min = Number.isFinite(Number(t.ageRange?.minAge)) ? Number(t.ageRange.minAge) : 1;
+        const max = t.ageRange?.openEnded ? Infinity : Number(t.ageRange?.maxAge ?? Infinity);
+        if (ageNum < min || ageNum > max) return false;
+      }
+      if (cadenceQ && !(t.payRates || []).some((r) => norm(r?.cadence) === cadenceQ)) return false;
+      return true;
+    });
   }
 
-  function renderCards() {
-    if (!roleModelGrid || !teacherGrid) return;
-    roleModelGrid.innerHTML = "";
-    teacherGrid.innerHTML = "";
+  function renderBrowseCards() {
+    const resultsEl = document.getElementById("mb-browse-results");
+    if (!resultsEl) return;
 
-    const approvedOnly = getApprovedProfiles();
+    const topSearch = document.getElementById("mb-top-search")?.value.trim() || "";
+    const nameFilter = document.getElementById("mb-filter-name")?.value.trim() || "";
 
-    const roleModels = approvedOnly.filter((p) => p.category === "role-model");
-    if (roleModels.length === 0) {
-      roleModelGrid.innerHTML = `<p class="muted">No approved role models match this filter.</p>`;
-    } else {
-      roleModels.forEach((p) => roleModelGrid.appendChild(createProfileCard(p)));
-    }
+    const filters = {
+      name: nameFilter || topSearch,
+      cityState: document.getElementById("mb-filter-city-state")?.value.trim() || "",
+      zipCode: document.getElementById("mb-filter-zip")?.value.trim() || "",
+      age: document.getElementById("mb-filter-age")?.value.trim() || "",
+      level: document.getElementById("mb-filter-level")?.value || "",
+      payCadence: document.getElementById("mb-filter-cadence")?.value || ""
+    };
 
-    const teachers = approvedOnly.filter((p) => p.category === "teacher");
-    if (teachers.length === 0) {
-      teacherGrid.innerHTML = `<p class="muted">No approved independent teachers available yet.</p>`;
-    } else {
-      teachers.forEach((p) => teacherGrid.appendChild(createProfileCard(p)));
-    }
-  }
-
-  function renderProfileDetail(profileId, scrollIntoView = false) {
-    const approvedOnly = getApprovedProfiles();
-    if (approvedOnly.length === 0) {
-      selectedProfileId = "";
-      if (detailStatus) detailStatus.textContent = "Approved Only";
-      if (detailName) detailName.textContent = "No Approved Profiles Available";
-      if (detailRole) {
-        detailRole.textContent =
-          "Teachers still in screening do not have a public profile or background clearance yet.";
-      }
-      if (detailWhy) detailWhy.textContent = "";
-      if (detailSuccessList) detailSuccessList.innerHTML = "";
-      if (detailRecording) detailRecording.textContent = "";
-      if (detailVideoInfo) detailVideoInfo.textContent = "";
-      if (detailVideoPreview) {
-        detailVideoPreview.hidden = true;
-        detailVideoPreview.innerHTML = "";
-      }
+    const matches = filterTeacherProfiles(MB_TEACHERS, filters);
+    if (!matches.length) {
+      resultsEl.innerHTML = "<p class='muted'>No teachers or mentors match those filters.</p>";
       return;
     }
 
-    const profile = approvedOnly.find((p) => p.id === profileId) || approvedOnly[0];
-    selectedProfileId = profile.id;
+    resultsEl.innerHTML = matches
+      .map((t) => {
+        const rates = (t.payRates || [])
+          .map((r) => `$${escapeHtml(r.minAmount)}/${escapeHtml(r.cadence)}`)
+          .join(" · ");
+        const ages = t.ageRange?.openEnded
+          ? `${escapeHtml(t.ageRange.minAge)}+`
+          : `${escapeHtml(t.ageRange?.minAge ?? "")}–${escapeHtml(t.ageRange?.maxAge ?? "")}`;
+        return `
+          <article class="profile-card">
+            <div>
+              <div class="card-top">
+                <div>
+                  <h3>${escapeHtml(t.displayName)}</h3>
+                  <p class="muted">${escapeHtml(t.title)}</p>
+                </div>
+                <span class="badge">${escapeHtml(t.role)}</span>
+              </div>
+              <p class="why-quote">${escapeHtml(t.location?.city)}, ${escapeHtml(t.location?.state)} ${escapeHtml(t.location?.zipCode)} • Ages ${ages}</p>
+            </div>
+            <div class="tag-row"><span class="info-tag">${rates || "Rate on request"}</span></div>
+          </article>
+        `;
+      })
+      .join("");
+  }
 
-    if (detailStatus) detailStatus.textContent = profile.status;
-    if (detailName) detailName.textContent = profile.name;
-    if (detailRole) detailRole.textContent = profile.headline;
-    if (detailWhy) detailWhy.textContent = profile.whyLoveTeaching;
-    if (detailRecording) detailRecording.textContent = profile.recordingOption;
+  function getApprovedProfiles() {
+    return profiles.filter((p) => p.status === "Verified");
+  }
 
-    if (detailSuccessList) {
-      detailSuccessList.innerHTML = (profile.howHelpSucceed || [])
-        .map((item) => `<li>${escapeHtml(item)}</li>`)
+  let activeFilter = "all";
+  let selectedProfileId = getApprovedProfiles()[0]?.id || "";
+
+  function renderRails() {
+    const approved = getApprovedProfiles();
+    const storyStrip = document.getElementById("mb-story-strip");
+    const onlineAvatars = document.getElementById("mb-online-avatars");
+    const suggestedList = document.getElementById("mb-suggested-list");
+
+    if (storyStrip) {
+      storyStrip.innerHTML = approved
+        .map(
+          (p) => `
+            <button type="button" class="story-item" data-preview-id="${escapeHtml(p.id)}">
+              <span class="story-ring"><span>${escapeHtml(getInitials(p.name))}</span></span>
+              <span>${escapeHtml(p.name.split(" ")[0])}</span>
+            </button>
+          `
+        )
         .join("");
     }
 
-    const embedSrc = toEmbedUrl(profile.introVideoUrl);
-    if (detailVideoPreview && detailVideoInfo) {
-      if (embedSrc) {
-        detailVideoInfo.textContent = profile.introVideoLabel || "";
-        detailVideoPreview.hidden = false;
-        detailVideoPreview.innerHTML = `
-          <iframe
-            class="video-frame"
-            src="${escapeHtml(embedSrc)}"
-            title="${escapeHtml(profile.name)} intro video preview"
-            allowfullscreen
-          ></iframe>
-        `;
+    if (onlineAvatars) {
+      onlineAvatars.innerHTML = approved
+        .map(
+          (p) => `
+            <button type="button" class="mini-avatar-pill" data-preview-id="${escapeHtml(p.id)}" title="${escapeHtml(p.name)}">
+              ${escapeHtml(getInitials(p.name))}
+            </button>
+          `
+        )
+        .join("");
+    }
+
+    if (suggestedList) {
+      suggestedList.innerHTML = approved
+        .slice(0, 3)
+        .map(
+          (p) => `
+            <div class="rail-suggest-row">
+              <div>
+                <strong style="font-size:0.86rem;">${escapeHtml(p.name)}</strong>
+                <p class="muted" style="font-size:0.76rem;">${escapeHtml(p.category)}</p>
+              </div>
+              <button type="button" class="btn btn-sm" data-book-id="${escapeHtml(p.id)}">Book</button>
+            </div>
+          `
+        )
+        .join("");
+    }
+  }
+
+  function renderProfileCards() {
+    const roleModelGrid = document.getElementById("roleModelGrid");
+    const teacherGrid = document.getElementById("teacherGrid");
+    if (!roleModelGrid || !teacherGrid) return;
+
+    const approved = getApprovedProfiles();
+    const roleModels = approved.filter((p) => p.category === "role-model");
+    const teachers = approved.filter((p) => p.category === "teacher");
+
+    const toCard = (p) => `
+      <article class="profile-card">
+        <div>
+          <div class="card-top">
+            <div>
+              <h3>${escapeHtml(p.name)}</h3>
+              <p class="muted">${escapeHtml(p.headline)}</p>
+            </div>
+            <span class="badge">${escapeHtml(p.status)}</span>
+          </div>
+          <p class="why-quote">${escapeHtml(p.whyLoveTeaching)}</p>
+          <ul class="clean-list">${(p.howHelpSucceed || []).map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn" data-preview-id="${escapeHtml(p.id)}">Preview</button>
+          <button type="button" class="btn btn-primary" data-book-id="${escapeHtml(p.id)}">Book Session</button>
+        </div>
+      </article>
+    `;
+
+    roleModelGrid.innerHTML = roleModels.map(toCard).join("") || "<p class='muted'>None available.</p>";
+    teacherGrid.innerHTML = teachers.map(toCard).join("") || "<p class='muted'>None available.</p>";
+  }
+
+  function renderProfileDetail(profileId, scroll = false) {
+    const approved = getApprovedProfiles();
+    const profile = approved.find((p) => p.id === profileId) || approved[0];
+    if (!profile) return;
+    selectedProfileId = profile.id;
+
+    const setText = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+
+    setText("detailStatus", profile.status);
+    setText("detailName", profile.name);
+    setText("detailRole", profile.headline);
+    setText("detailWhy", profile.whyLoveTeaching);
+    setText("detailRecording", profile.recordingOption);
+    setText("detailVideoInfo", profile.introVideoLabel);
+
+    const listEl = document.getElementById("detailSuccessList");
+    if (listEl) listEl.innerHTML = (profile.howHelpSucceed || []).map((i) => `<li>${escapeHtml(i)}</li>`).join("");
+
+    const previewEl = document.getElementById("detailVideoPreview");
+    const embed = toEmbedUrl(profile.introVideoUrl);
+    if (previewEl) {
+      if (embed) {
+        previewEl.hidden = false;
+        previewEl.innerHTML = `<iframe class="video-frame" src="${escapeHtml(embed)}" title="Intro video" allowfullscreen></iframe>`;
       } else {
-        detailVideoInfo.textContent = profile.introVideoLabel || "";
-        detailVideoPreview.hidden = true;
-        detailVideoPreview.innerHTML = "";
+        previewEl.hidden = true;
+        previewEl.innerHTML = "";
       }
     }
 
-    if (scrollIntoView) {
-      const detailEl = document.getElementById("profileDetail");
-      if (detailEl) detailEl.scrollIntoView({ behavior: "smooth" });
-    }
+    const bookingProvider = document.getElementById("bookingProvider");
+    if (bookingProvider) bookingProvider.value = profile.id;
+
+    if (scroll) document.getElementById("profileDetail")?.scrollIntoView({ behavior: "smooth" });
   }
 
   function populateBookingDropdown() {
-    if (!bookingProvider) return;
-    const approvedOnly = getApprovedProfiles();
-    if (approvedOnly.length === 0) {
-      bookingProvider.innerHTML = `<option value="">No approved providers available</option>`;
-      return;
-    }
-    bookingProvider.innerHTML = approvedOnly
-      .map(
-        (p) =>
-          `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} — ${escapeHtml(p.headline)}</option>`
-      )
+    const select = document.getElementById("bookingProvider");
+    if (!select) return;
+    const approved = getApprovedProfiles();
+    select.innerHTML = approved
+      .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} — ${escapeHtml(p.headline)}</option>`)
       .join("");
-    const validSelected = approvedOnly.some((p) => p.id === selectedProfileId)
-      ? selectedProfileId
-      : approvedOnly[0].id;
-    selectedProfileId = validSelected;
-    bookingProvider.value = validSelected;
+    if (selectedProfileId) select.value = selectedProfileId;
   }
 
-  function updateSentenceCounter() {
-    if (!pitchWhy || !sentenceCounter) return;
-    const count = countSentences(pitchWhy.value);
-    sentenceCounter.textContent = `${count} / ${MAX_SENTENCES} sentences`;
-    const overLimit = count > MAX_SENTENCES;
-    sentenceCounter.classList.toggle("over-limit", overLimit);
-    if (sentenceWarning) sentenceWarning.hidden = !overLimit;
-  }
-
-  function formatFileSummary(inputEl, fallbackText) {
-    const file = inputEl && inputEl.files && inputEl.files[0];
-    if (!file) return fallbackText;
-    const sizeKb = Math.max(1, Math.round(file.size / 1024));
-    return `${file.name} (${sizeKb} KB)`;
-  }
-
-  function getCurrentVideoSummary() {
-    const mode = pitchVideoModeEl ? pitchVideoModeEl.value : "url";
-    if (mode === "url") {
-      const urlInput = document.getElementById("pitchVideoUrl");
-      const urlVal = urlInput ? urlInput.value.trim() : "";
-      return urlVal || "None added (optional)";
-    }
-    if (mode === "upload") {
-      const file = pitchVideoFileInputEl && pitchVideoFileInputEl.files && pitchVideoFileInputEl.files[0];
-      if (!file) return "No video file selected yet";
-      const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
-      return `Uploaded file: ${file.name} (${sizeMb} MB • session preview)`;
-    }
-    return activeVideoSummary || "No recorded video yet";
-  }
-
-  function getActiveIdSummary() {
-    const mode = idSourceModeEl ? idSourceModeEl.value : "upload";
-    if (mode === "upload") {
-      return formatFileSummary(idUploadInput, "Not uploaded (demo optional)");
-    }
-    return idCapturedSummary || "No camera ID photo captured yet";
-  }
-
-  function getActiveCredentialsSummary() {
-    const mode = credentialsSourceModeEl ? credentialsSourceModeEl.value : "upload";
-    if (mode === "upload") {
-      return formatFileSummary(credentialsUploadInput, "Not uploaded (demo optional)");
-    }
-    return credCapturedSummary || "No camera credential photo captured yet";
-  }
-
-  function renderPitchVerificationPacket({ idLabel, credsLabel } = {}) {
-    if (!pitchPreviewOutput) return;
-
-    const nameEl = document.getElementById("pitchName");
-    const roleEl = document.getElementById("pitchRoleType");
-    const recEl = document.getElementById("pitchRecording");
-    const successEl = document.getElementById("pitchSuccess");
-
-    const name = (nameEl ? nameEl.value.trim() : "") || "Sample Mentor / Teacher";
-    const roleType = roleEl ? roleEl.value : "";
-    const whyText = (pitchWhy ? pitchWhy.value.trim() : "") || "Sample teaching motivation preview.";
-    const sentenceCount = countSentences(whyText);
-    const recordingChoice = recEl ? recEl.value : "";
-
-    const successItems = (successEl ? successEl.value : "")
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
-
-    if (sentenceCount > MAX_SENTENCES) {
-      updateSentenceCounter();
-      if (pitchWhy) pitchWhy.focus();
-      return;
-    }
-
-    const finalIdLabel = idLabel || getActiveIdSummary();
-    const finalCredsLabel = credsLabel || getActiveCredentialsSummary();
-    const videoLine = getCurrentVideoSummary();
-    const legalName = (bgLegalNameInput && bgLegalNameInput.value.trim()) || "Not provided in demo";
-    const jurisdiction = (bgJurisdictionInput && bgJurisdictionInput.value.trim()) || "Not specified";
-    const expNote = (bgExperienceNoteInput && bgExperienceNoteInput.value.trim()) || "None entered";
-    const consented = Boolean(bgConsentCheckbox && bgConsentCheckbox.checked);
-
-    pitchPreviewOutput.hidden = false;
-    pitchPreviewOutput.innerHTML = `
-      <strong>Demo Pitch &amp; Verification Packet for ${escapeHtml(name)}</strong> (${escapeHtml(roleType)} • ${sentenceCount}/${MAX_SENTENCES} sentences)<br />
-      <p style="margin: 8px 0;">${escapeHtml(whyText)}</p>
-      <ul class="verification-summary-list">
-        <li><strong>How I Help Students Succeed:</strong> ${escapeHtml(
-          successItems.length ? successItems.join(" • ") : "Structured steps & check-ins"
-        )}</li>
-        <li><strong>Recordings / Recaps:</strong> ${escapeHtml(recordingChoice)}</li>
-        <li><strong>Profile Video:</strong> ${escapeHtml(videoLine)}</li>
-        <li><strong>ID File (Demo):</strong> ${escapeHtml(finalIdLabel)}</li>
-        <li><strong>Credentials File (Demo):</strong> ${escapeHtml(finalCredsLabel)}</li>
-        <li><strong>Background Check Info (Demo):</strong> Legal name: ${escapeHtml(legalName)} • Jurisdiction: ${escapeHtml(jurisdiction)} • Notes: ${escapeHtml(expNote)}</li>
-        <li><strong>Background Check Consent:</strong> ${escapeHtml(
-          consented ? "Consent checked (Demo pending review)" : "Consent not checked yet"
-        )}</li>
-      </ul>
-    `;
-
-    if (approvalEmailNotice) {
-      approvalEmailNotice.hidden = false;
-    }
-  }
-
-  function setActiveVideoObjectUrl(blobOrFile, labelText) {
-    if (activeVideoObjectUrl) {
-      URL.revokeObjectURL(activeVideoObjectUrl);
-      activeVideoObjectUrl = "";
-    }
-
-    if (!blobOrFile) {
-      activeVideoSummary = "";
-      if (pitchRecordedVideoPreviewEl) {
-        pitchRecordedVideoPreviewEl.pause();
-        pitchRecordedVideoPreviewEl.removeAttribute("src");
-        pitchRecordedVideoPreviewEl.hidden = true;
-      }
-      return;
-    }
-
-    activeVideoObjectUrl = URL.createObjectURL(blobOrFile);
-    activeVideoSummary = labelText;
-
-    if (pitchRecordedVideoPreviewEl) {
-      pitchRecordedVideoPreviewEl.src = activeVideoObjectUrl;
-      pitchRecordedVideoPreviewEl.hidden = false;
-    }
-  }
-
-  function syncVideoSourcePanels() {
-    const mode = pitchVideoModeEl ? pitchVideoModeEl.value : "url";
-    if (videoUrlPanelEl) videoUrlPanelEl.hidden = mode !== "url";
-    if (videoUploadPanelEl) videoUploadPanelEl.hidden = mode !== "upload";
-    if (videoRecordPanelEl) videoRecordPanelEl.hidden = mode !== "record";
-  }
-
-  function syncIdPanels() {
-    const mode = idSourceModeEl ? idSourceModeEl.value : "upload";
-    if (idUploadPanelEl) idUploadPanelEl.hidden = mode !== "upload";
-    if (idCameraPanelEl) idCameraPanelEl.hidden = mode !== "camera";
-  }
-
-  function syncCredPanels() {
-    const mode = credentialsSourceModeEl ? credentialsSourceModeEl.value : "upload";
-    if (credentialsUploadPanelEl) credentialsUploadPanelEl.hidden = mode !== "upload";
-    if (credentialsCameraPanelEl) credentialsCameraPanelEl.hidden = mode !== "camera";
-  }
-
-  function scrollToBooking() {
-    const bookingEl = document.getElementById("booking");
-    if (bookingEl) bookingEl.scrollIntoView({ behavior: "smooth" });
-  }
-
-  document.addEventListener("click", (event) => {
-    const target = event.target instanceof Element ? event.target : null;
-    if (!target) return;
-
-    const screenTrigger = target.closest("[data-screen]");
-    if (screenTrigger) {
-      event.preventDefault();
-      showScreen(screenTrigger.dataset.screen);
-      return;
-    }
-
-    const previewBtn = target.closest("[data-preview-id]");
-    if (previewBtn) {
-      const targetId = previewBtn.dataset.previewId;
-      const match = getApprovedProfiles().find((p) => p.id === targetId);
-      if (!match) return;
-      renderProfileDetail(match.id, true);
-      return;
-    }
-
-    const bookBtn = target.closest("[data-book-id]");
-    if (bookBtn) {
-      const id = bookBtn.dataset.bookId;
-      const match = getApprovedProfiles().find((p) => p.id === id);
-      if (!match) return;
-      renderProfileDetail(match.id, false);
-      if (bookingProvider) bookingProvider.value = match.id;
-      scrollToBooking();
-    }
-  });
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeFilter = btn.dataset.filter || "all";
-      renderCards();
+  function showScreen(name) {
+    ["browse", "join", "account"].forEach((key) => {
+      const panel = document.getElementById(`screen-${key}`);
+      if (panel) panel.hidden = key !== name;
     });
-  });
-
-  if (jumpToBookingBtn) {
-    jumpToBookingBtn.addEventListener("click", () => {
-      const approvedOnly = getApprovedProfiles();
-      if (!approvedOnly.length) return;
-      const targetId = approvedOnly.some((p) => p.id === selectedProfileId)
-        ? selectedProfileId
-        : approvedOnly[0].id;
-      if (bookingProvider) bookingProvider.value = targetId;
-      scrollToBooking();
+    document.querySelectorAll(".nav-tab, .rail-link").forEach((el) => {
+      el.classList.toggle("active", el.dataset.screen === name);
     });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  if (bookingForm && bookingConfirmation) {
-    bookingForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const approvedOnly = getApprovedProfiles();
-      const providerId = bookingProvider ? bookingProvider.value : "";
-      const provider = approvedOnly.find((p) => p.id === providerId);
-      if (!provider) {
-        bookingConfirmation.hidden = false;
-        bookingConfirmation.innerHTML =
-          "<strong>No Approved Provider Selected:</strong> Only background-checked and approved profiles can be booked.";
-        return;
-      }
-      const goalText = (bookingGoal ? bookingGoal.value.trim() : "") || "General mentorship / study support";
-      const fmt = bookingFormat ? bookingFormat.value : "";
-      const slot = bookingSlot ? bookingSlot.value : "";
-      const rec = bookingRecording ? bookingRecording.value : "";
-
-      bookingConfirmation.hidden = false;
-      bookingConfirmation.innerHTML = `
-        <strong>Demo Booking Request Ready:</strong> ${escapeHtml(provider.name)} •
-        <strong>Format:</strong> ${escapeHtml(fmt)} •
-        <strong>Time:</strong> ${escapeHtml(slot)} •
-        <strong>Recording / Recap:</strong> ${escapeHtml(rec)}<br />
-        <span><strong>Focus Note:</strong> ${escapeHtml(goalText)}</span>
-      `;
-    });
-  }
-
-  if (pitchWhy) {
-    pitchWhy.addEventListener("input", updateSentenceCounter);
-  }
-
-  if (pitchVideoModeEl) {
-    pitchVideoModeEl.addEventListener("change", syncVideoSourcePanels);
-  }
-
-  if (pitchVideoFileInputEl) {
-    pitchVideoFileInputEl.addEventListener("change", () => {
-      const file = pitchVideoFileInputEl.files && pitchVideoFileInputEl.files[0];
-      if (!file) {
-        setActiveVideoObjectUrl(null, "");
-        if (pitchVideoFileStatusEl) {
-          pitchVideoFileStatusEl.textContent = "No video file selected yet";
-        }
-        return;
-      }
-      const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
-      const summary = `Uploaded file: ${file.name} (${sizeMb} MB • session preview)`;
-      setActiveVideoObjectUrl(file, summary);
-      if (pitchVideoFileStatusEl) {
-        pitchVideoFileStatusEl.textContent = `Selected: ${file.name} (${sizeMb} MB)`;
-      }
-    });
-  }
-
-  if (startRecordVideoBtnEl) {
-    startRecordVideoBtnEl.addEventListener("click", async () => {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-        if (recordVideoStatusEl) {
-          recordVideoStatusEl.textContent = "Camera recording is not supported in this browser context.";
-        }
-        return;
-      }
-      try {
-        discardingRecording = false;
-        stopStream(activeStream);
-        activeStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        recordedChunks = [];
-        if (pitchRecordedVideoPreviewEl) {
-          pitchRecordedVideoPreviewEl.srcObject = activeStream;
-          pitchRecordedVideoPreviewEl.muted = true;
-          pitchRecordedVideoPreviewEl.hidden = false;
-          await pitchRecordedVideoPreviewEl.play().catch(() => {});
-        }
-
-        const recorder = new MediaRecorder(activeStream);
-        mediaRecorder = recorder;
-
-        recorder.ondataavailable = (event) => {
-          if (event.data && event.data.size > 0) {
-            recordedChunks.push(event.data);
-          }
-        };
-
-        recorder.onstop = () => {
-          stopStream(activeStream);
-          activeStream = null;
-          mediaRecorder = null;
-
-          if (discardingRecording) {
-            recordedChunks = [];
-            discardingRecording = false;
-            return;
-          }
-
-          const blob = new Blob(recordedChunks, {
-            type: recorder.mimeType || "video/webm"
-          });
-          recordedChunks = [];
-          const sizeMb = (blob.size / (1024 * 1024)).toFixed(2);
-          if (pitchRecordedVideoPreviewEl) {
-            pitchRecordedVideoPreviewEl.srcObject = null;
-            pitchRecordedVideoPreviewEl.muted = false;
-          }
-          setActiveVideoObjectUrl(blob, `Recorded from device (${sizeMb} MB • session preview)`);
-          if (startRecordVideoBtnEl) startRecordVideoBtnEl.disabled = false;
-          if (stopRecordVideoBtnEl) stopRecordVideoBtnEl.disabled = true;
-          if (recordVideoStatusEl) {
-            recordVideoStatusEl.textContent = `Recording ready (${sizeMb} MB). Play preview below or submit packet.`;
-          }
-        };
-
-        recorder.start();
-        if (startRecordVideoBtnEl) startRecordVideoBtnEl.disabled = true;
-        if (stopRecordVideoBtnEl) stopRecordVideoBtnEl.disabled = false;
-        if (recordVideoStatusEl) {
-          recordVideoStatusEl.textContent = "Recording in progress... Click Stop Recording when finished.";
-        }
-      } catch {
-        stopStream(activeStream);
-        activeStream = null;
-        if (recordVideoStatusEl) {
-          recordVideoStatusEl.textContent = "Camera or microphone permission was denied or unavailable on this device.";
-        }
-      }
-    });
-  }
-
-  if (stopRecordVideoBtnEl) {
-    stopRecordVideoBtnEl.addEventListener("click", () => {
-      if (mediaRecorder && mediaRecorder.state !== "inactive") {
-        mediaRecorder.stop();
-      }
-    });
-  }
-
-  if (clearRecordedVideoBtnEl) {
-    clearRecordedVideoBtnEl.addEventListener("click", () => {
-      if (mediaRecorder && mediaRecorder.state !== "inactive") {
-        discardingRecording = true;
-        mediaRecorder.stop();
-      }
-      stopStream(activeStream);
-      activeStream = null;
-      if (pitchVideoFileInputEl) pitchVideoFileInputEl.value = "";
-      setActiveVideoObjectUrl(null, "");
-      if (pitchVideoFileStatusEl) {
-        pitchVideoFileStatusEl.textContent = "No video file selected yet";
-      }
-      if (startRecordVideoBtnEl) startRecordVideoBtnEl.disabled = false;
-      if (stopRecordVideoBtnEl) stopRecordVideoBtnEl.disabled = true;
-      if (recordVideoStatusEl) {
-        recordVideoStatusEl.textContent = "Cleared. Ready to record when you click Start Camera Recording.";
-      }
-    });
-  }
-
-  if (idSourceModeEl) idSourceModeEl.addEventListener("change", syncIdPanels);
-  if (credentialsSourceModeEl) credentialsSourceModeEl.addEventListener("change", syncCredPanels);
-
-  if (idUploadInput && idFileStatus) {
-    idUploadInput.addEventListener("change", () => {
-      idCapturedSummary = "";
-      if (idCapturedImagePreviewEl) {
-        idCapturedImagePreviewEl.removeAttribute("src");
-        idCapturedImagePreviewEl.hidden = true;
-      }
-      idFileStatus.textContent = `Selected: ${formatFileSummary(idUploadInput, "No ID file or capture selected yet")}`;
-    });
-  }
-
-  if (credentialsUploadInput && credentialsFileStatus) {
-    credentialsUploadInput.addEventListener("change", () => {
-      credCapturedSummary = "";
-      if (credCapturedImagePreviewEl) {
-        credCapturedImagePreviewEl.removeAttribute("src");
-        credCapturedImagePreviewEl.hidden = true;
-      }
-      credentialsFileStatus.textContent = `Selected: ${formatFileSummary(
-        credentialsUploadInput,
-        "No credentials file or capture selected yet"
-      )}`;
-    });
-  }
-
-  if (startIdCameraBtnEl) {
-    startIdCameraBtnEl.addEventListener("click", async () => {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-      try {
-        stopStream(idStream);
-        idStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-        if (idCameraLiveVideoEl) {
-          idCameraLiveVideoEl.srcObject = idStream;
-          idCameraLiveVideoEl.hidden = false;
-          await idCameraLiveVideoEl.play().catch(() => {});
-        }
-        if (captureIdPhotoBtnEl) captureIdPhotoBtnEl.disabled = false;
-        if (idFileStatus) idFileStatus.textContent = "Camera active—align ID and click Capture ID Photo.";
-      } catch {
-        if (idFileStatus) idFileStatus.textContent = "Camera permission denied or unavailable.";
-      }
-    });
-  }
-
-  if (captureIdPhotoBtnEl) {
-    captureIdPhotoBtnEl.addEventListener("click", () => {
-      if (!idCameraLiveVideoEl || !idCameraLiveVideoEl.videoWidth) return;
-      const canvas = document.createElement("canvas");
-      canvas.width = idCameraLiveVideoEl.videoWidth;
-      canvas.height = idCameraLiveVideoEl.videoHeight;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.drawImage(idCameraLiveVideoEl, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-      if (idCapturedImagePreviewEl) {
-        idCapturedImagePreviewEl.src = dataUrl;
-        idCapturedImagePreviewEl.hidden = false;
-      }
-      idCapturedSummary = "Camera photo capture (session preview • demo only)";
-      if (idFileStatus) idFileStatus.textContent = `Captured: ${idCapturedSummary}`;
-      stopStream(idStream);
-      idStream = null;
-      if (idCameraLiveVideoEl) {
-        idCameraLiveVideoEl.srcObject = null;
-        idCameraLiveVideoEl.hidden = true;
-      }
-      captureIdPhotoBtnEl.disabled = true;
-    });
-  }
-
-  if (clearIdSourceBtnEl) {
-    clearIdSourceBtnEl.addEventListener("click", () => {
-      stopStream(idStream);
-      idStream = null;
-      idCapturedSummary = "";
-      if (idUploadInput) idUploadInput.value = "";
-      if (idCameraLiveVideoEl) {
-        idCameraLiveVideoEl.srcObject = null;
-        idCameraLiveVideoEl.hidden = true;
-      }
-      if (idCapturedImagePreviewEl) {
-        idCapturedImagePreviewEl.removeAttribute("src");
-        idCapturedImagePreviewEl.hidden = true;
-      }
-      if (captureIdPhotoBtnEl) captureIdPhotoBtnEl.disabled = true;
-      if (idFileStatus) idFileStatus.textContent = "No ID file or capture selected yet";
-    });
-  }
-
-  if (startCredCameraBtnEl) {
-    startCredCameraBtnEl.addEventListener("click", async () => {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-      try {
-        stopStream(credStream);
-        credStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-        if (credCameraLiveVideoEl) {
-          credCameraLiveVideoEl.srcObject = credStream;
-          credCameraLiveVideoEl.hidden = false;
-          await credCameraLiveVideoEl.play().catch(() => {});
-        }
-        if (captureCredPhotoBtnEl) captureCredPhotoBtnEl.disabled = false;
-        if (credentialsFileStatus) {
-          credentialsFileStatus.textContent = "Camera active—click Capture Credential Photo.";
-        }
-      } catch {
-        if (credentialsFileStatus) {
-          credentialsFileStatus.textContent = "Camera permission denied or unavailable.";
-        }
-      }
-    });
-  }
-
-  if (captureCredPhotoBtnEl) {
-    captureCredPhotoBtnEl.addEventListener("click", () => {
-      if (!credCameraLiveVideoEl || !credCameraLiveVideoEl.videoWidth) return;
-      const canvas = document.createElement("canvas");
-      canvas.width = credCameraLiveVideoEl.videoWidth;
-      canvas.height = credCameraLiveVideoEl.videoHeight;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.drawImage(credCameraLiveVideoEl, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-      if (credCapturedImagePreviewEl) {
-        credCapturedImagePreviewEl.src = dataUrl;
-        credCapturedImagePreviewEl.hidden = false;
-      }
-      credCapturedSummary = "Camera credential photo (session preview • demo only)";
-      if (credentialsFileStatus) credentialsFileStatus.textContent = `Captured: ${credCapturedSummary}`;
-      stopStream(credStream);
-      credStream = null;
-      if (credCameraLiveVideoEl) {
-        credCameraLiveVideoEl.srcObject = null;
-        credCameraLiveVideoEl.hidden = true;
-      }
-      captureCredPhotoBtnEl.disabled = true;
-    });
-  }
-
-  if (clearCredSourceBtnEl) {
-    clearCredSourceBtnEl.addEventListener("click", () => {
-      stopStream(credStream);
-      credStream = null;
-      credCapturedSummary = "";
-      if (credentialsUploadInput) credentialsUploadInput.value = "";
-      if (credCameraLiveVideoEl) {
-        credCameraLiveVideoEl.srcObject = null;
-        credCameraLiveVideoEl.hidden = true;
-      }
-      if (credCapturedImagePreviewEl) {
-        credCapturedImagePreviewEl.removeAttribute("src");
-        credCapturedImagePreviewEl.hidden = true;
-      }
-      if (captureCredPhotoBtnEl) captureCredPhotoBtnEl.disabled = true;
-      if (credentialsFileStatus) {
-        credentialsFileStatus.textContent = "No credentials file or capture selected yet";
-      }
-    });
-  }
-
-  if (pitchForm) {
-    pitchForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      renderPitchVerificationPacket({
-        idLabel: getActiveIdSummary(),
-        credsLabel: getActiveCredentialsSummary()
-      });
-    });
-  }
-
-  if (fillVerificationSampleBtn) {
-    fillVerificationSampleBtn.addEventListener("click", () => {
-      const pitchNameEl = document.getElementById("pitchName");
-      const pitchRoleEl = document.getElementById("pitchRoleType");
-      const pitchSuccessEl = document.getElementById("pitchSuccess");
-      const pitchRecEl = document.getElementById("pitchRecording");
-      const pitchVideoUrlEl = document.getElementById("pitchVideoUrl");
-
-      if (pitchNameEl) pitchNameEl.value = "Ms. Elena Vance, M.Ed.";
-      if (pitchRoleEl) pitchRoleEl.value = "Independent Teacher (Homeschool & Online)";
-      if (pitchWhy) {
-        pitchWhy.value =
-          "Teaching independently lets me tailor explanations to how an individual child actually thinks. I love watching structured sentences and clear reasoning click into place. Patiently guiding students through rough drafts builds lasting pride in their work. Clear routines remove guesswork for both students and parents.";
-      }
-      if (pitchSuccessEl) {
-        pitchSuccessEl.value =
-          "Uses step-by-step checklists from outline to final draft, Checks understanding with quick warm-ups at the start of class, Shares clear weekly skill targets with families";
-      }
-      if (pitchRecEl) {
-        pitchRecEl.value = "Online class recordings available for review (with parent consent)";
-      }
-      if (pitchVideoModeEl) {
-        pitchVideoModeEl.value = "url";
-        syncVideoSourcePanels();
-      }
-      if (pitchVideoUrlEl) pitchVideoUrlEl.value = "https://www.youtube.com/embed/ysz5S6PUM-U";
-      if (bgLegalNameInput) bgLegalNameInput.value = "Elena Vance (Demo)";
-      if (bgJurisdictionInput) bgJurisdictionInput.value = "North Carolina / Online";
-      if (bgExperienceNoteInput) {
-        bgExperienceNoteInput.value = "M.Ed. • Certified Educator • Background & Registry Cleared (Demo)";
-      }
-      if (bgConsentCheckbox) bgConsentCheckbox.checked = true;
-
-      updateSentenceCounter();
-      renderPitchVerificationPacket({
-        idLabel: getActiveIdSummary() || "demo-id-card-ready.pdf (Demo sample)",
-        credsLabel: getActiveCredentialsSummary() || "demo-mentoring-credentials.pdf (Demo sample)"
-      });
-    });
-  }
-
-  /* Pre-Filled Teacher Account Presentation View */
-  const TEACHER_STORAGE_KEY = "mentorbridge_teacher_demo_v3";
-  const TEACHER_DEFAULT_ACCENT = "#2c4c3b";
-
-  const prefilledTeacherAccount = {
+  /* Teacher Account State */
+  const defaultAccount = {
     signedIn: true,
     mode: "signin",
     name: "Ms. Elena Vance, M.Ed.",
     focus: "Independent Homeschool & Online Teacher • Writing & Foundations • Ages 8–14",
     contactLine: "North Carolina & Online • Recordings & weekly recaps with family consent",
-    statsBadge: "14 Active Families • 52 Sessions • 4.9★",
-    bio:
-      "I care deeply about your child’s long-term confidence, habits, and future growth—not just today’s assignment. Teaching independently lets me tailor explanations to how each child thinks so they grow into a steady, independent learner.",
+    statsBadge: "4.9★",
+    bio: "I care deeply about your child’s long-term confidence, habits, and future growth—not just today’s assignment.",
     videoUrl: "https://www.youtube.com/embed/ysz5S6PUM-U",
-    recordingPolicy: "Online class recordings available for review (with parent consent)",
+    recordingPolicy: "Online class recordings available with parent consent",
     accent: TEACHER_DEFAULT_ACCENT,
     avatarDataUrl: "",
     bannerDataUrl: "",
     grades: ["K–2", "3–5", "6–8"],
-    specialties: [
-      "Writing & Foundations",
-      "Reading Confidence",
-      "Homeschool Support",
-      "Study Habits & Routines"
-    ]
+    specialties: ["Writing & Foundations", "Reading Confidence"]
   };
 
-  const blankTeacherAccount = {
-    signedIn: false,
-    mode: "signin",
-    name: "New Teacher Account",
-    focus: "Ready for profile details after approval email",
-    contactLine: "MentorBridge Demo • Profile setup",
-    statsBadge: "Pending Setup",
-    bio: "Add your teaching story and how you support your students' long-term growth.",
-    videoUrl: "",
-    recordingPolicy: "Recording & recap options set with families",
-    accent: TEACHER_DEFAULT_ACCENT,
-    avatarDataUrl: "",
-    bannerDataUrl: "",
-    grades: [],
-    specialties: []
-  };
-
-  function loadTeacherAccount() {
+  function loadAccount() {
     try {
       const raw = localStorage.getItem(TEACHER_STORAGE_KEY);
-      if (!raw) {
-        return {
-          ...prefilledTeacherAccount,
-          grades: [...prefilledTeacherAccount.grades],
-          specialties: [...prefilledTeacherAccount.specialties]
-        };
-      }
+      if (!raw) return { ...defaultAccount, grades: [...defaultAccount.grades], specialties: [...defaultAccount.specialties] };
       const parsed = JSON.parse(raw);
       return {
-        ...prefilledTeacherAccount,
+        ...defaultAccount,
         ...parsed,
-        grades: Array.isArray(parsed.grades) ? [...parsed.grades] : [...prefilledTeacherAccount.grades],
-        specialties: Array.isArray(parsed.specialties)
-          ? [...parsed.specialties]
-          : [...prefilledTeacherAccount.specialties]
+        grades: Array.isArray(parsed.grades) ? parsed.grades : [...defaultAccount.grades],
+        specialties: Array.isArray(parsed.specialties) ? parsed.specialties : [...defaultAccount.specialties]
       };
     } catch {
-      return {
-        ...prefilledTeacherAccount,
-        grades: [...prefilledTeacherAccount.grades],
-        specialties: [...prefilledTeacherAccount.specialties]
-      };
+      return { ...defaultAccount };
     }
   }
 
-  let teacherAccount = loadTeacherAccount();
+  let account = loadAccount();
 
-  const teacherAuthModeEl = document.getElementById("teacherAuthMode");
-  const teacherAccountNameEl = document.getElementById("teacherAccountName");
-  const teacherSubjectFocusEl = document.getElementById("teacherSubjectFocus");
-  const teacherBioInputEl = document.getElementById("teacherBioInput");
-  const teacherVideoInputEl = document.getElementById("teacherVideoInput");
-  const teacherRecordingInputEl = document.getElementById("teacherRecordingInput");
-  const teacherAuthSubmitBtn = document.getElementById("teacherAuthSubmitBtn");
-  const teacherSignOutBtn = document.getElementById("teacherSignOutBtn");
-  const useDefaultTeacherPageBtn = document.getElementById("useDefaultTeacherPageBtn");
-  const teacherAccentSelectEl = document.getElementById("teacherAccentSelect");
-  const teacherPhotoInputEl = document.getElementById("teacherPhotoInput");
-  const teacherBannerInputEl = document.getElementById("teacherBannerInput");
-  const teacherBannerPreviewEl = document.getElementById("teacherBannerPreview");
-  const teacherAvatarPreviewEl = document.getElementById("teacherAvatarPreview");
-  const teacherInitialsFallbackEl = document.getElementById("teacherInitialsFallback");
-  const teacherSessionBadgeEl = document.getElementById("teacherSessionBadge");
-  const teacherStatsPillEl = document.getElementById("teacherStatsPill");
-  const teacherViewNameEl = document.getElementById("teacherViewName");
-  const teacherViewFocusEl = document.getElementById("teacherViewFocus");
-  const teacherViewContactLineEl = document.getElementById("teacherViewContactLine");
-  const teacherViewSummaryEl = document.getElementById("teacherViewSummary");
-  const teacherViewScopeEl = document.getElementById("teacherViewScope");
-  const teacherVideoBoxEl = document.getElementById("teacherVideoBox");
-  const gradeCheckboxes = document.querySelectorAll(".teacher-grade-checkbox");
-  const subjectTagSelectorEl = document.getElementById("subjectTagSelector");
-  const customSpecialtyInputEl = document.getElementById("customSpecialtyInput");
-  const addCustomSpecialtyBtnEl = document.getElementById("addCustomSpecialtyBtn");
-
-  function saveTeacherAccount() {
+  function saveAccount() {
     try {
-      localStorage.setItem(TEACHER_STORAGE_KEY, JSON.stringify(teacherAccount));
-    } catch {
-      // Ignore storage quota errors if a large image file is selected
-    }
+      localStorage.setItem(TEACHER_STORAGE_KEY, JSON.stringify(account));
+    } catch {}
   }
 
-  function ensureSpecialtyButton(label) {
-    if (!subjectTagSelectorEl) return null;
-    const existing = Array.from(subjectTagSelectorEl.querySelectorAll(".specialty-tag-btn")).find(
-      (btn) => btn.dataset.specialty === label
-    );
-    if (existing) return existing;
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "specialty-tag-btn";
-    btn.dataset.specialty = label;
-    btn.textContent = label;
-    subjectTagSelectorEl.appendChild(btn);
-    return btn;
-  }
-
-  function syncAccountFormInputs() {
-    if (teacherAccountNameEl) teacherAccountNameEl.value = teacherAccount.name || "";
-    if (teacherSubjectFocusEl) teacherSubjectFocusEl.value = teacherAccount.focus || "";
-    if (teacherBioInputEl) teacherBioInputEl.value = teacherAccount.bio || "";
-    if (teacherVideoInputEl) teacherVideoInputEl.value = teacherAccount.videoUrl || "";
-    if (teacherRecordingInputEl) teacherRecordingInputEl.value = teacherAccount.recordingPolicy || "";
-  }
-
-  function syncGradesAndSpecialtiesUI() {
-    const gradeSet = new Set(teacherAccount.grades || []);
-    gradeCheckboxes.forEach((cb) => {
-      cb.checked = gradeSet.has(cb.value);
-    });
-
-    (teacherAccount.specialties || []).forEach((tag) => ensureSpecialtyButton(tag));
-
-    const specialtySet = new Set(teacherAccount.specialties || []);
-    if (subjectTagSelectorEl) {
-      subjectTagSelectorEl.querySelectorAll(".specialty-tag-btn").forEach((btn) => {
-        btn.classList.toggle("active", specialtySet.has(btn.dataset.specialty));
-      });
-    }
-  }
-
-  function renderTeacherAccountView() {
-    const accent = /^#[0-9a-fA-F]{6}$/.test(teacherAccount.accent || "")
-      ? teacherAccount.accent
-      : TEACHER_DEFAULT_ACCENT;
+  function renderAccount() {
+    const accent = /^#[0-9a-fA-F]{6}$/.test(account.accent || "") ? account.accent : TEACHER_DEFAULT_ACCENT;
     document.documentElement.style.setProperty("--accent", accent);
     document.documentElement.style.setProperty("--accent-hover", accent);
 
-    if (teacherAccentSelectEl) teacherAccentSelectEl.value = accent;
-    if (teacherAuthModeEl) teacherAuthModeEl.value = teacherAccount.mode || "signin";
+    const displayName = account.name || defaultAccount.name;
+    const initials = getInitials(displayName);
 
-    syncGradesAndSpecialtiesUI();
+    const mapText = {
+      teacherViewName: displayName,
+      teacherViewFocus: account.focus || defaultAccount.focus,
+      teacherViewContactLine: `${account.contactLine || defaultAccount.contactLine} • ${account.recordingPolicy || ""}`,
+      teacherViewSummary: account.bio || defaultAccount.bio,
+      teacherStatsPill: account.statsBadge || "4.9★",
+      teacherSessionBadge: account.signedIn ? "Verified Educator • Background Checked" : "Signed Out Preview",
+      railMiniName: displayName,
+      railMiniStatus: account.signedIn ? "Verified Educator" : "Signed Out",
+      railMiniInitials: initials,
+      teacherInitialsFallback: initials
+    };
 
-    const displayName = teacherAccount.name || prefilledTeacherAccount.name;
+    Object.entries(mapText).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    });
 
-    if (teacherSessionBadgeEl) {
-      teacherSessionBadgeEl.textContent = teacherAccount.signedIn
-        ? "Verified Educator • Background Checked"
-        : "Signed Out Preview";
+    const scopeEl = document.getElementById("teacherViewScope");
+    if (scopeEl) {
+      const g = account.grades?.length ? `Grades: ${account.grades.join(", ")}` : "Grades: All";
+      const s = account.specialties?.length ? `Specialties: ${account.specialties.join(" • ")}` : "";
+      scopeEl.textContent = [g, s].filter(Boolean).join(". ");
     }
 
-    if (teacherStatsPillEl) {
-      teacherStatsPillEl.textContent =
-        teacherAccount.statsBadge || "14 Active Families • 52 Sessions • 4.9★";
-    }
-
-    if (teacherViewNameEl) teacherViewNameEl.textContent = displayName;
-    if (teacherViewFocusEl) teacherViewFocusEl.textContent = teacherAccount.focus || prefilledTeacherAccount.focus;
-
-    if (teacherViewContactLineEl) {
-      const policy = teacherAccount.recordingPolicy || prefilledTeacherAccount.recordingPolicy;
-      teacherViewContactLineEl.textContent = `${teacherAccount.contactLine || "North Carolina & Online"} • ${policy}`;
-    }
-
-    if (teacherViewSummaryEl) {
-      teacherViewSummaryEl.textContent = teacherAccount.bio || prefilledTeacherAccount.bio;
-    }
-
-    if (teacherViewScopeEl) {
-      const gradesText =
-        teacherAccount.grades && teacherAccount.grades.length
-          ? `Grades: ${teacherAccount.grades.join(", ")}`
-          : "Grades: All / Not specified yet";
-      const specialtiesText =
-        teacherAccount.specialties && teacherAccount.specialties.length
-          ? `Specialties: ${teacherAccount.specialties.join(" • ")}`
-          : "Specialties: Default teaching overview";
-      teacherViewScopeEl.textContent = `${gradesText}. ${specialtiesText}.`;
-    }
-
-    if (teacherVideoBoxEl) {
-      const embedSrc = toEmbedUrl(teacherAccount.videoUrl || "");
-      if (embedSrc) {
-        teacherVideoBoxEl.innerHTML = `
-          <iframe
-            class="video-frame"
-            src="${escapeHtml(embedSrc)}"
-            title="${escapeHtml(displayName)} intro video"
-            allowfullscreen
-          ></iframe>
-        `;
+    const avatarImg = document.getElementById("teacherAvatarPreview");
+    const initialsEl = document.getElementById("teacherInitialsFallback");
+    if (avatarImg && initialsEl) {
+      if (account.avatarDataUrl) {
+        avatarImg.src = account.avatarDataUrl;
+        avatarImg.hidden = false;
+        initialsEl.hidden = true;
       } else {
-        teacherVideoBoxEl.innerHTML = "";
+        avatarImg.removeAttribute("src");
+        avatarImg.hidden = true;
+        initialsEl.hidden = false;
       }
     }
 
-    if (teacherAvatarPreviewEl && teacherInitialsFallbackEl) {
-      if (teacherAccount.avatarDataUrl) {
-        teacherAvatarPreviewEl.src = teacherAccount.avatarDataUrl;
-        teacherAvatarPreviewEl.hidden = false;
-        teacherInitialsFallbackEl.hidden = true;
+    const bannerEl = document.getElementById("teacherBannerPreview");
+    if (bannerEl) {
+      if (account.bannerDataUrl) {
+        bannerEl.style.backgroundImage = `url("${escapeHtml(account.bannerDataUrl)}")`;
+        bannerEl.hidden = false;
       } else {
-        teacherAvatarPreviewEl.removeAttribute("src");
-        teacherAvatarPreviewEl.hidden = true;
-        teacherInitialsFallbackEl.textContent = getInitials(displayName);
-        teacherInitialsFallbackEl.hidden = false;
+        bannerEl.style.backgroundImage = "";
+        bannerEl.hidden = true;
       }
     }
 
-    if (teacherBannerPreviewEl) {
-      if (teacherAccount.bannerDataUrl) {
-        teacherBannerPreviewEl.style.backgroundImage = `url("${escapeHtml(teacherAccount.bannerDataUrl)}")`;
-        teacherBannerPreviewEl.hidden = false;
-      } else {
-        teacherBannerPreviewEl.style.backgroundImage = "";
-        teacherBannerPreviewEl.hidden = true;
-      }
+    const videoBox = document.getElementById("teacherVideoBox");
+    const embed = toEmbedUrl(account.videoUrl || "");
+    if (videoBox) {
+      videoBox.innerHTML = embed
+        ? `<iframe class="video-frame" src="${escapeHtml(embed)}" title="Teacher intro video" allowfullscreen></iframe>`
+        : "<p class='muted'>No intro video set.</p>";
     }
+
+    const setVal = (id, v) => {
+      const el = document.getElementById(id);
+      if (el) el.value = v || "";
+    };
+    setVal("teacherAuthMode", account.mode);
+    setVal("teacherAccountName", account.name);
+    setVal("teacherAccentSelect", accent);
+    setVal("teacherSubjectFocus", account.focus);
+    setVal("teacherRecordingInput", account.recordingPolicy);
+    setVal("teacherVideoInput", account.videoUrl);
+    setVal("teacherBioInput", account.bio);
+
+    const gradeSet = new Set(account.grades || []);
+    document.querySelectorAll(".teacher-grade-checkbox").forEach((cb) => {
+      cb.checked = gradeSet.has(cb.value);
+    });
+
+    const specSet = new Set(account.specialties || []);
+    document.querySelectorAll(".specialty-tag-btn").forEach((btn) => {
+      btn.classList.toggle("active", specSet.has(btn.dataset.specialty));
+    });
   }
 
-  function readTeacherImage(file, callback) {
+  /* Events */
+  document.addEventListener("click", (e) => {
+    const target = e.target instanceof Element ? e.target : null;
+    if (!target) return;
+
+    const screenBtn = target.closest("[data-screen]");
+    if (screenBtn) {
+      e.preventDefault();
+      showScreen(screenBtn.dataset.screen);
+      return;
+    }
+
+    const previewBtn = target.closest("[data-preview-id]");
+    if (previewBtn) {
+      showScreen("browse");
+      renderProfileDetail(previewBtn.dataset.previewId, true);
+      return;
+    }
+
+    const bookBtn = target.closest("[data-book-id]");
+    if (bookBtn) {
+      showScreen("browse");
+      renderProfileDetail(bookBtn.dataset.bookId, false);
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const acctTab = target.closest("[data-acct-tab]");
+    if (acctTab) {
+      const tab = acctTab.dataset.acctTab;
+      document.querySelectorAll("[data-acct-tab]").forEach((b) => b.classList.toggle("active", b === acctTab));
+      document.getElementById("acctTabMedia").hidden = tab !== "media";
+      document.getElementById("acctTabVideo").hidden = tab !== "video";
+      document.getElementById("acctTabAbout").hidden = tab !== "about";
+    }
+  });
+
+  document.querySelectorAll("[data-mb-filter], #mb-top-search").forEach((el) => {
+    el.addEventListener("input", renderBrowseCards);
+    el.addEventListener("change", renderBrowseCards);
+  });
+
+  document.getElementById("jumpToBookingBtn")?.addEventListener("click", () => {
+    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.getElementById("bookingForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const providerId = document.getElementById("bookingProvider")?.value;
+    const provider = getApprovedProfiles().find((p) => p.id === providerId);
+    const out = document.getElementById("bookingConfirmation");
+    if (!out) return;
+    const goal = document.getElementById("bookingGoal")?.value.trim() || "General study support";
+    out.hidden = false;
+    out.innerHTML = provider
+      ? `<strong>Booking Requested:</strong> ${escapeHtml(provider.name)} • ${escapeHtml(goal)}`
+      : "<strong>No approved provider selected.</strong>";
+  });
+
+  const pitchWhy = document.getElementById("pitchWhy");
+  const updateCounter = () => {
+    const text = pitchWhy?.value.trim() || "";
+    const count = text ? (text.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) || []).length : 0;
+    const pill = document.getElementById("sentenceCounter");
+    const warn = document.getElementById("sentenceWarning");
+    if (pill) {
+      pill.textContent = `${count} / ${MAX_SENTENCES} sentences`;
+      pill.classList.toggle("over-limit", count > MAX_SENTENCES);
+    }
+    if (warn) warn.hidden = count <= MAX_SENTENCES;
+  };
+  pitchWhy?.addEventListener("input", updateCounter);
+
+  document.getElementById("fillVerificationSampleBtn")?.addEventListener("click", () => {
+    document.getElementById("pitchName").value = "Ms. Elena Vance, M.Ed.";
+    pitchWhy.value =
+      "Teaching independently lets me tailor explanations to how each child thinks. Clear routines remove guesswork for families.";
+    updateCounter();
+  });
+
+  document.getElementById("pitchForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("pitchName")?.value.trim() || "Educator";
+    const out = document.getElementById("pitchPreviewOutput");
+    if (out) {
+      out.hidden = false;
+      out.innerHTML = `<strong>Verification Packet Ready:</strong> ${escapeHtml(name)} • ${escapeHtml(pitchWhy?.value.trim() || "")}`;
+    }
+    const notice = document.getElementById("approvalEmailNotice");
+    if (notice) notice.hidden = false;
+  });
+
+  document.getElementById("teacherAuthSubmitBtn")?.addEventListener("click", () => {
+    account.signedIn = true;
+    account.mode = document.getElementById("teacherAuthMode")?.value || "signin";
+    account.name = document.getElementById("teacherAccountName")?.value.trim() || defaultAccount.name;
+    account.accent = document.getElementById("teacherAccentSelect")?.value || TEACHER_DEFAULT_ACCENT;
+    account.focus = document.getElementById("teacherSubjectFocus")?.value.trim() || defaultAccount.focus;
+    account.recordingPolicy = document.getElementById("teacherRecordingInput")?.value.trim() || defaultAccount.recordingPolicy;
+    account.videoUrl = document.getElementById("teacherVideoInput")?.value.trim() || "";
+    account.bio = document.getElementById("teacherBioInput")?.value.trim() || defaultAccount.bio;
+    saveAccount();
+    renderAccount();
+  });
+
+  document.getElementById("teacherSignOutBtn")?.addEventListener("click", () => {
+    account.signedIn = false;
+    saveAccount();
+    renderAccount();
+  });
+
+  document.getElementById("useDefaultTeacherPageBtn")?.addEventListener("click", () => {
+    localStorage.removeItem(TEACHER_STORAGE_KEY);
+    account = { ...defaultAccount, grades: [...defaultAccount.grades], specialties: [...defaultAccount.specialties] };
+    renderAccount();
+  });
+
+  const readImg = (input, cb) => {
+    const file = input?.files?.[0];
     if (!file || !file.type.startsWith("image/")) return;
     const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        callback(reader.result);
-      }
-    };
+    reader.onload = () => typeof reader.result === "string" && cb(reader.result);
     reader.readAsDataURL(file);
-  }
+  };
 
-  if (previewAccountAfterApprovalBtn) {
-    previewAccountAfterApprovalBtn.addEventListener("click", () => {
-      const pitchNameEl = document.getElementById("pitchName");
-      const pitchNameVal = pitchNameEl ? pitchNameEl.value.trim() : "";
-      if (pitchNameVal && teacherAccountNameEl && !teacherAccountNameEl.value.trim()) {
-        teacherAccountNameEl.value = pitchNameVal;
-      }
-      showScreen("account");
-    });
-  }
-
-  if (teacherAuthSubmitBtn) {
-    teacherAuthSubmitBtn.addEventListener("click", () => {
-      const mode = teacherAuthModeEl ? teacherAuthModeEl.value : "signin";
-      const typedName = teacherAccountNameEl ? teacherAccountNameEl.value.trim() : "";
-      const typedFocus = teacherSubjectFocusEl ? teacherSubjectFocusEl.value.trim() : "";
-      const typedBio = teacherBioInputEl ? teacherBioInputEl.value.trim() : "";
-      const typedVideo = teacherVideoInputEl ? teacherVideoInputEl.value.trim() : "";
-      const typedRec = teacherRecordingInputEl ? teacherRecordingInputEl.value.trim() : "";
-
-      teacherAccount.signedIn = true;
-      teacherAccount.mode = mode;
-      teacherAccount.name = typedName || prefilledTeacherAccount.name;
-      teacherAccount.focus = typedFocus || prefilledTeacherAccount.focus;
-      teacherAccount.bio = typedBio || prefilledTeacherAccount.bio;
-      teacherAccount.videoUrl = typedVideo;
-      teacherAccount.recordingPolicy = typedRec || prefilledTeacherAccount.recordingPolicy;
-
-      saveTeacherAccount();
-      renderTeacherAccountView();
-    });
-  }
-
-  if (teacherSignOutBtn) {
-    teacherSignOutBtn.addEventListener("click", () => {
-      teacherAccount.signedIn = false;
-      saveTeacherAccount();
-      renderTeacherAccountView();
-    });
-  }
-
-  if (useDefaultTeacherPageBtn) {
-    useDefaultTeacherPageBtn.addEventListener("click", () => {
-      teacherAccount = {
-        ...blankTeacherAccount,
-        grades: [],
-        specialties: []
-      };
-      if (customSpecialtyInputEl) customSpecialtyInputEl.value = "";
-      if (teacherPhotoInputEl) teacherPhotoInputEl.value = "";
-      if (teacherBannerInputEl) teacherBannerInputEl.value = "";
-      try {
-        localStorage.removeItem(TEACHER_STORAGE_KEY);
-      } catch {
-        // Ignore storage errors
-      }
-      syncAccountFormInputs();
-      renderTeacherAccountView();
-    });
-  }
-
-  if (teacherAccentSelectEl) {
-    teacherAccentSelectEl.addEventListener("change", () => {
-      teacherAccount.accent = teacherAccentSelectEl.value || TEACHER_DEFAULT_ACCENT;
-      saveTeacherAccount();
-      renderTeacherAccountView();
-    });
-  }
-
-  if (teacherPhotoInputEl) {
-    teacherPhotoInputEl.addEventListener("change", () => {
-      const file = teacherPhotoInputEl.files && teacherPhotoInputEl.files[0];
-      readTeacherImage(file, (dataUrl) => {
-        teacherAccount.avatarDataUrl = dataUrl;
-        saveTeacherAccount();
-        renderTeacherAccountView();
-      });
-    });
-  }
-
-  if (teacherBannerInputEl) {
-    teacherBannerInputEl.addEventListener("change", () => {
-      const file = teacherBannerInputEl.files && teacherBannerInputEl.files[0];
-      readTeacherImage(file, (dataUrl) => {
-        teacherAccount.bannerDataUrl = dataUrl;
-        saveTeacherAccount();
-        renderTeacherAccountView();
-      });
-    });
-  }
-
-  gradeCheckboxes.forEach((cb) => {
-    cb.addEventListener("change", () => {
-      teacherAccount.grades = Array.from(gradeCheckboxes)
-        .filter((item) => item.checked)
-        .map((item) => item.value);
-      saveTeacherAccount();
-      renderTeacherAccountView();
+  document.getElementById("teacherPhotoInput")?.addEventListener("change", (e) => {
+    readImg(e.target, (url) => {
+      account.avatarDataUrl = url;
+      saveAccount();
+      renderAccount();
     });
   });
 
-  if (subjectTagSelectorEl) {
-    subjectTagSelectorEl.addEventListener("click", (event) => {
-      const target = event.target instanceof Element ? event.target : null;
-      const btn = target ? target.closest(".specialty-tag-btn") : null;
-      if (!btn) return;
-      const tag = btn.dataset.specialty;
-      if (!tag) return;
-      const current = new Set(teacherAccount.specialties || []);
-      if (current.has(tag)) {
-        current.delete(tag);
-      } else {
-        current.add(tag);
-      }
-      teacherAccount.specialties = Array.from(current);
-      saveTeacherAccount();
-      renderTeacherAccountView();
+  document.getElementById("teacherBannerInput")?.addEventListener("change", (e) => {
+    readImg(e.target, (url) => {
+      account.bannerDataUrl = url;
+      saveAccount();
+      renderAccount();
     });
-  }
+  });
 
-  if (addCustomSpecialtyBtnEl && customSpecialtyInputEl) {
-    addCustomSpecialtyBtnEl.addEventListener("click", () => {
-      const tag = customSpecialtyInputEl.value.trim();
-      if (!tag) return;
-      ensureSpecialtyButton(tag);
-      const current = new Set(teacherAccount.specialties || []);
-      current.add(tag);
-      teacherAccount.specialties = Array.from(current);
-      customSpecialtyInputEl.value = "";
-      saveTeacherAccount();
-      renderTeacherAccountView();
+  document.querySelectorAll(".teacher-grade-checkbox").forEach((cb) => {
+    cb.addEventListener("change", () => {
+      account.grades = Array.from(document.querySelectorAll(".teacher-grade-checkbox"))
+        .filter((i) => i.checked)
+        .map((i) => i.value);
+      saveAccount();
+      renderAccount();
     });
-  }
+  });
 
-  renderCards();
-  renderProfileDetail(selectedProfileId, false);
+  document.getElementById("subjectTagSelector")?.addEventListener("click", (e) => {
+    const btn = e.target instanceof Element ? e.target.closest(".specialty-tag-btn") : null;
+    if (!btn) return;
+    const set = new Set(account.specialties || []);
+    set.has(btn.dataset.specialty) ? set.delete(btn.dataset.specialty) : set.add(btn.dataset.specialty);
+    account.specialties = Array.from(set);
+    saveAccount();
+    renderAccount();
+  });
+
+  document.getElementById("addCustomSpecialtyBtn")?.addEventListener("click", () => {
+    const input = document.getElementById("customSpecialtyInput");
+    const tag = input?.value.trim();
+    if (!tag) return;
+    const container = document.getElementById("subjectTagSelector");
+    if (container && !container.querySelector(`[data-specialty="${CSS.escape(tag)}"]`)) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "specialty-tag-btn";
+      btn.dataset.specialty = tag;
+      btn.textContent = tag;
+      container.appendChild(btn);
+    }
+    const set = new Set(account.specialties || []);
+    set.add(tag);
+    account.specialties = Array.from(set);
+    input.value = "";
+    saveAccount();
+    renderAccount();
+  });
+
+  /* Initial Render */
+  renderRails();
+  renderBrowseCards();
+  renderProfileCards();
   populateBookingDropdown();
-  syncAccountFormInputs();
-  renderTeacherAccountView();
-  updateSentenceCounter();
-  syncVideoSourcePanels();
-  syncIdPanels();
-  syncCredPanels();
-  showScreen("account");
+  renderProfileDetail(selectedProfileId, false);
+  renderAccount();
+  updateCounter();
 })();

@@ -8,105 +8,568 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a class="brand" href="#browse" data-screen="browse">MentorBridge</a>
-      <nav class="nav-links" aria-label="Primary">
+
+      <div class="top-search">
+        <input
+          type="search"
+          id="mb-top-search"
+          placeholder="Search teachers, mentors, cities, or ZIPs..."
+          aria-label="Search teachers and mentors"
+        />
+      </div>
+
+      <nav class="nav-links" aria-label="Primary screens">
         <button type="button" class="nav-tab active" data-screen="browse">Browse</button>
         <button type="button" class="nav-tab" data-screen="join">Join</button>
         <button type="button" class="nav-tab" data-screen="account">Teacher Account</button>
       </nav>
     </div>
+    <div class="demo-banner">
+      MentorBridge Demo • Verified profiles only in public browse &amp; booking
+    </div>
   </header>
 
-  <main class="container">
-    <section id="screen-browse" aria-label="Browse">
-      <section id="mb-browse-filters" class="section card-form" aria-label="Search and filter teachers and mentors">
-        <div class="form-grid">
-          <div class="field">
-            <label for="mb-filter-name">Name or Role</label>
-            <input
-              type="text"
-              id="mb-filter-name"
-              data-mb-filter
-              autocomplete="off"
-              placeholder="e.g., Elena or Mentor"
-            />
-          </div>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="left-rail" aria-label="Sidebar navigation">
+      <div class="rail-card">
+        <div class="rail-nav">
+          <button type="button" class="rail-link active" data-screen="browse">Home / Browse</button>
+          <button type="button" class="rail-link" data-screen="join">Become a Teacher</button>
+          <button type="button" class="rail-link" data-screen="account">Teacher Account</button>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" style="width: 100%;" data-screen="join">
+            Start Verification
+          </button>
+        </div>
+      </div>
 
-          <div class="field">
-            <label for="mb-filter-city-state">City or State</label>
-            <input
-              type="text"
-              id="mb-filter-city-state"
-              data-mb-filter
-              autocomplete="off"
-              placeholder="e.g., Raleigh or NC"
-            />
-          </div>
-
-          <div class="field">
-            <label for="mb-filter-zip">ZIP Code</label>
-            <input
-              type="text"
-              id="mb-filter-zip"
-              data-mb-filter
-              inputmode="numeric"
-              maxlength="10"
-              autocomplete="postal-code"
-              placeholder="e.g., 27601"
-            />
-          </div>
-
-          <div class="field">
-            <label for="mb-filter-age">Student Age</label>
-            <input
-              type="number"
-              id="mb-filter-age"
-              data-mb-filter
-              min="1"
-              max="120"
-              step="1"
-              inputmode="numeric"
-              placeholder="e.g., 10"
-            />
-          </div>
-
-          <div class="field">
-            <label for="mb-filter-level">Level</label>
-            <select id="mb-filter-level" data-mb-filter>
-              <option value="">All levels</option>
-              <option value="early_childhood">Early Childhood</option>
-              <option value="elementary">Elementary</option>
-              <option value="middle_school">Middle School</option>
-              <option value="high_school">High School</option>
-              <option value="college">College</option>
-              <option value="adult_non_grade">Adult / Non-Grade</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="mb-filter-cadence">Pay Cadence</label>
-            <select id="mb-filter-cadence" data-mb-filter>
-              <option value="">Any cadence</option>
-              <option value="hour">Hourly</option>
-              <option value="week">Weekly</option>
-              <option value="month">Monthly</option>
-            </select>
+      <div class="rail-card">
+        <div class="rail-mini-profile">
+          <span class="rail-mini-avatar" id="railMiniInitials">EV</span>
+          <div>
+            <strong id="railMiniName">Ms. Elena Vance</strong>
+            <p class="muted" id="railMiniStatus">Verified Educator</p>
           </div>
         </div>
+      </div>
+    </aside>
 
-        <div id="mb-browse-results" class="card-grid" aria-live="polite"></div>
+    <!-- Main Center Feed -->
+    <main class="center-column">
+      <!-- SCREEN 1: BROWSE -->
+      <section id="screen-browse" aria-label="Browse teachers and mentors">
+        <div class="story-strip" id="mb-story-strip" aria-label="Featured educators"></div>
+
+        <section id="mb-browse-filters" class="section card-form" aria-label="Search and filter teachers and mentors">
+          <div class="section-head">
+            <div>
+              <h2>Find Teachers &amp; Mentors</h2>
+              <p class="muted">Filter by name, role, location, age, level, or pay cadence.</p>
+            </div>
+            <div class="filter-group">
+              <button type="button" class="filter-btn active" data-filter="all">All</button>
+              <button type="button" class="filter-btn" data-filter="verified">Verified</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="mb-filter-name">Name or Role</label>
+              <input
+                type="text"
+                id="mb-filter-name"
+                data-mb-filter
+                autocomplete="off"
+                placeholder="e.g., Elena or Mentor"
+              />
+            </div>
+
+            <div class="field">
+              <label for="mb-filter-city-state">City or State</label>
+              <input
+                type="text"
+                id="mb-filter-city-state"
+                data-mb-filter
+                autocomplete="off"
+                placeholder="e.g., Raleigh or NC"
+              />
+            </div>
+
+            <div class="field">
+              <label for="mb-filter-zip">ZIP Code</label>
+              <input
+                type="text"
+                id="mb-filter-zip"
+                data-mb-filter
+                inputmode="numeric"
+                maxlength="10"
+                autocomplete="postal-code"
+                placeholder="e.g., 27601"
+              />
+            </div>
+
+            <div class="field">
+              <label for="mb-filter-age">Student Age</label>
+              <input
+                type="number"
+                id="mb-filter-age"
+                data-mb-filter
+                min="1"
+                max="120"
+                step="1"
+                inputmode="numeric"
+                placeholder="e.g., 10"
+              />
+            </div>
+
+            <div class="field">
+              <label for="mb-filter-level">Level</label>
+              <select id="mb-filter-level" data-mb-filter>
+                <option value="">All levels</option>
+                <option value="early_childhood">Early Childhood</option>
+                <option value="elementary">Elementary</option>
+                <option value="middle_school">Middle School</option>
+                <option value="high_school">High School</option>
+                <option value="college">College</option>
+                <option value="adult_non_grade">Adult / Non-Grade</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="mb-filter-cadence">Pay Cadence</label>
+              <select id="mb-filter-cadence" data-mb-filter>
+                <option value="">Any cadence</option>
+                <option value="hour">Hourly</option>
+                <option value="week">Weekly</option>
+                <option value="month">Monthly</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="mb-browse-results" class="card-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Role Models &amp; Mentors</h2>
+          </div>
+          <div id="roleModelGrid" class="card-grid"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Independent Teachers</h2>
+          </div>
+          <div id="teacherGrid" class="card-grid"></div>
+        </section>
+
+        <section id="profileDetail" class="section detail-panel" aria-label="Selected profile details">
+          <div class="detail-header">
+            <div>
+              <span id="detailStatus" class="badge">Verified</span>
+              <h2 id="detailName">Select a profile</h2>
+              <p id="detailRole" class="muted"></p>
+            </div>
+            <button type="button" id="jumpToBookingBtn" class="btn btn-primary">Book Session</button>
+          </div>
+
+          <div class="detail-body">
+            <div class="detail-block">
+              <h3>Why I Love Teaching</h3>
+              <p id="detailWhy" class="prose-block"></p>
+            </div>
+
+            <div class="detail-block">
+              <h3>How I Help Students Succeed</h3>
+              <ul id="detailSuccessList" class="clean-list"></ul>
+            </div>
+
+            <div class="detail-meta-row">
+              <div class="meta-box">
+                <strong>Recording &amp; Recap Policy</strong>
+                <p id="detailRecording"></p>
+              </div>
+              <div class="meta-box">
+                <strong>Intro Video</strong>
+                <p id="detailVideoInfo"></p>
+                <div id="detailVideoPreview" hidden></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="booking" class="section card-form" aria-label="Book a session">
+          <h2>Book a Session (Demo)</h2>
+          <form id="bookingForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="bookingProvider">Approved Provider</label>
+                <select id="bookingProvider"></select>
+              </div>
+              <div class="field">
+                <label for="bookingFormat">Format</label>
+                <select id="bookingFormat">
+                  <option value="Online 1:1">Online 1:1</option>
+                  <option value="In-Person">In-Person</option>
+                  <option value="Small Group">Small Group</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bookingSlot">Preferred Time</label>
+                <select id="bookingSlot">
+                  <option value="Weekdays 4:00 PM EST">Weekdays 4:00 PM EST</option>
+                  <option value="Weekdays 6:00 PM EST">Weekdays 6:00 PM EST</option>
+                  <option value="Saturdays 10:00 AM EST">Saturdays 10:00 AM EST</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bookingRecording">Recording / Recap</label>
+                <select id="bookingRecording">
+                  <option value="Written recap only">Written recap only</option>
+                  <option value="Recorded with family consent">Recorded with family consent</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bookingGoal">Focus Note</label>
+              <input type="text" id="bookingGoal" placeholder="e.g., Essay outlines and reading stamina" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Request Session</button>
+          </form>
+          <div id="bookingConfirmation" class="status-box" hidden></div>
+        </section>
       </section>
-    </section>
 
-    <section id="screen-join" hidden aria-label="Join"></section>
-    <section id="screen-account" hidden aria-label="Teacher Account">
-      <span id="teacherInitialsFallback" class="editorial-initials">EM</span>
-    </section>
-  </main>
+      <!-- SCREEN 2: JOIN -->
+      <section id="screen-join" hidden aria-label="Join as a teacher or mentor">
+        <div class="card-form">
+          <div class="section-head">
+            <div>
+              <h2>Teacher &amp; Mentor Pitch + Verification</h2>
+              <p class="muted">Keep your motivation to 5 sentences or fewer.</p>
+            </div>
+            <button type="button" id="fillVerificationSampleBtn" class="btn">Fill Sample</button>
+          </div>
 
-  <script src="./filterTeacherProfiles.js" defer></script>
-  <script src="./browse.js" defer></script>
-  <script src="./script.js" defer></script>
+          <form id="pitchForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="pitchName">Display Name</label>
+                <input type="text" id="pitchName" placeholder="e.g., Ms. Elena Vance, M.Ed." />
+              </div>
+              <div class="field">
+                <label for="pitchRoleType">Role Type</label>
+                <select id="pitchRoleType">
+                  <option value="Independent Teacher (Homeschool & Online)">Independent Teacher</option>
+                  <option value="Role Model / Mentor">Role Model / Mentor</option>
+                  <option value="Both">Both</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="pitchWhy">Why I Love Teaching</label>
+                <span id="sentenceCounter" class="counter-pill">0 / 5 sentences</span>
+              </div>
+              <textarea id="pitchWhy" rows="4"></textarea>
+              <p id="sentenceWarning" class="warning-text" hidden>Over 5 sentences—trim for clarity.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="pitchSuccess">How I Help Students Succeed (comma-separated)</label>
+                <input type="text" id="pitchSuccess" placeholder="Checklists, warm-ups, weekly targets" />
+              </div>
+              <div class="field">
+                <label for="pitchRecording">Recording / Recap Preference</label>
+                <input type="text" id="pitchRecording" value="Online class recordings with family consent" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="pitchVideoMode">Intro Video Source</label>
+                <select id="pitchVideoMode">
+                  <option value="url">YouTube URL</option>
+                  <option value="upload">Upload Video File</option>
+                  <option value="record">Record from Camera</option>
+                </select>
+                <div id="videoUrlPanel" class="video-source-panel">
+                  <input type="url" id="pitchVideoUrl" placeholder="https://www.youtube.com/embed/..." />
+                </div>
+                <div id="videoUploadPanel" class="video-source-panel" hidden>
+                  <input type="file" id="pitchVideoFileInput" accept="video/*" />
+                  <p id="pitchVideoFileStatus" class="hint">No video file selected yet</p>
+                </div>
+                <div id="videoRecordPanel" class="video-source-panel" hidden>
+                  <div class="record-controls">
+                    <button type="button" id="startRecordVideoBtn" class="btn">Start Recording</button>
+                    <button type="button" id="stopRecordVideoBtn" class="btn" disabled>Stop</button>
+                    <button type="button" id="clearRecordedVideoBtn" class="btn">Clear</button>
+                  </div>
+                  <p id="recordVideoStatus" class="hint">Ready to record.</p>
+                </div>
+                <video id="pitchRecordedVideoPreview" class="doc-camera-preview" controls hidden></video>
+              </div>
+
+              <div class="field">
+                <label for="idSourceMode">ID Verification</label>
+                <select id="idSourceMode">
+                  <option value="upload">Upload File</option>
+                  <option value="camera">Use Camera</option>
+                </select>
+                <div id="idUploadPanel" class="video-source-panel">
+                  <input type="file" id="idUploadInput" accept="image/*,.pdf" />
+                </div>
+                <div id="idCameraPanel" class="video-source-panel" hidden>
+                  <div class="record-controls">
+                    <button type="button" id="startIdCameraBtn" class="btn">Start Camera</button>
+                    <button type="button" id="captureIdPhotoBtn" class="btn" disabled>Capture ID Photo</button>
+                    <button type="button" id="clearIdSourceBtn" class="btn">Clear</button>
+                  </div>
+                  <video id="idCameraLiveVideo" class="doc-camera-preview" playsinline hidden></video>
+                </div>
+                <img id="idCapturedImagePreview" class="doc-image-preview" alt="Captured ID preview" hidden />
+                <p id="idFileStatus" class="hint">No ID file or capture selected yet</p>
+              </div>
+
+              <div class="field">
+                <label for="credentialsSourceMode">Credentials</label>
+                <select id="credentialsSourceMode">
+                  <option value="upload">Upload File</option>
+                  <option value="camera">Use Camera</option>
+                </select>
+                <div id="credentialsUploadPanel" class="video-source-panel">
+                  <input type="file" id="credentialsUploadInput" accept="image/*,.pdf" />
+                </div>
+                <div id="credentialsCameraPanel" class="video-source-panel" hidden>
+                  <div class="record-controls">
+                    <button type="button" id="startCredCameraBtn" class="btn">Start Camera</button>
+                    <button type="button" id="captureCredPhotoBtn" class="btn" disabled>Capture Photo</button>
+                    <button type="button" id="clearCredSourceBtn" class="btn">Clear</button>
+                  </div>
+                  <video id="credCameraLiveVideo" class="doc-camera-preview" playsinline hidden></video>
+                </div>
+                <img id="credCapturedImagePreview" class="doc-image-preview" alt="Captured credentials preview" hidden />
+                <p id="credentialsFileStatus" class="hint">No credentials file or capture selected yet</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="bgLegalName">Legal Name (Demo)</label>
+                <input type="text" id="bgLegalName" />
+              </div>
+              <div class="field">
+                <label for="bgJurisdiction">Jurisdiction</label>
+                <input type="text" id="bgJurisdiction" placeholder="North Carolina" />
+              </div>
+              <div class="field">
+                <label for="bgExperienceNote">Credentials Note</label>
+                <input type="text" id="bgExperienceNote" placeholder="M.Ed., state license, etc." />
+              </div>
+            </div>
+
+            <label class="check-chip mb-16">
+              <input type="checkbox" id="bgConsentCheckbox" />
+              <span>I consent to background screening (demo)</span>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Submit Verification Packet</button>
+              <button type="button" id="previewAccountAfterApprovalBtn" class="btn">Preview Account</button>
+            </div>
+          </form>
+
+          <div id="pitchPreviewOutput" class="status-box" hidden></div>
+          <div id="approvalEmailNotice" class="approval-notice-box" hidden>
+            <h3>Demo Approval Notice</h3>
+            <p class="muted">Once reviewed, your Teacher Account showcase activates with your selected scope.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: TEACHER ACCOUNT -->
+      <section id="screen-account" hidden aria-label="Teacher Account">
+        <section class="profile-showcase" aria-label="Teacher profile preview">
+          <div id="teacherBannerPreview" class="profile-showcase-banner" hidden></div>
+
+          <div class="profile-showcase-body">
+            <div class="profile-avatar-row">
+              <div class="profile-avatar-ring">
+                <img id="teacherAvatarPreview" class="editorial-avatar" alt="Teacher portrait" hidden />
+                <span id="teacherInitialsFallback" class="editorial-initials">EV</span>
+              </div>
+              <div class="profile-stack-note" aria-hidden="true">
+                <span class="stack-dots">•••</span>
+                <span>+23 families</span>
+              </div>
+            </div>
+
+            <div class="profile-identity-center">
+              <span id="teacherSessionBadge" class="badge">Verified Educator • Background Checked</span>
+              <h2 id="teacherViewName" class="profile-display-name">Ms. Elena Vance, M.Ed.</h2>
+              <p id="teacherViewFocus" class="editorial-role"></p>
+              <p id="teacherViewContactLine" class="editorial-contact"></p>
+
+              <div class="profile-actions-row">
+                <button type="button" class="btn btn-primary" data-screen="browse">Browse &amp; Book</button>
+                <button type="button" class="btn" data-screen="join">Edit Pitch</button>
+              </div>
+            </div>
+
+            <div class="profile-stats-row">
+              <div>
+                <strong>14</strong>
+                <span>Families</span>
+              </div>
+              <div>
+                <strong>52</strong>
+                <span>Sessions</span>
+              </div>
+              <div>
+                <strong id="teacherStatsPill">4.9★</strong>
+                <span>Rating</span>
+              </div>
+            </div>
+
+            <p id="teacherViewSummary" class="profile-bio-center"></p>
+            <p id="teacherViewScope" class="muted profile-scope-center"></p>
+
+            <div class="profile-pills-row" role="tablist" aria-label="Profile showcase tabs">
+              <button type="button" class="profile-pill active" data-acct-tab="media">Highlights</button>
+              <button type="button" class="profile-pill" data-acct-tab="video">Intro Video</button>
+              <button type="button" class="profile-pill" data-acct-tab="about">Scope</button>
+            </div>
+
+            <div id="acctTabMedia" class="profile-media-grid">
+              <div class="media-tile">Writing Checklists</div>
+              <div class="media-tile">Reading Milestones</div>
+              <div class="media-tile">Weekly Recap Notes</div>
+            </div>
+
+            <div id="acctTabVideo" class="account-video-box" hidden>
+              <div id="teacherVideoBox"></div>
+            </div>
+
+            <div id="acctTabAbout" class="meta-box" hidden>
+              <p>Customize grades, specialties, accent theme, banner, and avatar using the editor below.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card-form" aria-label="Teacher account editor">
+          <h2>Account &amp; Profile Editor</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="teacherAuthMode">Mode</label>
+              <select id="teacherAuthMode">
+                <option value="signin">Sign In</option>
+                <option value="setup">New Profile Setup</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="teacherAccountName">Display Name</label>
+              <input type="text" id="teacherAccountName" />
+            </div>
+            <div class="field">
+              <label for="teacherAccentSelect">Theme Accent</label>
+              <select id="teacherAccentSelect">
+                <option value="#7c5dfa">Violet (Default)</option>
+                <option value="#2c4c3b">Forest Green</option>
+                <option value="#b45309">Warm Amber</option>
+                <option value="#1d4ed8">Cobalt Blue</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="teacherSubjectFocus">Headline / Focus</label>
+              <input type="text" id="teacherSubjectFocus" />
+            </div>
+            <div class="field">
+              <label for="teacherRecordingInput">Recording Policy</label>
+              <input type="text" id="teacherRecordingInput" />
+            </div>
+            <div class="field">
+              <label for="teacherVideoInput">Intro Video URL</label>
+              <input type="url" id="teacherVideoInput" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="teacherBioInput">Bio</label>
+            <textarea id="teacherBioInput" rows="3"></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="teacherPhotoInput">Avatar Photo</label>
+              <input type="file" id="teacherPhotoInput" accept="image/*" />
+            </div>
+            <div class="field">
+              <label for="teacherBannerInput">Banner Image</label>
+              <input type="file" id="teacherBannerInput" accept="image/*" />
+            </div>
+          </div>
+
+          <div class="teacher-scope-grid">
+            <fieldset class="scope-fieldset">
+              <legend>Grades</legend>
+              <div class="checkbox-row">
+                <label class="check-chip"><input type="checkbox" class="teacher-grade-checkbox" value="K–2" /> K–2</label>
+                <label class="check-chip"><input type="checkbox" class="teacher-grade-checkbox" value="3–5" /> 3–5</label>
+                <label class="check-chip"><input type="checkbox" class="teacher-grade-checkbox" value="6–8" /> 6–8</label>
+                <label class="check-chip"><input type="checkbox" class="teacher-grade-checkbox" value="9–12" /> 9–12</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="scope-fieldset">
+              <legend>Specialties</legend>
+              <div id="subjectTagSelector" class="tag-selector">
+                <button type="button" class="specialty-tag-btn" data-specialty="Writing & Foundations">Writing &amp; Foundations</button>
+                <button type="button" class="specialty-tag-btn" data-specialty="Reading Confidence">Reading Confidence</button>
+                <button type="button" class="specialty-tag-btn" data-specialty="Homeschool Support">Homeschool Support</button>
+                <button type="button" class="specialty-tag-btn" data-specialty="Study Habits & Routines">Study Habits &amp; Routines</button>
+              </div>
+              <div class="custom-tag-row">
+                <input type="text" id="customSpecialtyInput" placeholder="Add custom specialty" />
+                <button type="button" id="addCustomSpecialtyBtn" class="btn">Add</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="form-actions mt-20">
+            <button type="button" id="teacherAuthSubmitBtn" class="btn btn-primary">Save Profile</button>
+            <button type="button" id="teacherSignOutBtn" class="btn">Sign Out</button>
+            <button type="button" id="useDefaultTeacherPageBtn" class="btn">Use Default Page</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Right Rail -->
+    <aside class="right-rail" aria-label="Featured educators">
+      <div class="rail-card">
+        <h3 class="sub-section-title">Online Educators</h3>
+        <div id="mb-online-avatars" class="avatar-cluster"></div>
+      </div>
+
+      <div class="rail-card">
+        <h3 class="sub-section-title">Suggested Mentors</h3>
+        <div id="mb-suggested-list" class="rail-stack"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="./app.js" defer></script>
 </body>
 </html>
