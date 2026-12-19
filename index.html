@@ -163,7 +163,6 @@
     .plain-wrap { padding: 24px 32px 72px; max-width: 980px; }
     .cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; max-width: 720px; }
     .stack { display: grid; gap: 12px; max-width: 640px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
     .card { border: 1px solid var(--line); border-left: 4px solid var(--blue); padding: 14px; background: #f7f9fb; }
     .card.public-card { border-left-color: var(--green); }
     .muted { color: var(--muted); font-size: 0.86rem; margin: 4px 0 0; }
@@ -171,6 +170,169 @@
     .kid-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
     .dob-row { display: grid; grid-template-columns: 1fr 0.85fr 1.1fr; gap: 8px; }
     .review-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); background: #f7f9fb; margin-bottom: 8px; font-size: 0.86rem; }
+
+    /* TikTok Explore vertical card-grid layout */
+    .explore-shell {
+      display: grid;
+      grid-template-columns: 215px minmax(0, 1fr);
+      min-height: calc(100vh - 102px);
+    }
+    .explore-side {
+      background: #f7f9fb;
+      border-right: 1px solid var(--line);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .explore-side-top { display: grid; gap: 4px; }
+    .explore-search {
+      border-radius: 999px;
+      background: #eef2f6;
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+    .explore-nav-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .explore-nav-btn:hover { background: #e9eff5; }
+    .explore-nav-btn.active { background: #dff0fc; color: #0b3c61; font-weight: 800; }
+    .explore-side-foot { display: grid; gap: 6px; font-size: 0.76rem; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--line); }
+
+    .explore-main {
+      padding: 16px 22px 72px;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+    .explore-cats-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .explore-cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .explore-cats::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      border: 1px solid var(--line);
+      background: #f1f5f9;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 16px 12px;
+    }
+    .explore-card {
+      display: grid;
+      gap: 6px;
+      align-content: start;
+    }
+    .explore-poster {
+      position: relative;
+      aspect-ratio: 3 / 4.2;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(165deg, #223242 0%, var(--ink) 72%, #090e13 100%);
+      border: 1px solid var(--line);
+      color: #fff;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+    .explore-poster:hover { border-color: var(--blue); }
+    .poster-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .poster-overlay {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .explore-caption {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .explore-creator-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .explore-handle {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 0;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .explore-handle:hover { color: var(--ink); text-decoration: underline; }
+
+    .preview-drawer {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      background: #f7f9fb;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+    .preview-canvas {
+      width: 100%;
+      aspect-ratio: 420 / 540;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      display: block;
+    }
 
     /* TikTok-style Clips stage */
     .clips-shell { display: grid; justify-items: center; gap: 12px; }
@@ -310,7 +472,7 @@
       .hub-right { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); }
     }
     @media (max-width: 860px) {
-      .workspace, .hub { grid-template-columns: 1fr; }
+      .workspace, .hub, .explore-shell, .preview-drawer { grid-template-columns: 1fr; }
       .rail-list { max-height: 170px; }
       .form-row { grid-template-columns: 1fr; gap: 6px; }
       .subgrid-4, .subgrid-3, .subgrid-2, .dob-row, .rate-wrap { grid-template-columns: 1fr; }
@@ -326,7 +488,7 @@
   <div class="shell">
     <div class="main">
       <header class="portal-banner">
-        <div class="portal-title">MentorBridge — Employment Application</div>
+        <div class="portal-title">MentorBridge — Explore &amp; Employment Application</div>
         <div class="portal-user">
           <span id="bannerUser">Guest Mode</span>
           <span>·</span>
@@ -337,17 +499,72 @@
       </header>
 
       <nav class="tabstrip" aria-label="Portal tabs">
+        <button type="button" class="tab-btn active" data-go="browse" id="tabBrowseBtn">Browse</button>
+        <button type="button" class="tab-btn" data-go="videos">Clips (60s)</button>
         <button type="button" class="tab-btn" data-go="welcome">Home</button>
-        <button type="button" class="tab-btn" data-go="videos">Clips</button>
-        <button type="button" class="tab-btn" data-go="browse">Browse</button>
-        <button type="button" class="tab-btn active" data-go="educator-setup" id="tabAppBtn">Employment Application</button>
+        <button type="button" class="tab-btn" data-go="educator-setup" id="tabAppBtn">Employment Application</button>
         <button type="button" class="tab-btn" data-go="account" id="tabAcctBtn">Account</button>
       </nav>
+
+      <!-- BROWSE (TikTok Explore card-grid landing view) -->
+      <section id="page-browse" class="explore-shell">
+        <aside class="explore-side" aria-label="Explore sidebar">
+          <div class="explore-side-top">
+            <input id="searchInput" class="explore-search" type="text" placeholder="Search clips or mentors..." />
+            <button type="button" class="explore-nav-btn active" data-explore-cat="All"><span>Explore</span><span>★</span></button>
+            <button type="button" class="explore-nav-btn" data-go="videos"><span>60s Clips Reel</span><span>▶</span></button>
+            <button type="button" class="explore-nav-btn" data-go="educator-setup"><span>Upload / Apply</span><span>＋</span></button>
+            <button type="button" class="explore-nav-btn" data-go="account"><span>Profile</span><span>◉</span></button>
+            <button type="button" class="explore-nav-btn" data-explore-cat="English / Language Arts"><span>ELA</span><span>✎</span></button>
+            <button type="button" class="explore-nav-btn" data-explore-cat="Mathematics"><span>Math</span><span>∑</span></button>
+            <button type="button" class="explore-nav-btn" data-explore-cat="Science"><span>Science</span><span>⚗</span></button>
+            <button type="button" class="explore-nav-btn" data-explore-cat="Social Studies"><span>History</span><span>⚑</span></button>
+          </div>
+          <div class="explore-side-foot">
+            <span>Public educational clips</span>
+            <span>60s max demo clock</span>
+          </div>
+        </aside>
+
+        <div class="explore-main">
+          <div class="explore-cats-wrap">
+            <div class="explore-cats" id="exploreCatStrip">
+              <button type="button" class="cat-pill active" data-explore-cat="All">All</button>
+              <button type="button" class="cat-pill" data-explore-cat="English / Language Arts">Education / ELA</button>
+              <button type="button" class="cat-pill" data-explore-cat="Mathematics">Mathematics</button>
+              <button type="button" class="cat-pill" data-explore-cat="Science">Science</button>
+              <button type="button" class="cat-pill" data-explore-cat="Social Studies">Social Studies</button>
+              <button type="button" class="cat-pill" data-explore-cat="Mentors">Mentors</button>
+            </div>
+            <button type="button" class="btn btn-sm" id="scrollCatsBtn" aria-label="Scroll categories">&gt;</button>
+          </div>
+
+          <section id="explorePreviewDrawer" class="preview-drawer" hidden>
+            <canvas id="explorePreviewCanvas" class="preview-canvas" aria-hidden="true"></canvas>
+            <div style="display:grid; gap:8px;">
+              <div class="feed-head">
+                <strong id="previewTitle">60s Demo Clip</strong>
+                <span class="badge ok" id="previewClock">0:00 / 1:00</span>
+              </div>
+              <div class="muted" id="previewMeta"></div>
+              <p id="previewDesc" style="margin:0; font-size:0.9rem;"></p>
+              <div class="dock-group">
+                <button type="button" class="btn btn-sm btn-primary" id="previewOpenReelBtn">Open in Clips Reel</button>
+                <button type="button" class="btn btn-sm" id="previewCloseBtn">Close</button>
+              </div>
+            </div>
+          </section>
+
+          <div id="browseList" class="explore-grid"></div>
+          <div id="publicProfileView" class="card public-card" hidden></div>
+          <div id="browseMsg" class="ok-box" hidden></div>
+        </div>
+      </section>
 
       <!-- HOME -->
       <section id="page-welcome" class="plain-wrap" hidden>
         <h1 style="margin:0 0 8px;">Teachers, mentors, and families in one place.</h1>
-        <p class="muted" style="font-size:1rem; margin-bottom:20px;">Watch 60-second clips as a guest, sign in, set up a parent account, or start a 21-step educator application.</p>
+        <p class="muted" style="font-size:1rem; margin-bottom:20px;">Browse educators, watch 60-second clips as a guest, sign in, or start a 21-step educator application.</p>
         <div class="cta-row">
           <button type="button" class="btn btn-primary" id="guestContinueBtn">Continue as Guest</button>
           <button type="button" class="btn" data-go="login">Sign In</button>
@@ -476,7 +693,7 @@
       </section>
 
       <!-- 21-STEP EMPLOYMENT APPLICATION -->
-      <section id="page-educator-setup" class="workspace">
+      <section id="page-educator-setup" class="workspace" hidden>
         <aside class="rail" aria-label="Navigation">
           <div class="rail-head">Navigation:</div>
           <div class="rail-list" id="railList"></div>
@@ -501,15 +718,6 @@
             </div>
           </footer>
         </div>
-      </section>
-
-      <!-- BROWSE -->
-      <section id="page-browse" class="plain-wrap" hidden>
-        <h1 style="margin:0 0 8px;">Browse educators &amp; public pages</h1>
-        <input id="searchInput" type="text" placeholder="Search name, subject, or rate..." style="max-width:440px;" />
-        <div id="browseList" class="cards"></div>
-        <div id="publicProfileView" class="card public-card" style="margin-top:16px;" hidden></div>
-        <div id="browseMsg" class="ok-box" style="margin-top:14px;" hidden></div>
       </section>
 
       <!-- ACCOUNT -->
@@ -654,7 +862,7 @@
   <script>
     (() => {
       "use strict";
-      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v12";
+      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v15";
       const PENDING_KEY = "mentorbridge_pending_booking_v1";
       const MAX_CLIP_SECONDS = 60;
 
@@ -675,9 +883,9 @@
       const MONTHS = ["01","02","03","04","05","06","07","08","09","10","11","12"];
       const GRADES = ["Pre-K / K","1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th","11th","12th"];
       const PEOPLE = [
-        { name: "Ms. Elena Vance, M.Ed.", role: "Teacher", detail: "English / Language Arts • Elementary • $45/hourly", mission: "Helping young writers build confidence through short daily drafts." },
-        { name: "Maya Lin", role: "Mentor", detail: "Study Routines • High School • Online • $140/weekly", mission: "Practical planners, exam calm, and active recall habits." },
-        { name: "Jordan Morales", role: "Mentor", detail: "Mathematics • Middle • $40/hourly", mission: "Visualizing algebra and word problems step by step." }
+        { name: "Ms. Elena Vance, M.Ed.", role: "Teacher", subject: "English / Language Arts", detail: "English / Language Arts • Elementary • $45/hourly", mission: "Helping young writers build confidence through short daily drafts." },
+        { name: "Maya Lin", role: "Mentor", subject: "Social Studies", detail: "Study Routines • High School • Online • $140/weekly", mission: "Practical planners, exam calm, and active recall habits." },
+        { name: "Jordan Morales", role: "Mentor", subject: "Mathematics", detail: "Mathematics • Middle • $40/hourly", mission: "Visualizing algebra and word problems step by step." }
       ];
 
       let store = {
@@ -715,6 +923,10 @@
       let pendingProvider = "";
       try { pendingProvider = localStorage.getItem(PENDING_KEY) || ""; } catch {}
       let activeCommentClipId = null;
+      let activeExploreCat = "All";
+      let previewClipId = null;
+      let previewTimer = null;
+      let previewElapsed = 0;
       let reelTimer = null;
       let reelElapsed = 0;
       let reelPlaying = true;
@@ -735,8 +947,11 @@
       function stopReelClock() {
         if (reelTimer) { clearInterval(reelTimer); reelTimer = null; }
       }
+      function stopPreviewClock() {
+        if (previewTimer) { clearInterval(previewTimer); previewTimer = null; }
+      }
 
-      function drawCanvasClip(canvas, clip, sec) {
+      function drawCanvasClip(canvas, clip, sec, clockId = "reelClock", barId = "reelProgressBar") {
         if (!canvas) return;
         const ctx = canvas.getContext("2d");
         const w = canvas.width = 420;
@@ -746,7 +961,7 @@
         const slides = [
           clip.description,
           `Key takeaway: ${clip.tags?.[0] || "#edu"} in 60s`,
-          `Age group: ${clip.ageGroup} •${clip.subject}`,
+          `Age group: ${clip.ageGroup} • ${clip.subject}`,
           `Recap: Save or tap @${clip.handle} to view profile.`
         ];
 
@@ -769,7 +984,7 @@
         const words = slides[frame].split(" ");
         let line = "", y = 185;
         for (const word of words) {
-          const test = line ? `${line}${word}` : word;
+          const test = line ? `${line} ${word}` : word;
           if (ctx.measureText(test).width > w - 48) {
             ctx.fillText(line, 24, y);
             line = word;
@@ -778,9 +993,10 @@
         }
         if (line) ctx.fillText(line, 24, y);
 
-        const bar = document.getElementById("reelProgressBar");
-        const clock = document.getElementById("reelClock");
-        if (bar) bar.style.width = `${(clamped / MAX_CLIP_SECONDS) * 100}\%`; if (clock) clock.textContent = `0:${String(clamped).padStart(2, "0")} / 1:00`;
+        const bar = document.getElementById(barId);
+        const clock = document.getElementById(clockId);
+        if (bar) bar.style.width = `${(clamped / MAX_CLIP_SECONDS) * 100}%`;
+        if (clock) clock.textContent = `0:${String(clamped).padStart(2, "0")} / 1:00`;
       }
 
       function startReelClock(clip) {
@@ -791,6 +1007,24 @@
           reelElapsed += 1;
           if (reelElapsed >= MAX_CLIP_SECONDS) reelElapsed = 0;
           drawCanvasClip(document.getElementById("reelCanvas"), clip, reelElapsed);
+        }, 1000);
+      }
+
+      function openExplorePreview(clipId) {
+        const clip = (store.clips || []).find((c) => c.id === clipId);
+        if (!clip) return;
+        previewClipId = clip.id;
+        previewElapsed = 0;
+        const drawer = document.getElementById("explorePreviewDrawer");
+        drawer.hidden = false;
+        document.getElementById("previewTitle").textContent = `@${clip.handle} — ${clip.creator}`;
+        document.getElementById("previewMeta").textContent = `${clip.subject} • ${clip.ageGroup} • ${clip.likes} likes`;
+        document.getElementById("previewDesc").textContent = clip.description;
+        stopPreviewClock();
+        drawCanvasClip(document.getElementById("explorePreviewCanvas"), clip, previewElapsed, "previewClock", "");
+        previewTimer = setInterval(() => {
+          previewElapsed = (previewElapsed + 1) % MAX_CLIP_SECONDS;
+          drawCanvasClip(document.getElementById("explorePreviewCanvas"), clip, previewElapsed, "previewClock", "");
         }, 1000);
       }
 
@@ -862,4 +1096,609 @@
             <div class="form-row"><div class="row-label">Target Rate:</div><div class="subcell" style="max-width:420px;"><div class="rate-wrap"><span class="rate-prefix">$</span><input type="number" min="1" step="0.01" name="rateAmount" required value="${v("rateAmount")}" placeholder="45" /><select name="rateUnit" required><option value="hourly" ${sel("rateUnit","hourly")}>hourly</option><option value="weekly" ${sel("rateUnit","weekly")}>weekly</option><option value="monthly" ${sel("rateUnit","monthly")}>monthly</option></select></div><label>${req()} (Amount &amp; pay frequency)</label></div></div>`;
           }
           case 5:
-            return `<div class="form-row"><div class="row-label">Referral Source:</div><div class="subgrid-2"><div class="subcell"><select name="referralSource" required><option value="">Select</option><option ${sel("referralSource","Job Board")}>Job Board</option><option ${sel("referralSource","Educator Referral")}>Educator Referral</option><option ${sel("referralSource","Parent / Family Referral")}>Parent / Family Referral</option><option ${sel("referralSource","Search / Social
+            return `<div class="form-row"><div class="row-label">Referral Source:</div><div class="subgrid-2"><div class="subcell"><select name="referralSource" required><option value="">Select</option><option ${sel("referralSource","Job Board")}>Job Board</option><option ${sel("referralSource","Educator Referral")}>Educator Referral</option><option ${sel("referralSource","Parent / Family Referral")}>Parent / Family Referral</option><option ${sel("referralSource","Search / Social")}>Search / Social</option></select><label>${req()} (Source)</label></div><div class="subcell"><input name="referrerName" value="${v("referrerName")}" /><label>(Referrer name)</label></div></div></div>`;
+          case 6:
+            return `<div class="form-row"><div class="row-label">Experience:</div><div class="subgrid-2"><div class="subcell"><select name="yearsExp" required><option value="">Select years</option>${YEARS_EXP_OPTIONS.map((y)=>`<option ${sel("yearsExp",y)}>${y}</option>`).join("")}</select><label>${req()} (Years)</label></div><div class="subcell"><input name="recentRole" required value="${v("recentRole")}" /><label>${req()} (Most recent role)</label></div></div></div><div class="form-row"><div class="row-label">Summary:</div><div class="subcell"><textarea name="expSummary" rows="4" required>${v("expSummary")}</textarea><label>${req()} (Duties &amp; outcomes)</label></div></div>`;
+          case 7:
+            return `<div class="form-row"><div class="row-label">Education:</div><div class="subgrid-3"><div class="subcell"><select name="degree" required><option value="">Select degree</option>${DEGREE_OPTIONS.map((deg)=>`<option ${sel("degree",deg)}>${deg}</option>`).join("")}</select><label>${req()} (Degree)</label></div><div class="subcell"><input name="institution" required value="${v("institution")}" /><label>${req()} (Institution)</label></div><div class="subcell"><input name="gradYear" value="${v("gradYear")}" /><label>(Year)</label></div></div></div>`;
+          case 8:
+            return `<div class="form-row"><div class="row-label">Education (cont.):</div><div class="subcell"><textarea name="eduCont" rows="3">${v("eduCont")}</textarea><label>(Additional coursework or GPA notes)</label></div></div>`;
+          case 9:
+            return `<div class="form-row"><div class="row-label">Credentials / Docs:</div><div class="upload-box"><input type="file" id="credFilesInput" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" /><div id="credFilesList"></div><div class="muted">Upload multiple degrees, licenses, or certificates.</div></div></div><div class="form-row"><div class="row-label">Notes:</div><div class="subcell"><input name="certNotes" value="${v("certNotes")}" /><label>(Optional)</label></div></div>`;
+          case 10:
+            return `<div class="form-row"><div class="row-label">Extracurricular:</div><div class="subcell"><textarea name="extracurricular" rows="3">${v("extracurricular")}</textarea><label>(Clubs, coaching, youth leadership)</label></div></div>`;
+          case 11:
+            return `<div class="form-row"><div class="row-label">License:</div><div class="subgrid-2"><div class="subcell"><select name="licenseState"><option value="">State (optional)</option>${US_STATES.map((st)=>`<option ${sel("licenseState",st)}>${st}</option>`).join("")}</select><label>(State)</label></div><div class="subcell"><input name="licenseStatus" value="${v("licenseStatus")}" /><label>(Number / Status)</label></div></div></div>`;
+          case 12:
+            return `<div class="form-row"><div class="row-label">Mission Statement:</div><div class="subcell"><textarea name="missionStatement" rows="4" required>${v("missionStatement")}</textarea><label>${req()} (Mission statement)</label></div></div><label class="check-box"><input type="checkbox" name="stmtCert" required ${d.stmtCert ? "checked" : ""} /><span>I certify this mission statement is true and complete.${req()}</span></label>`;
+          case 13:
+            return `<div class="form-row"><div class="row-label">Languages:</div><div class="subgrid-2"><div class="subcell"><select name="language" required><option value="">Select language</option>${LANGUAGE_OPTIONS.map((l)=>`<option ${sel("language",l)}>${l}</option>`).join("")}</select><label>${req()} (Language)</label></div><div class="subcell"><input name="proficiency" value="${v("proficiency")}" placeholder="Fluent / Conversational" /><label>(Proficiency — optional)</label></div></div></div>`;
+          case 14:
+            return `<div class="form-row"><div class="row-label">Reference:</div><div class="subgrid-4"><div class="subcell"><input name="refName" required value="${v("refName")}" /><label>${req()} (Name)</label></div><div class="subcell"><input name="refRelation" required value="${v("refRelation")}" /><label>${req()} (Relationship)</label></div><div class="subcell"><input type="tel" name="refPhone" required value="${v("refPhone")}" /><label>${req()} (Phone)</label></div><div class="subcell"><input type="email" name="refEmail" required value="${v("refEmail")}" /><label>${req()} (Email)</label></div></div></div>`;
+          case 15:
+            return `<div class="form-row"><div class="row-label">Supplemental Link:</div><div class="subcell"><input type="url" name="supplementalUrl" value="${v("supplementalUrl")}" placeholder="https://..." /><label>(Portfolio or resume URL — optional)</label></div></div>
+              <div class="form-row"><div class="row-label">Supplemental Doc:</div><div class="upload-box"><input type="file" id="suppFileInput" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" /><div id="suppFileList"></div><div class="muted">Optional: upload a document instead of (or in addition to) a URL.</div></div></div>
+              <label class="check-box"><input type="checkbox" name="suppCert" required ${d.suppCert ? "checked" : ""} /><span>I certify supplemental materials are my own work.${req()}</span></label>`;
+          case 16:
+            return `<div class="form-row"><div class="row-label">Additional Info:</div><div class="subcell"><textarea name="additionalInfo" rows="3">${v("additionalInfo")}</textarea><label>(Optional)</label></div></div>`;
+          case 17:
+            return `<div class="form-row"><div class="row-label">ID / Driver's License:</div><div class="upload-box"><div class="subgrid-2"><div class="subcell"><input type="file" id="idFrontInput" accept=".pdf,.png,.jpg,.jpeg" /><label>${req()} (Front — 1 file)</label><div id="idFrontList" style="margin-top:6px;"></div></div><div class="subcell"><input type="file" id="idBackInput" accept=".pdf,.png,.jpg,.jpeg" /><label>${req()} (Back — 1 file)</label><div id="idBackList" style="margin-top:6px;"></div></div></div><div class="muted">Strictly 2 files max: front and back only.</div></div></div>`;
+          case 18:
+            return `<div class="form-row"><div class="row-label">Work Eligibility:</div><div class="subcell"><select name="legalAuth" required><option value="">Select</option><option ${sel("legalAuth","Authorized to work in the US")}>Authorized to work in the US</option><option ${sel("legalAuth","Independent contractor / verification pending")}>Independent contractor / verification pending</option></select><label>${req()} (Legal authorization)</label></div></div><label class="check-box"><input type="checkbox" name="legalConsent" required ${d.legalConsent ? "checked" : ""} /><span>I consent to required screening and reference checks.${req()}</span></label>`;
+          case 19:
+            return `<div class="form-row"><div class="row-label">EEO Form:</div><div class="subgrid-2"><div class="subcell"><select name="eeoGender"><option ${sel("eeoGender","Decline to self-identify")}>Decline to self-identify</option><option ${sel("eeoGender","Female")}>Female</option><option ${sel("eeoGender","Male")}>Male</option><option ${sel("eeoGender","Non-binary")}>Non-binary</option></select><label>(Gender — optional)</label></div><div class="subcell"><select name="eeoRace"><option ${sel("eeoRace","Decline to self-identify")}>Decline to self-identify</option><option ${sel("eeoRace","Black or African American")}>Black or African American</option><option ${sel("eeoRace","White")}>White</option><option ${sel("eeoRace","Hispanic or Latino")}>Hispanic or Latino</option><option ${sel("eeoRace","Asian")}>Asian</option><option ${sel("eeoRace","Two or more races")}>Two or more races</option></select><label>(Race / Ethnicity — optional)</label></div></div></div>`;
+          case 20: {
+            const rows = STEPS.slice(0, 20).map((label, i) => {
+              const sec = d[`step_${i}`] || {};
+              let preview = "";
+              if (i === 4 && sec.rateAmount) preview = [sec.ageGroup, sec.subjectCode === "Other" ? sec.otherSubject : sec.subjectCode, `$${sec.rateAmount} ${sec.rateUnit || "hourly"}`].filter(Boolean).join(" • ");
+              else if (i === 9) preview = (sec.files || []).length ? `${sec.files.length} file(s)` : "No files";
+              else if (i === 15) preview = [sec.supplementalUrl && `URL: ${sec.supplementalUrl}`, sec.file?.name && `Doc: ${sec.file.name}`].filter(Boolean).join(" • ") || "Optional (none provided)";
+              else if (i === 17) preview = [sec.front?.name && `Front: ${sec.front.name}`, sec.back?.name && `Back: ${sec.back.name}`].filter(Boolean).join(" • ") || "No ID files";
+              else preview = Object.values(sec).filter((x) => typeof x === "string" && x.trim()).join(" • ") || "Not entered";
+              return `<div class="review-row"><div><strong>${i + 1}. ${esc(label)}</strong><div class="muted">${esc(preview)}</div></div><button type="button" class="btn btn-sm" data-jump-step="${i}">Edit</button></div>`;
+            }).join("");
+            return `<div class="callout"><div class="callout-title">21. Confirmation &amp; End-of-Application Disclaimer</div><div class="muted">Review your sections below, then read and accept the disclaimer to submit.</div></div>
+              ${rows}
+              <div class="disclaimer-box" id="endDisclaimerBox">
+                <h3>Important Disclaimer — Official Account &amp; Background Check</h3>
+                <ul>
+                  <li>You <strong>will not be able to make an official account or public page</strong> until your background check comes back clear.</li>
+                  <li><strong>All accounts on MentorBridge are public for educational purposes.</strong></li>
+                  <li>If your background check clears, you will receive an email with a hyperlink saying: <strong>"You can now make your public account."</strong></li>
+                  <li>If you do not pass, you will receive an email saying that you <strong>did not pass and cannot move forward</strong>.</li>
+                </ul>
+              </div>
+              <label class="check-box"><input type="checkbox" name="finalConfirm" required ${d.finalConfirm ? "checked" : ""} /><span>I understand that I cannot create an official account or public page until my background check clears, all accounts are public for educational purposes, and I confirm all required sections are accurate.${req()}</span></label>`;
+          }
+          default: return "";
+        }
+      }
+
+      function bindWidgets(idx) {
+        if (idx === 4) {
+          const sel = document.getElementById("subjectCodeSelect"), row = document.getElementById("otherSubjectRow"), inp = document.getElementById("otherSubjectInput");
+          if (sel && row && inp) { const sync = () => { row.hidden = sel.value !== "Other"; inp.required = sel.value === "Other"; }; sync(); sel.addEventListener("change", sync); }
+        }
+        if (idx === 9) {
+          const cur = store.app.step_9 || { files: [], certNotes: "" };
+          renderFileList("credFilesList", cur.files || [], "step_9", "files");
+          const inp = document.getElementById("credFilesInput");
+          inp?.addEventListener("change", () => {
+            const next = [...(store.app.step_9?.files || []), ...[...inp.files].map((f) => ({ name: f.name, size: f.size }))];
+            store.app.step_9 = { ...(store.app.step_9 || {}), files: next }; saveStore(); renderFileList("credFilesList", next, "step_9", "files"); inp.value = "";
+          });
+        }
+        if (idx === 15) {
+          const cur = store.app.step_15 || { supplementalUrl: "", file: null, suppCert: false };
+          renderFileList("suppFileList", cur.file ? [cur.file] : [], "step_15", "file");
+          const inp = document.getElementById("suppFileInput");
+          inp?.addEventListener("change", () => {
+            const f = inp.files[0]; if (!f) return;
+            store.app.step_15 = { ...(store.app.step_15 || {}), file: { name: f.name, size: f.size } }; saveStore(); renderFileList("suppFileList", [store.app.step_15.file], "step_15", "file"); inp.value = "";
+          });
+        }
+        if (idx === 17) {
+          const cur = store.app.step_17 || { front: null, back: null };
+          renderFileList("idFrontList", cur.front ? [cur.front] : [], "step_17", "front");
+          renderFileList("idBackList", cur.back ? [cur.back] : [], "step_17", "back");
+          const fInp = document.getElementById("idFrontInput"), bInp = document.getElementById("idBackInput");
+          fInp?.addEventListener("change", () => { const f = fInp.files[0]; if (!f) return; store.app.step_17 = { ...(store.app.step_17 || {}), front: { name: f.name, size: f.size } }; saveStore(); renderFileList("idFrontList", [store.app.step_17.front], "step_17", "front"); fInp.value = ""; });
+          bInp?.addEventListener("change", () => { const f = bInp.files[0]; if (!f) return; store.app.step_17 = { ...(store.app.step_17 || {}), back: { name: f.name, size: f.size } }; saveStore(); renderFileList("idBackList", [store.app.step_17.back], "step_17", "back"); bInp.value = ""; });
+        }
+      }
+
+      function collectStep(idx) {
+        const form = document.getElementById("stepForm");
+        if (idx === 20) return { finalConfirm: !!form.querySelector('[name="finalConfirm"]')?.checked };
+        if (idx === 9) return { files: [...(store.app.step_9?.files || [])], certNotes: String(new FormData(form).get("certNotes") || "").trim() };
+        if (idx === 15) return { supplementalUrl: String(new FormData(form).get("supplementalUrl") || "").trim(), file: store.app.step_15?.file || null, suppCert: !!form.querySelector('[name="suppCert"]')?.checked };
+        if (idx === 17) return { front: store.app.step_17?.front || null, back: store.app.step_17?.back || null };
+        const obj = {};
+        new FormData(form).forEach((val, k) => { obj[k] = String(val).trim(); });
+        form.querySelectorAll('input[type="checkbox"]').forEach((cb) => { obj[cb.name] = cb.checked; });
+        return obj;
+      }
+
+      function isComplete(idx, d) {
+        if (!REQUIRED_STEPS.has(idx)) return true;
+        if (!d) return false;
+        if (idx === 4) return Boolean(d.ageGroup && d.subjectCode && d.rateAmount && d.rateUnit && (d.subjectCode !== "Other" || d.otherSubject));
+        if (idx === 9) return Array.isArray(d.files) && d.files.length > 0;
+        if (idx === 12) return !!(d.missionStatement && d.stmtCert);
+        if (idx === 15) return !!d.suppCert;
+        if (idx === 17) return Boolean(d.front && d.back);
+        if (idx === 18) return !!(d.legalAuth && d.legalConsent);
+        if (idx === 20) return !!d.finalConfirm;
+        const keys = { 0:["firstName","lastName","email","phone"],1:["empStatus"],2:["street","city","state","timeZone","zip"],3:["vacancyType","format"],5:["referralSource"],6:["yearsExp","recentRole","expSummary"],7:["degree","institution"],13:["language"],14:["refName","refRelation","refPhone","refEmail"] }[idx] || [];
+        return keys.every((k) => Boolean(d[k]));
+      }
+
+      function renderRail() {
+        document.getElementById("railList").innerHTML = STEPS.map((label, i) => {
+          const cls = ["rail-item"];
+          if (i === store.currentStep) cls.push("active");
+          else if (store.completedSteps.includes(i)) cls.push("done");
+          else if (REQUIRED_STEPS.has(i) && store.app[`step_${i}`]) cls.push("warn");
+          return `<button type="button" class="${cls.join(" ")}" data-jump-step="${i}"><span>${i + 1}.</span><span>${esc(label)}${REQUIRED_STEPS.has(i) ? "*" : ""}</span></button>`;
+        }).join("");
+      }
+
+      function renderWizard() {
+        const idx = store.currentStep;
+        renderRail();
+        document.getElementById("stepBody").innerHTML = stepHtml(idx, idx === 20 ? store.app : (store.app[`step_${idx}`] || {}));
+        bindWidgets(idx);
+        document.getElementById("prevPageBtn").disabled = idx === 0;
+        document.getElementById("nextPageBtn").textContent = idx === STEPS.length - 1 ? "Submit" : "Next Page >";
+      }
+
+      function renderComments(clip) {
+        const drawer = document.getElementById("commentDrawer");
+        if (!clip || activeCommentClipId !== clip.id) { drawer.hidden = true; return; }
+        drawer.hidden = false;
+        document.getElementById("commentDrawerTitle").textContent = `Comments • @${clip.handle}`;
+        const list = store.comments[clip.id] || [];
+        document.getElementById("commentList").innerHTML = list.length
+          ? list.map((m) => `<div class="comment-item"><strong>@${esc(m.author)}</strong>: ${esc(m.text)}</div>`).join("")
+          : `<div class="muted">No comments yet.</div>`;
+      }
+
+      function renderVideos() {
+        document.querySelectorAll("#reelFeedTabs .reel-tab").forEach((b) => b.classList.toggle("active", b.dataset.feed === store.reelMode));
+        document.getElementById("reelSubjectSelect").value = store.activeSubjectFilter;
+
+        const list = getFilteredClips();
+        const container = document.getElementById("reelContainer");
+        const counter = document.getElementById("reelCounter");
+        const prevBtn = document.getElementById("prevReelBtn");
+        const nextBtn = document.getElementById("nextReelBtn");
+
+        stopReelClock();
+        if (!list.length) {
+          container.innerHTML = `<div class="card" style="width:min(460px,100%);"><strong>No clips here yet</strong><div class="muted">Switch back to FYP or clear the subject filter.</div></div>`;
+          document.getElementById("commentDrawer").hidden = true;
+          counter.textContent = "0 / 0";
+          prevBtn.disabled = true; nextBtn.disabled = true;
+          return;
+        }
+
+        const idx = Math.max(0, Math.min(store.reelIndex, list.length - 1));
+        store.reelIndex = idx;
+        const c = list[idx];
+        const liked = store.likedIds.includes(c.id);
+        const saved = store.savedIds.includes(c.id);
+        const reposted = store.repostedIds.includes(c.id);
+        const followed = store.followedCreators.includes(c.handle);
+        const commentCount = (store.comments[c.id] || []).length;
+
+        container.innerHTML = `
+          <div class="reel-stage-wrap">
+            <article class="reel-frame">
+              <canvas id="reelCanvas" class="reel-canvas" aria-hidden="true"></canvas>
+              <div class="reel-top-meta">
+                <span class="badge">${esc(c.subject)} • ${esc(c.ageGroup)}</span>
+                <div class="dock-group">
+                  <span class="badge ok" id="reelClock">0:00 / 1:00</span>
+                  <button type="button" class="reel-play-btn" id="toggleReelPlayBtn">${reelPlaying ? "Pause" : "Play"}</button>
+                </div>
+              </div>
+              <div class="reel-bottom">
+                <span class="reel-username" data-open-creator="${esc(c.creator)}">@${esc(c.handle)}</span>
+                <div class="reel-desc">${esc(c.description)}</div>
+                <div class="reel-tags">${(c.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+                <div class="reel-progress"><i id="reelProgressBar"></i></div>
+              </div>
+            </article>
+            <div class="reel-rail">
+              <div class="avatar-follow-wrap">
+                <button type="button" class="reel-avatar" data-open-creator="${esc(c.creator)}" title="${esc(c.creator)}">${esc(c.initials || "MB")}</button>
+                <button type="button" class="follow-plus ${followed ? "following" : ""}" data-follow-handle="${esc(c.handle)}" aria-label="Follow">${followed ? "✓" : "+"}</button>
+              </div>
+              <button type="button" class="rail-icon-btn ${liked ? "active" : ""}" data-like-clip="${esc(c.id)}">
+                <span class="rail-circle"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+                <span>${c.likes + (liked ? 1 : 0)}</span>
+              </button>
+              <button type="button" class="rail-icon-btn ${activeCommentClipId === c.id ? "active" : ""}" data-toggle-comments="${esc(c.id)}">
+                <span class="rail-circle"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2z"/></svg></span>
+                <span>${commentCount}</span>
+              </button>
+              <button type="button" class="rail-icon-btn ${saved ? "active" : ""}" data-save-clip="${esc(c.id)}">
+                <span class="rail-circle"><svg viewBox="0 0 24 24"><path d="M17 3H7a2 2 0 00-2 2v16l7-3 7 3V5a2 2 0 00-2-2z"/></svg></span>
+                <span>${saved ? "Saved" : "Save"}</span>
+              </button>
+              <button type="button" class="rail-icon-btn ${reposted ? "active" : ""}" data-share-clip="${esc(c.id)}">
+                <span class="rail-circle"><svg viewBox="0 0 24 24"><path d="M14 9V5l8 7-8 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11.1z"/></svg></span>
+                <span>${c.shares + (reposted ? 1 : 0)}</span>
+              </button>
+            </div>
+          </div>
+        `;
+        startReelClock(c);
+        renderComments(c);
+        counter.textContent = `${idx + 1} / ${list.length}`;
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === list.length - 1;
+      }
+
+      function getPublicEducatorEntry() {
+        if (!hasPublishedPublicEducator()) return null;
+        const s0 = store.app.step_0 || {}, s4 = store.app.step_4 || {}, s12 = store.app.step_12 || {};
+        const name = [s0.firstName, s0.lastName].filter(Boolean).join(" ") || store.acct.name;
+        const subj = s4.subjectCode === "Other" ? s4.otherSubject : s4.subjectCode;
+        return {
+          name,
+          role: "Public Educator",
+          subject: subj || "Education",
+          isUserPublic: true,
+          detail: [subj || "Education", s4.ageGroup || "All Ages", s4.rateAmount ? `$${s4.rateAmount} ${s4.rateUnit || "hourly"}` : "Rate TBD"].join(" • "),
+          mission: s12.missionStatement || "Public educational profile."
+        };
+      }
+
+      function renderBrowse() {
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        document.querySelectorAll("[data-explore-cat]").forEach((el) => el.classList.toggle("active", el.dataset.exploreCat === activeExploreCat));
+
+        const clips = (store.clips || []).filter((c) => {
+          const catOk = activeExploreCat === "All" || activeExploreCat === "Mentors" || c.subject === activeExploreCat;
+          const qOk = !q || `${c.handle} ${c.creator} ${c.subject} ${c.description}`.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        const mine = getPublicEducatorEntry();
+        const people = (mine ? [mine, ...PEOPLE] : PEOPLE).filter((p) => {
+          const catOk = activeExploreCat === "All" || activeExploreCat === "Mentors" || p.subject === activeExploreCat;
+          const qOk = !q || `${p.name} ${p.role} ${p.detail}`.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+        window.__browseRows = people;
+
+        const clipCards = activeExploreCat === "Mentors" ? "" : clips.map((c) => `
+          <article class="explore-card">
+            <button type="button" class="explore-poster" data-preview-clip="${esc(c.id)}">
+              <div class="poster-top">
+                <span class="badge">${esc(c.ageGroup)}</span>
+                <span class="badge ok">60s</span>
+              </div>
+              <div class="poster-overlay">
+                <span>♥ ${c.likes}</span>
+                <span>${esc(c.subject.split(" ")[0])}</span>
+              </div>
+            </button>
+            <div class="explore-caption">${esc(c.description)}</div>
+            <div class="explore-creator-row">
+              <button type="button" class="explore-handle" data-open-creator="${esc(c.creator)}">@${esc(c.handle)}</button>
+              <button type="button" class="btn btn-sm" data-book="${esc(c.creator)}">Book</button>
+            </div>
+          </article>
+        `).join("");
+
+        const personCards = people.map((p, i) => `
+          <article class="explore-card">
+            <button type="button" class="explore-poster" data-open-public="${i}">
+              <div class="poster-top">
+                <span class="badge">${p.isUserPublic ? "Public" : esc(p.role)}</span>
+                <span class="badge ok">Profile</span>
+              </div>
+              <div class="poster-overlay">
+                <span>${esc(p.name.split(",")[0])}</span>
+                <span>View</span>
+              </div>
+            </button>
+            <div class="explore-caption">${esc(p.detail)}</div>
+            <div class="explore-creator-row">
+              <button type="button" class="explore-handle" data-open-public="${i}">${esc(p.name)}</button>
+              <button type="button" class="btn btn-sm" data-book="${esc(p.name)}">Book</button>
+            </div>
+          </article>
+        `).join("");
+
+        document.getElementById("browseList").innerHTML = (clipCards + personCards) || `<div class="card"><strong>No matches</strong><div class="muted">Try another subject or clear search.</div></div>`;
+      }
+
+      function renderFeed() {
+        document.getElementById("hubFeedList").innerHTML = (store.posts || []).map((p) => `
+          <article class="feed-post">
+            <div class="feed-head"><strong>${esc(p.author)}</strong><span class="badge">Educational Post</span></div>
+            <div style="font-size:0.9rem;">${esc(p.text)}</div>
+          </article>
+        `).join("");
+      }
+
+      function syncAcct() {
+        const acct = store.acct, s0 = store.app.step_0 || {};
+        const label = acct?.name || [s0.lastName, s0.firstName].filter(Boolean).join(", ") || "Guest Mode";
+        document.getElementById("bannerUser").textContent = label;
+        document.getElementById("bannerLoginBtn").hidden = !!acct;
+        document.getElementById("bannerActionBtn").textContent = acct ? "Account" : "Join";
+
+        const isGuest = !acct;
+        const isParent = acct?.role === "Parent / Guardian";
+        document.getElementById("guestAccountView").hidden = !isGuest;
+        document.getElementById("parentAccountView").hidden = !isParent;
+        document.getElementById("educatorHubView").hidden = isGuest || isParent;
+
+        if (isParent) {
+          document.getElementById("parentAcctName").textContent = acct.name;
+          document.getElementById("parentAcctMeta").textContent = `${acct.role} • ${acct.email}`;
+          document.getElementById("parentAcctDetails").innerHTML = `
+            <div class="muted">Kids: ${(acct.kids || []).map((k) => `${k.name} (${k.grade})`).join(", ") || "None"}</div>
+            <div class="muted">Support: ${acct.supportType} • Format: ${acct.meetingFormat} • Budget: ${acct.budget}</div>
+            <div class="muted">Address: ${acct.homeAddress}</div>
+          `;
+          return;
+        }
+        if (isGuest) return;
+
+        const canPublish = hasPublishedPublicEducator();
+        const statusText = canPublish ? "Public Account Active (Educational)" : store.screeningStatus === "cleared" ? "Cleared — Ready for Public Account" : store.screeningStatus === "failed" ? "Did Not Pass — Cannot Move Forward" : store.submitted ? "Background Check Pending" : "Draft";
+        document.getElementById("hubMeName").textContent = label;
+        document.getElementById("hubMeStatus").textContent = statusText;
+
+        const notice = document.getElementById("screeningNotice"), emailBox = document.getElementById("emailSimBox"), pubBtn = document.getElementById("createPublicAcctBtn"), pubPost = document.getElementById("publishPostBtn");
+        if (store.submitted) {
+          notice.hidden = false; emailBox.hidden = false;
+          notice.innerHTML = `<strong>Public Account Policy:</strong> All accounts on MentorBridge are public for educational purposes. Official public account/page creation is locked until your background check clears.`;
+          if (store.screeningStatus === "cleared") {
+            emailBox.innerHTML = `<strong>Email Received:</strong> <a href="#make-public-account" id="emailPublicLink">You can now make your public account</a>`;
+            pubBtn.disabled = store.publicAccountCreated;
+            pubBtn.textContent = store.publicAccountCreated ? "Public Account Created" : "Create Public Account";
+          } else if (store.screeningStatus === "failed") {
+            emailBox.innerHTML = `<strong>Email Received:</strong> Your background check did not pass and you cannot move forward with an account or public page on MentorBridge.`;
+            pubBtn.disabled = true; pubBtn.textContent = "Public Account Blocked";
+          } else {
+            emailBox.innerHTML = `<strong>Screening Status:</strong> Background check in progress. No official account or public page can be created yet.`;
+            pubBtn.disabled = true; pubBtn.textContent = "Create Public Account (Locked)";
+          }
+        } else {
+          notice.hidden = true; emailBox.hidden = true; pubBtn.disabled = true; pubBtn.textContent = "Create Public Account";
+        }
+        pubPost.disabled = !canPublish;
+        pubPost.textContent = canPublish ? "Publish Post & Clip" : "Publish Post & Clip (Locked)";
+        document.getElementById("openMyPublicPageBtn").disabled = !canPublish;
+
+        const s4 = store.app.step_4 || {}, s12 = store.app.step_12 || {}, s13 = store.app.step_13 || {};
+        const subj = s4.subjectCode === "Other" ? s4.otherSubject : s4.subjectCode;
+        document.getElementById("pubProfileName").textContent = label;
+        document.getElementById("pubProfileMeta").textContent = [subj, s4.ageGroup, s4.rateAmount && `$${s4.rateAmount} ${s4.rateUnit || "hourly"}`, s13.language].filter(Boolean).join(" • ") || "Complete your application to populate your public profile.";
+        document.getElementById("pubProfileMission").textContent = s12.missionStatement || "No mission statement saved yet.";
+        document.getElementById("hubDocsSummary").textContent = `Credentials: ${(store.app.step_9?.files || []).length} file(s) • Supplemental URL: ${store.app.step_15?.supplementalUrl || "None"} • ID: ${[store.app.step_17?.front && "Front", store.app.step_17?.back && "Back"].filter(Boolean).join(" + ") || "None"}`;
+        document.getElementById("hubAppSummary").textContent = `Completed required steps: ${[...REQUIRED_STEPS].filter((i) => i < 20 && store.completedSteps.includes(i)).length} / 15`;
+        document.getElementById("acctDetails").innerHTML = `Role: ${selectedRole}<br>Status: ${statusText}<br>Rate: ${s4.rateAmount ? `$${s4.rateAmount} ${s4.rateUnit || "hourly"}` : "Not set"}`;
+        renderFeed();
+      }
+
+      function go(page) {
+        stopReelClock();
+        stopPreviewClock();
+        ["welcome","login","videos","signup","parent-setup","educator-setup","browse","account"].forEach((id) => { document.getElementById(`page-${id}`).hidden = id !== page; });
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.go === page));
+        if (page === "educator-setup") { setMsg("stepError", ""); renderWizard(); }
+        if (page === "videos") renderVideos();
+        if (page === "browse") { document.getElementById("publicProfileView").hidden = true; renderBrowse(); }
+        if (page === "account") syncAcct();
+      }
+
+      function enterGuest() { store.acct = null; store.guestMode = true; saveStore(); syncAcct(); go("browse"); }
+
+      function saveDraft(advance = false) {
+        const idx = store.currentStep, data = collectStep(idx);
+        if (advance && !isComplete(idx, data)) { setMsg("stepError", `Please fill all required (*) fields in "${STEPS[idx]}".`); setMsg("stepSavedNote", ""); return false; }
+        setMsg("stepError", ""); store.app[`step_${idx}`] = data;
+        if (isComplete(idx, data) && !store.completedSteps.includes(idx)) store.completedSteps.push(idx);
+        const s0 = store.app.step_0 || {}, full = [s0.firstName, s0.lastName].filter(Boolean).join(" ");
+        if (full || s0.email) { store.acct = { role: selectedRole, name: full || selectedRole, email: s0.email || "applicant@mentorbridge.local" }; store.guestMode = false; }
+        if (advance && idx < STEPS.length - 1) store.currentStep += 1;
+        saveStore(); syncAcct(); renderWizard(); setMsg("stepSavedNote", `Saved "${STEPS[idx]}" as draft.`); return true;
+      }
+
+      function submitApp() {
+        if (store.currentStep !== 20) { store.currentStep = 20; renderWizard(); setMsg("stepError", "Please review the end-of-application disclaimer on Step 21 (Confirmation) and check the box before submitting."); document.getElementById("endDisclaimerBox")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+        const missing = [...REQUIRED_STEPS].filter((i) => i < 20 && !store.completedSteps.includes(i));
+        if (missing.length) { setMsg("stepError", `Complete required steps first: ${missing.map((i) => `${i + 1} (${STEPS[i]})`).join(", ")}.`); return; }
+        const conf = collectStep(20);
+        if (!conf.finalConfirm) { setMsg("stepError", "Acknowledge the background check & public account disclaimer before submitting."); return; }
+        store.app.step_20 = conf; if (!store.completedSteps.includes(20)) store.completedSteps.push(20);
+        store.submitted = true; store.screeningStatus = "pending"; store.publicAccountCreated = false; store.guestMode = false;
+        const s0 = store.app.step_0 || {};
+        store.acct = { role: selectedRole, name: [s0.firstName, s0.lastName].filter(Boolean).join(" ") || selectedRole, email: s0.email || "applicant@mentorbridge.local" };
+        saveStore(); syncAcct(); go("account");
+      }
+
+      document.getElementById("guestContinueBtn").addEventListener("click", enterGuest);
+      document.getElementById("loginGuestBtn").addEventListener("click", enterGuest);
+      document.getElementById("signupGuestBtn").addEventListener("click", enterGuest);
+      document.getElementById("bannerLoginBtn").addEventListener("click", () => go("login"));
+
+      document.getElementById("scrollCatsBtn").addEventListener("click", () => {
+        document.getElementById("exploreCatStrip").scrollBy({ left: 160, behavior: "smooth" });
+      });
+      document.getElementById("previewCloseBtn").addEventListener("click", () => {
+        stopPreviewClock();
+        document.getElementById("explorePreviewDrawer").hidden = true;
+      });
+      document.getElementById("previewOpenReelBtn").addEventListener("click", () => {
+        const idx = (store.clips || []).findIndex((c) => c.id === previewClipId);
+        if (idx >= 0) { store.reelMode = "fyp"; store.activeSubjectFilter = "All"; store.reelIndex = idx; reelElapsed = 0; }
+        go("videos");
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        const role = document.getElementById("loginRole").value;
+        selectedRole = role;
+        const s0 = store.app.step_0 || {};
+        const name = (store.acct?.email === email && store.acct?.name) || [s0.firstName, s0.lastName].filter(Boolean).join(" ") || email.split("@")[0];
+        store.acct = { role, name, email }; store.guestMode = false;
+        saveStore(); syncAcct(); go("account");
+      });
+
+      document.querySelectorAll("#reelFeedTabs .reel-tab").forEach((btn) => {
+        btn.addEventListener("click", () => { store.reelMode = btn.dataset.feed; store.reelIndex = 0; reelElapsed = 0; activeCommentClipId = null; saveStore(); renderVideos(); });
+      });
+      document.getElementById("reelSubjectSelect").addEventListener("change", (e) => {
+        store.activeSubjectFilter = e.target.value; store.reelIndex = 0; reelElapsed = 0; activeCommentClipId = null; saveStore(); renderVideos(); });
+      document.getElementById("prevReelBtn").addEventListener("click", () => { store.reelIndex = Math.max(0, store.reelIndex - 1); reelElapsed = 0; activeCommentClipId = null; saveStore(); renderVideos(); });
+      document.getElementById("nextReelBtn").addEventListener("click", () => { const max = Math.max(0, getFilteredClips().length - 1); store.reelIndex = Math.min(max, store.reelIndex + 1); reelElapsed = 0; activeCommentClipId = null; saveStore(); renderVideos(); });
+      document.getElementById("closeCommentsBtn").addEventListener("click", () => { activeCommentClipId = null; document.getElementById("commentDrawer").hidden = true; renderVideos(); });
+      document.getElementById("commentForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!activeCommentClipId) return;
+        const inp = document.getElementById("commentInput");
+        const text = inp.value.trim();
+        if (!text) return;
+        const author = store.acct?.name || "guest";
+        store.comments[activeCommentClipId] = [...(store.comments[activeCommentClipId] || []), { author, text }];
+        inp.value = "";
+        saveStore(); renderVideos();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (document.getElementById("page-videos").hidden) return;
+        if (["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)) return;
+        if (e.key === "ArrowDown") { const max = Math.max(0, getFilteredClips().length - 1); store.reelIndex = Math.min(max, store.reelIndex + 1); reelElapsed = 0; activeCommentClipId = null; renderVideos(); }
+        if (e.key === "ArrowUp") { store.reelIndex = Math.max(0, store.reelIndex - 1); reelElapsed = 0; activeCommentClipId = null; renderVideos(); }
+      });
+
+      document.getElementById("saveDraftBtn").addEventListener("click", () => saveDraft(false));
+      document.getElementById("nextPageBtn").addEventListener("click", () => (store.currentStep === STEPS.length - 1 ? submitApp() : saveDraft(true)));
+      document.getElementById("prevPageBtn").addEventListener("click", () => { if (store.currentStep === 0) return; store.app[`step_${store.currentStep}`] = collectStep(store.currentStep); store.currentStep -= 1; setMsg("stepError", ""); saveStore(); renderWizard(); });
+      document.getElementById("finishSubmitBtn").addEventListener("click", submitApp);
+
+      document.querySelectorAll("[data-hub]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const panel = btn.dataset.hub;
+          document.querySelectorAll("[data-hub]").forEach((b) => b.classList.toggle("active", b === btn));
+          ["feed","profile","resources","screening","application"].forEach((k) => { document.getElementById(`hub-panel-${k}`).hidden = k !== panel; });
+        });
+      });
+
+      document.getElementById("openMyPublicPageBtn").addEventListener("click", () => {
+        go("browse");
+        const mine = getPublicEducatorEntry();
+        if (mine) { const pv = document.getElementById("publicProfileView"); pv.hidden = false; pv.innerHTML = `<strong>${esc(mine.name)}</strong><div class="muted">${esc(mine.detail)}</div><p style="margin:8px 0 0;">${esc(mine.mission)}</p>`; }
+      });
+
+      document.getElementById("postForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!hasPublishedPublicEducator()) return;
+        const txt = document.getElementById("postText").value.trim();
+        const title = document.getElementById("clipTitle").value.trim() || "Educational Update";
+        const subj = document.getElementById("clipSubject").value;
+        if (!txt) return;
+        const author = store.acct?.name || "Educator";
+        const handle = author.toLowerCase().replace(/[^a-z0-9]/g, "") || "educator";
+        store.posts.unshift({ author, text: `${title}: ${txt}` });
+        store.clips.unshift({ id: `u_${Date.now()}`, handle, initials: author.slice(0, 2).toUpperCase(), creator: author, subject: subj, ageGroup: store.app.step_4?.ageGroup || "All Ages", description: `${title} — ${txt}`, tags: ["#edu", "#lesson"], verified: true, likes: 1, shares: 0 });
+        document.getElementById("postText").value = ""; document.getElementById("clipTitle").value = "";
+        saveStore(); renderFeed();
+      });
+
+      document.getElementById("simPendingBtn").addEventListener("click", () => { store.screeningStatus = "pending"; store.publicAccountCreated = false; saveStore(); syncAcct(); });
+      document.getElementById("simPassBtn").addEventListener("click", () => { store.screeningStatus = "cleared"; saveStore(); syncAcct(); });
+      document.getElementById("simFailBtn").addEventListener("click", () => { store.screeningStatus = "failed"; store.publicAccountCreated = false; saveStore(); syncAcct(); });
+      document.getElementById("createPublicAcctBtn").addEventListener("click", () => { if (store.screeningStatus !== "cleared") return; store.publicAccountCreated = true; saveStore(); syncAcct(); });
+
+      document.addEventListener("click", (e) => {
+        const catBtn = e.target.closest("[data-explore-cat]");
+        if (catBtn) { activeExploreCat = catBtn.dataset.exploreCat; go("browse"); return; }
+        const prevBtn = e.target.closest("[data-preview-clip]");
+        if (prevBtn) { openExplorePreview(prevBtn.dataset.previewClip); return; }
+        if (e.target.id === "toggleReelPlayBtn") { reelPlaying = !reelPlaying; renderVideos(); return; }
+        if (e.target.id === "emailPublicLink") { e.preventDefault(); store.publicAccountCreated = true; saveStore(); syncAcct(); return; }
+        const likeBtn = e.target.closest("[data-like-clip]");
+        if (likeBtn) { const id = likeBtn.dataset.likeClip; store.likedIds = store.likedIds.includes(id) ? store.likedIds.filter((x) => x !== id) : [...store.likedIds, id]; saveStore(); renderVideos(); return; }
+        const followBtn = e.target.closest("[data-follow-handle]");
+        if (followBtn) { const h = followBtn.dataset.followHandle; store.followedCreators = store.followedCreators.includes(h) ? store.followedCreators.filter((x) => x !== h) : [...store.followedCreators, h]; saveStore(); renderVideos(); return; }
+        const commentBtn = e.target.closest("[data-toggle-comments]");
+        if (commentBtn) { const id = commentBtn.dataset.toggleComments; activeCommentClipId = activeCommentClipId === id ? null : id; renderVideos(); return; }
+        const saveBtn = e.target.closest("[data-save-clip]");
+        if (saveBtn) { const id = saveBtn.dataset.saveClip; store.savedIds = store.savedIds.includes(id) ? store.savedIds.filter((x) => x !== id) : [...store.savedIds, id]; saveStore(); renderVideos(); return; }
+        const shareBtn = e.target.closest("[data-share-clip]");
+        if (shareBtn) { const id = shareBtn.dataset.shareClip; if (!store.repostedIds.includes(id)) store.repostedIds.push(id); saveStore(); renderVideos(); setMsg("videoMsg", "Reposted & copied clip link."); return; }
+        const openCreator = e.target.closest("[data-open-creator]");
+        if (openCreator) { const name = openCreator.dataset.openCreator; go("browse"); document.getElementById("searchInput").value = name; renderBrowse(); return; }
+        const openPub = e.target.closest("[data-open-public]");
+        if (openPub) { const p = (window.__browseRows || [])[Number(openPub.dataset.openPublic)]; if (!p) return; const pv = document.getElementById("publicProfileView"); pv.hidden = false; pv.innerHTML = `<strong>${esc(p.name)}</strong> <span class="badge ok">Public Educational Profile</span><div class="muted">${esc(p.detail)}</div><p style="margin:8px 0 0;">${esc(p.mission || "Educational mentor profile.")}</p>`; return; }
+        const rmF = e.target.closest("[data-rm-file]");
+        if (rmF) {
+          const b = rmF.dataset.rmFile, slot = rmF.dataset.slot, i = Number(rmF.dataset.index);
+          if (b === "step_9") { const files = [...(store.app.step_9?.files || [])]; files.splice(i, 1); store.app.step_9 = { ...(store.app.step_9 || {}), files }; saveStore(); renderFileList("credFilesList", files, "step_9", "files"); }
+          else if (b === "step_15") { store.app.step_15 = { ...(store.app.step_15 || {}), file: null }; saveStore(); renderFileList("suppFileList", [], "step_15", "file"); }
+          else { store.app.step_17 = { ...(store.app.step_17 || {}), [slot]: null }; saveStore(); renderFileList(slot === "front" ? "idFrontList" : "idBackList", [], "step_17", slot); }
+          return;
+        }
+        const jump = e.target.closest("[data-jump-step]");
+        if (jump) {
+          const target = Number(jump.dataset.jumpStep), cur = store.currentStep;
+          if (target > cur) { const d = collectStep(cur); if (!isComplete(cur, d)) { setMsg("stepError", `Finish required (*) fields in "${STEPS[cur]}" before jumping ahead.`); return; } store.app[`step_${cur}`] = d; if (!store.completedSteps.includes(cur)) store.completedSteps.push(cur); }
+          else store.app[`step_${cur}`] = collectStep(cur);
+          store.currentStep = target; setMsg("stepError", ""); saveStore(); renderWizard(); return;
+        }
+        const rmK = e.target.closest("[data-remove-kid]");
+        if (rmK) { rmK.closest("[data-kid-row]")?.remove(); renumberKids(); return; }
+        const nav = e.target.closest("[data-go]");
+        if (nav) { e.preventDefault(); go(nav.dataset.go); return; }
+        const book = e.target.closest("[data-book]");
+        if (book) {
+          if (!store.acct) { pendingProvider = book.dataset.book; selectedRole = "Parent / Guardian"; try { localStorage.setItem(PENDING_KEY, pendingProvider); } catch {} setMsg("pendingBanner", `Sign in or complete parent setup to request a session with ${pendingProvider}.`); go("signup"); return; }
+          setMsg("browseMsg", `Booking started for ${book.dataset.book} under ${store.acct.name}.`);
+          setMsg("videoMsg", `Booking started for ${book.dataset.book} under ${store.acct.name}.`);
+        }
+      });
+
+      document.getElementById("bannerActionBtn").addEventListener("click", () => go(store.acct ? "account" : "signup"));
+      document.getElementById("roleForm").addEventListener("submit", (e) => { e.preventDefault(); selectedRole = document.getElementById("roleSelect").value; go(selectedRole === "Parent / Guardian" ? "parent-setup" : "educator-setup"); });
+
+      function renderKids(kids = []) {
+        const list = document.getElementById("kidsList"); list.innerHTML = "";
+        (kids.length ? kids : [{ name:"", dob:"", grade:"" }]).forEach((k, i) => {
+          const div = document.createElement("div"); div.className = "kid-box"; div.dataset.kidRow = "1";
+          div.innerHTML = `<div class="kid-head"><span>Child ${i+1}</span><button type="button" class="btn btn-sm" data-remove-kid>Remove</button></div>
+            <div class="subgrid-2"><div class="subcell"><input class="kid-name" required value="${esc(k.name)}" /><label>${req()} (Name)</label></div><div class="subcell"><select class="kid-grade" required><option value="">Select</option>${GRADES.map((g)=>`<option ${k.grade===g?"selected":""}>${g}</option>`).join("")}</select><label>${req()} (Grade)</label></div></div>
+            <div class="dob-row"><select class="kid-m" required><option value="">MM</option>${MONTHS.map((m)=>`<option ${k.dob?.startsWith(m+"/")?"selected":""}>${m}</option>`).join("")}</select><input class="kid-d" required placeholder="DD" maxlength="2" value="${esc(k.dob?.split("/")[1]||"")}" /><input class="kid-y" required placeholder="YYYY" maxlength="4" value="${esc(k.dob?.split("/")[2]||"")}" /></div>`;
+          list.appendChild(div);
+        });
+        renumberKids();
+      }
+      function renumberKids() { const rows = [...document.querySelectorAll("#kidsList [data-kid-row]")]; rows.forEach((r, i) => { r.querySelector(".kid-head span").textContent = `Child ${i+1}`; r.querySelector("[data-remove-kid]").hidden = rows.length === 1; }); }
+      document.getElementById("addKidBtn").addEventListener("click", () => {
+        const cur = [...document.querySelectorAll("#kidsList [data-kid-row]")].map((r) => ({ name: r.querySelector(".kid-name").value, grade: r.querySelector(".kid-grade").value, dob: `${r.querySelector(".kid-m").value}/${r.querySelector(".kid-d").value}/${r.querySelector(".kid-y").value}` }));
+        renderKids([...cur, { name:"", dob:"", grade:"" }]);
+      });
+
+      document.getElementById("parentForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const kids = [...document.querySelectorAll("#kidsList [data-kid-row]")].map((r) => ({ name: r.querySelector(".kid-name").value.trim(), grade: r.querySelector(".kid-grade").value, dob: `${r.querySelector(".kid-m").value}/${r.querySelector(".kid-d").value}/${r.querySelector(".kid-y").value}` }));
+        store.acct = { role: "Parent / Guardian", name: document.getElementById("parentName").value.trim(), email: document.getElementById("parentEmail").value.trim(), kids, supportType: document.getElementById("supportType").value, meetingFormat: document.getElementById("meetingFormat").value, homeAddress: document.getElementById("homeAddress").value.trim(), budget: document.getElementById("budgetOption").value };
+        store.submitted = false; store.guestMode = false; saveStore(); syncAcct(); go("account");
+      });
+
+      const openEdit = () => {
+        if (!store.acct) { go("signup"); return; }
+        if (store.acct.role === "Parent / Guardian") {
+          document.getElementById("parentName").value = store.acct.name || "";
+          document.getElementById("parentEmail").value = store.acct.email || "";
+          document.getElementById("homeAddress").value = store.acct.homeAddress || "";
+          renderKids(store.acct.kids || []); go("parent-setup");
+        } else go("educator-setup");
+      };
+      document.getElementById("editAcctBtn").addEventListener("click", openEdit);
+      document.getElementById("parentEditBtn").addEventListener("click", openEdit);
+
+      const signOut = () => { stopReelClock(); stopPreviewClock(); store.acct = null; store.guestMode = true; store.submitted = false; store.screeningStatus = "pending"; store.publicAccountCreated = false; saveStore(); syncAcct(); go("welcome"); };
+      document.getElementById("signOutBtn").addEventListener("click", signOut);
+      document.getElementById("parentSignOutBtn").addEventListener("click", signOut);
+
+      document.getElementById("searchInput").addEventListener("input", renderBrowse);
+
+      renderKids(store.acct?.role === "Parent / Guardian" ? store.acct.kids : []);
+      syncAcct();
+      renderBrowse();
+      renderWizard();
+    })();
+  </script>
+</body>
+</html>
