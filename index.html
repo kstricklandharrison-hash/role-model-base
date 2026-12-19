@@ -527,9 +527,10 @@
             <button type="button" class="explore-nav-btn" data-explore-cat="Mathematics"><span>Math</span><span>∑</span></button>
             <button type="button" class="explore-nav-btn" data-explore-cat="Science"><span>Science</span><span>⚗</span></button>
             <button type="button" class="explore-nav-btn" data-explore-cat="Social Studies"><span>History</span><span>⚑</span></button>
+            <button type="button" class="explore-nav-btn" data-explore-cat="Study Skills"><span>Study Skills</span><span>⏱</span></button>
           </div>
           <div class="explore-side-foot">
-            <span>Animated teacher, mentor &amp; parent scenes</span>
+            <span>8 animated teacher, mentor &amp; parent scenes</span>
             <span>60s max demo clock</span>
           </div>
         </aside>
@@ -543,6 +544,7 @@
               <button type="button" class="cat-pill" data-explore-cat="Mathematics">Mathematics</button>
               <button type="button" class="cat-pill" data-explore-cat="Science">Science</button>
               <button type="button" class="cat-pill" data-explore-cat="Social Studies">Mentors / History</button>
+              <button type="button" class="cat-pill" data-explore-cat="Study Skills">Study Skills</button>
             </div>
             <button type="button" class="btn btn-sm" id="scrollCatsBtn" aria-label="Scroll categories">&gt;</button>
           </div>
@@ -624,6 +626,7 @@
               <option value="Mathematics">Math</option>
               <option value="Science">Science</option>
               <option value="Social Studies">Social Studies</option>
+              <option value="Study Skills">Study Skills</option>
             </select>
           </div>
 
@@ -793,6 +796,7 @@
                   <option>Mathematics</option>
                   <option>Science</option>
                   <option>Social Studies</option>
+                  <option>Study Skills</option>
                 </select>
                 <textarea id="postText" rows="3" placeholder="Share a study tip, 60-second lesson summary, or office hours..."></textarea>
                 <div class="composer-foot">
@@ -871,7 +875,7 @@
   <script>
     (() => {
       "use strict";
-      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v16";
+      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v17";
       const PENDING_KEY = "mentorbridge_pending_booking_v1";
       const MAX_CLIP_SECONDS = 60;
 
@@ -888,7 +892,7 @@
       const YEARS_EXP_OPTIONS = ["< 1 year","1–2 years","3–5 years","6–10 years","11–15 years","15+ years"];
       const LANGUAGE_OPTIONS = ["English","Spanish","French","Mandarin Chinese","Cantonese","Vietnamese","Tagalog","Arabic","Korean","Hindi","Portuguese","Haitian Creole","American Sign Language (ASL)","Other"];
       const AGE_GROUPS = ["Toddler","Elementary","Middle","High School","College","Other"];
-      const BASIC_SUBJECTS = ["English / Language Arts","Mathematics","Science","Social Studies","Other"];
+      const BASIC_SUBJECTS = ["English / Language Arts","Mathematics","Science","Social Studies","Study Skills","Other"];
       const MONTHS = ["01","02","03","04","05","06","07","08","09","10","11","12"];
       const GRADES = ["Pre-K / K","1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th","11th","12th"];
       const PEOPLE = [
@@ -921,11 +925,14 @@
           { author: "Ms. Elena Vance, M.Ed.", text: "Weekly reading prompt: pick one paragraph from a chapter book and summarize the main claim in one sentence." }
         ],
         clips: [
-          { id: "c1", scene: "teacher", handle: "elenavance", initials: "EV", creator: "Ms. Elena Vance, M.Ed.", subject: "English / Language Arts", ageGroup: "Elementary", description: "Teacher walks through text evidence vs. opinion on a live board.", tags: ["#teacher", "#ela", "#classroom"], verified: true, likes: 48, shares: 9 },
-          { id: "c2", scene: "mentor", handle: "jordanmorales", initials: "JM", creator: "Jordan Morales", subject: "Mathematics", ageGroup: "Middle", description: "Mentor breaks down balancing equations step by step at a study desk.", tags: ["#mentor", "#mathhelp", "#middleschool"], verified: true, likes: 63, shares: 14 },
-          { id: "c3", scene: "parent", handle: "claire_parent", initials: "CH", creator: "Claire H. (Parent)", subject: "Parents", ageGroup: "Elementary", description: "Parent compares tutor rates, checks schedules, and books a session.", tags: ["#parent", "#household", "#booking"], verified: true, likes: 54, shares: 11 },
-          { id: "c4", scene: "mentor", handle: "samirapatel", initials: "SP", creator: "Dr. Samira Patel", subject: "Science", ageGroup: "High School", description: "Mentor animates independent vs. dependent variables in a lab walk.", tags: ["#mentor", "#science", "#stem"], verified: false, likes: 27, shares: 4 },
-          { id: "c5", scene: "teacher", handle: "mayalin", initials: "ML", creator: "Maya Lin", subject: "Social Studies", ageGroup: "High School", description: "Teacher & mentor guide primary-source questioning for DBQs.", tags: ["#history", "#studytok", "#dbq"], verified: true, likes: 39, shares: 6 }
+          { id: "c1", scene: "teacher", motion: "board", handle: "elenavance", initials: "EV", creator: "Ms. Elena Vance, M.Ed.", subject: "English / Language Arts", ageGroup: "Elementary", description: "Teacher walks through text evidence vs. opinion on a live board.", tags: ["#teacher", "#ela", "#classroom"], verified: true, likes: 48, shares: 9 },
+          { id: "c2", scene: "mentor", motion: "scale", handle: "jordanmorales", initials: "JM", creator: "Jordan Morales", subject: "Mathematics", ageGroup: "Middle", description: "Mentor breaks down balancing equations step by step at a study desk.", tags: ["#mentor", "#mathhelp", "#middleschool"], verified: true, likes: 63, shares: 14 },
+          { id: "c3", scene: "parent", motion: "booking", handle: "claire_parent", initials: "CH", creator: "Claire H. (Parent)", subject: "Parents", ageGroup: "Elementary", description: "Parent compares tutor rates, checks schedules, and books a session.", tags: ["#parent", "#household", "#booking"], verified: true, likes: 54, shares: 11 },
+          { id: "c4", scene: "mentor", motion: "flask", handle: "samirapatel", initials: "SP", creator: "Dr. Samira Patel", subject: "Science", ageGroup: "High School", description: "Mentor animates independent vs. dependent variables in a lab walk.", tags: ["#mentor", "#science", "#stem"], verified: false, likes: 27, shares: 4 },
+          { id: "c5", scene: "teacher", motion: "timeline", handle: "mayalin", initials: "ML", creator: "Maya Lin", subject: "Social Studies", ageGroup: "High School", description: "Teacher & mentor guide primary-source questioning for DBQs.", tags: ["#history", "#studytok", "#dbq"], verified: true, likes: 39, shares: 6 },
+          { id: "c6", scene: "parent", motion: "routine", handle: "marcus_dad", initials: "MR", creator: "Marcus R. (Parent)", subject: "Parents", ageGroup: "Middle", description: "Parent sets after-school homeschool hours and kid profiles in minutes.", tags: ["#parent", "#homeschool", "#routine"], verified: true, likes: 42, shares: 8 },
+          { id: "c7", scene: "mentor", motion: "timer", handle: "devonbrooks", initials: "DB", creator: "Devon Brooks", subject: "Study Skills", ageGroup: "High School", description: "Mentor runs a 25-minute focus sprint and active-recall recap.", tags: ["#studyskills", "#pomodoro", "#mentor"], verified: true, likes: 51, shares: 12 },
+          { id: "c8", scene: "teacher", motion: "checklist", handle: "hannahchoi", initials: "HC", creator: "Hannah Choi, M.Ed.", subject: "English / Language Arts", ageGroup: "Middle", description: "Teacher previews the 21-step application and screening checklist.", tags: ["#onboarding", "#teacher", "#careers"], verified: true, likes: 34, shares: 5 }
         ]
       };
       try { store = { ...store, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; } catch {}
@@ -966,7 +973,6 @@
         const bob = Math.sin(t * 4.2) * 4;
         ctx.save();
         ctx.translate(x, y + bob);
-        // Legs
         ctx.strokeStyle = "#cbd5e1";
         ctx.lineWidth = 6;
         ctx.lineCap = "round";
@@ -975,12 +981,10 @@
         ctx.moveTo(-8, 34); ctx.lineTo(-12 + stride * 0.4, 76);
         ctx.moveTo(8, 34); ctx.lineTo(12 - stride * 0.4, 76);
         ctx.stroke();
-        // Torso
         ctx.fillStyle = color;
         ctx.beginPath();
         ctx.roundRect(-20, -6, 40, 44, 12);
         ctx.fill();
-        // Animated gesturing arm
         ctx.save();
         ctx.translate(18, 6);
         ctx.rotate(armAngle);
@@ -990,7 +994,6 @@
         ctx.moveTo(0, 0); ctx.lineTo(24, -14);
         ctx.stroke();
         ctx.restore();
-        // Head
         ctx.fillStyle = "#f8fafc";
         ctx.beginPath();
         ctx.arc(0, -24, 16, 0, Math.PI * 2);
@@ -1011,10 +1014,10 @@
         ctx.scale(scale, scale);
 
         const scene = clip.scene || "teacher";
+        const motion = clip.motion || "board";
         const themeColor = scene === "teacher" ? "#1d9bf0" : scene === "mentor" ? "#3d9a37" : "#f28c38";
-
-        // Background + subtle camera pan
         const panX = Math.sin(timeSec * 0.6) * 10;
+
         const grad = ctx.createLinearGradient(0, 0, 0, 540);
         grad.addColorStop(0, "#172533");
         grad.addColorStop(0.65, "#101923");
@@ -1022,40 +1025,34 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, 420, 540);
 
-        // Floor
         ctx.fillStyle = "#0b1118";
         ctx.fillRect(0, 390, 420, 150);
 
-        if (scene === "teacher") {
-          // Animated classroom board
+        if (motion === "board") {
           ctx.fillStyle = "#1f3a2e";
           ctx.strokeStyle = "#d99b52";
           ctx.lineWidth = 5;
           ctx.fillRect(36 + panX * 0.4, 78, 232, 132);
           ctx.strokeRect(36 + panX * 0.4, 78, 232, 132);
-          // Progressing chalk lines
           const lines = 1 + (Math.floor(timeSec * 0.7) % 4);
           ctx.fillStyle = "#f8fafc";
-          for (let i = 0; i < lines; i++) {
-            ctx.fillRect(54 + panX * 0.4, 102 + i * 24, 140 + ((i * 29) % 55), 6);
-          }
+          for (let i = 0; i < lines; i++) ctx.fillRect(54 + panX * 0.4, 102 + i * 24, 140 + ((i * 29) % 55), 6);
           ctx.fillStyle = "#f6c945";
-          ctx.fillRect(54 + panX * 0.4, 184, 72, 6);
+          ctx.fillRect(54 + panX * 0.4, 184, 88, 6);
           drawAnimatedCharacter(ctx, 318 + panX * 0.6, 312, timeSec, themeColor, -0.45 + Math.sin(timeSec * 3) * 0.25);
-        } else if (scene === "mentor") {
-          // Study desk + floating knowledge nodes
-          ctx.fillStyle = "#2b3948";
-          ctx.fillRect(36 + panX * 0.3, 336, 348, 16);
-          for (let i = 0; i < 3; i++) {
-            const pulse = 10 + Math.sin(timeSec * 2.5 + i * 1.4) * 4;
-            ctx.fillStyle = i === 0 ? "#1d9bf0" : i === 1 ? "#f6c945" : "#3d9a37";
-            ctx.beginPath();
-            ctx.arc(92 + i * 68 + panX * 0.4, 145 + Math.cos(timeSec * 2 + i) * 14, pulse, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          drawAnimatedCharacter(ctx, 210 + panX * 0.5, 256, timeSec, themeColor, -0.25 + Math.cos(timeSec * 2.6) * 0.2);
-        } else {
-          // Parent using tablet / booking card
+        } else if (motion === "scale") {
+          const tilt = Math.sin(timeSec * 2.1) * 0.16;
+          ctx.save();
+          ctx.translate(150 + panX * 0.3, 175);
+          ctx.rotate(tilt);
+          ctx.fillStyle = "#f6c945";
+          ctx.fillRect(-82, -4, 164, 8);
+          ctx.fillStyle = "#1d9bf0";
+          ctx.fillRect(-74, -22, 26, 18);
+          ctx.fillRect(48, -22, 26, 18);
+          ctx.restore();
+          drawAnimatedCharacter(ctx, 310 + panX * 0.5, 312, timeSec, themeColor, -0.3 + Math.cos(timeSec * 2.5) * 0.2);
+        } else if (motion === "booking") {
           const cardOffset = Math.sin(timeSec * 1.5) * 8;
           ctx.fillStyle = "#f8fafc";
           ctx.beginPath();
@@ -1063,17 +1060,67 @@
           ctx.fill();
           ctx.fillStyle = "#16202a";
           ctx.font = "800 14px system-ui, sans-serif";
-          ctx.fillText("Session Confirmed", 58 + panX * 0.3, 122 + cardOffset);
+          ctx.fillText("Rate & Slot Matched", 58 + panX * 0.3, 122 + cardOffset);
           ctx.fillStyle = themeColor;
-          ctx.fillRect(58 + panX * 0.3, 138 + cardOffset, 120, 10);
+          ctx.fillRect(58 + panX * 0.3, 138 + cardOffset, 132, 10);
           ctx.fillStyle = "#3d9a37";
-          ctx.fillRect(58 + panX * 0.3, 162 + cardOffset, 154, 10);
+          ctx.fillRect(58 + panX * 0.3, 162 + cardOffset, 158, 10);
           drawAnimatedCharacter(ctx, 315 + panX * 0.5, 312, timeSec, themeColor, 0.2 + Math.sin(timeSec * 2.2) * 0.15);
+        } else if (motion === "flask") {
+          const bubbleY = 185 - ((timeSec * 28) % 64);
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(118, 96); ctx.lineTo(156, 96); ctx.lineTo(205, 224); ctx.lineTo(69, 224); ctx.closePath();
+          ctx.stroke();
+          ctx.fillStyle = "rgba(29,155,240,0.55)";
+          ctx.fillRect(86, 174, 102, 48);
+          ctx.fillStyle = "#f6c945";
+          ctx.beginPath();
+          ctx.arc(134 + Math.sin(timeSec * 4) * 14, bubbleY, 7, 0, Math.PI * 2);
+          ctx.fill();
+          drawAnimatedCharacter(ctx, 312 + panX * 0.4, 312, timeSec, themeColor, -0.35 + Math.sin(timeSec * 2.8) * 0.2);
+        } else if (motion === "timeline") {
+          ctx.strokeStyle = "#f6c945";
+          ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(44, 156); ctx.lineTo(264, 156); ctx.stroke();
+          for (let i = 0; i < 3; i++) {
+            const active = (Math.floor(timeSec) % 3) === i;
+            ctx.fillStyle = active ? "#f6c945" : "#1d9bf0";
+            ctx.beginPath();
+            ctx.arc(76 + i * 74, 156, active ? 15 : 10, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          drawAnimatedCharacter(ctx, 318 + panX * 0.4, 312, timeSec, themeColor, -0.2);
+        } else if (motion === "routine") {
+          for (let i = 0; i < 3; i++) {
+            const slide = Math.sin(timeSec * 2 + i) * 6;
+            ctx.fillStyle = i === 0 ? "#f28c38" : i === 1 ? "#1d9bf0" : "#3d9a37";
+            ctx.beginPath();
+            ctx.roundRect(44 + slide, 98 + i * 38, 198, 26, 8);
+            ctx.fill();
+          }
+          drawAnimatedCharacter(ctx, 312 + panX * 0.4, 312, timeSec, themeColor, 0.15);
+        } else if (motion === "timer") {
+          const pct = (timeSec % 12) / 12;
+          ctx.strokeStyle = "#334155"; ctx.lineWidth = 12;
+          ctx.beginPath(); ctx.arc(140, 158, 54, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = "#3d9a37";
+          ctx.beginPath(); ctx.arc(140, 158, 54, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); ctx.stroke();
+          drawAnimatedCharacter(ctx, 310 + panX * 0.4, 312, timeSec, themeColor, -0.3 + Math.sin(timeSec * 3.5) * 0.2);
+        } else {
+          for (let i = 0; i < 4; i++) {
+            const checked = ((Math.floor(timeSec * 1.2) + i) % 4) < 3;
+            ctx.fillStyle = checked ? "#3d9a37" : "#475569";
+            ctx.fillRect(52, 98 + i * 30, 18, 18);
+            ctx.fillStyle = "#e2e8f0";
+            ctx.fillRect(82, 103 + i * 30, 156, 8);
+          }
+          drawAnimatedCharacter(ctx, 318 + panX * 0.4, 312, timeSec, themeColor, -0.25);
         }
 
-        // Top persona pill
         ctx.fillStyle = "rgba(22,32,42,0.86)";
-        ctx.fillRect(16, 16, 148, 28);
+        ctx.fillRect(16, 16, 164, 28);
         ctx.fillStyle = "#f6c945";
         ctx.font = "800 12px system-ui, sans-serif";
         ctx.fillText(`${scene.toUpperCase()} • @${clip.handle}`, 26, 34);
@@ -1693,7 +1740,7 @@
         const author = store.acct?.name || "Educator";
         const handle = author.toLowerCase().replace(/[^a-z0-9]/g, "") || "educator";
         store.posts.unshift({ author, text: `${title}: ${txt}` });
-        store.clips.unshift({ id: `u_${Date.now()}`, scene: "teacher", handle, initials: author.slice(0, 2).toUpperCase(), creator: author, subject: subj, ageGroup: store.app.step_4?.ageGroup || "All Ages", description: `${title} — ${txt}`, tags: ["#edu", "#lesson"], verified: true, likes: 1, shares: 0 });
+        store.clips.unshift({ id: `u_${Date.now()}`, scene: "teacher", motion: "board", handle, initials: author.slice(0, 2).toUpperCase(), creator: author, subject: subj, ageGroup: store.app.step_4?.ageGroup || "All Ages", description: `${title} — ${txt}`, tags: ["#edu", "#lesson"], verified: true, likes: 1, shares: 0 });
         document.getElementById("postText").value = ""; document.getElementById("clipTitle").value = "";
         saveStore(); renderFeed();
       });
