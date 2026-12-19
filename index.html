@@ -248,7 +248,7 @@
 
     .explore-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 16px 12px;
     }
     .explore-card {
@@ -261,23 +261,26 @@
       aspect-ratio: 3 / 4.2;
       border-radius: 10px;
       overflow: hidden;
-      background: linear-gradient(165deg, #223242 0%, var(--ink) 72%, #090e13 100%);
+      background: #16202a;
       border: 1px solid var(--line);
-      color: #fff;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding: 0;
       cursor: pointer;
-      text-align: left;
+      display: block;
     }
     .explore-poster:hover { border-color: var(--blue); }
-    .poster-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .poster-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
     .poster-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px 10px 8px;
+      background: linear-gradient(180deg, transparent 0%, rgba(9,14,19,0.88) 100%);
       font-size: 0.78rem;
       font-weight: 800;
       color: #fff;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -372,13 +375,17 @@
     }
     .reel-canvas {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      z-index: 0; opacity: 0.92;
+      z-index: 0;
     }
     .reel-top-meta {
       position: relative; z-index: 1;
       display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center;
     }
-    .reel-bottom { position: relative; z-index: 1; display: grid; gap: 5px; padding-top: 150px; }
+    .reel-bottom {
+      position: relative; z-index: 1; display: grid; gap: 5px; padding-top: 150px;
+      background: linear-gradient(180deg, transparent 0%, rgba(9,14,19,0.88) 38%);
+      margin: 0 -18px -18px; padding: 64px 18px 18px;
+    }
     .reel-progress {
       position: relative; z-index: 1; height: 4px;
       background: rgba(255,255,255,0.25); overflow: hidden; margin-top: 6px;
@@ -506,7 +513,7 @@
         <button type="button" class="tab-btn" data-go="account" id="tabAcctBtn">Account</button>
       </nav>
 
-      <!-- BROWSE (TikTok Explore card-grid landing view) -->
+      <!-- BROWSE -->
       <section id="page-browse" class="explore-shell">
         <aside class="explore-side" aria-label="Explore sidebar">
           <div class="explore-side-top">
@@ -515,13 +522,14 @@
             <button type="button" class="explore-nav-btn" data-go="videos"><span>60s Clips Reel</span><span>▶</span></button>
             <button type="button" class="explore-nav-btn" data-go="educator-setup"><span>Upload / Apply</span><span>＋</span></button>
             <button type="button" class="explore-nav-btn" data-go="account"><span>Profile</span><span>◉</span></button>
+            <button type="button" class="explore-nav-btn" data-explore-cat="Parents"><span>Parents</span><span>⌂</span></button>
             <button type="button" class="explore-nav-btn" data-explore-cat="English / Language Arts"><span>ELA</span><span>✎</span></button>
             <button type="button" class="explore-nav-btn" data-explore-cat="Mathematics"><span>Math</span><span>∑</span></button>
             <button type="button" class="explore-nav-btn" data-explore-cat="Science"><span>Science</span><span>⚗</span></button>
             <button type="button" class="explore-nav-btn" data-explore-cat="Social Studies"><span>History</span><span>⚑</span></button>
           </div>
           <div class="explore-side-foot">
-            <span>Public educational clips</span>
+            <span>Animated teacher, mentor &amp; parent scenes</span>
             <span>60s max demo clock</span>
           </div>
         </aside>
@@ -530,11 +538,11 @@
           <div class="explore-cats-wrap">
             <div class="explore-cats" id="exploreCatStrip">
               <button type="button" class="cat-pill active" data-explore-cat="All">All</button>
-              <button type="button" class="cat-pill" data-explore-cat="English / Language Arts">Education / ELA</button>
+              <button type="button" class="cat-pill" data-explore-cat="Parents">Parents</button>
+              <button type="button" class="cat-pill" data-explore-cat="English / Language Arts">Teachers / ELA</button>
               <button type="button" class="cat-pill" data-explore-cat="Mathematics">Mathematics</button>
               <button type="button" class="cat-pill" data-explore-cat="Science">Science</button>
-              <button type="button" class="cat-pill" data-explore-cat="Social Studies">Social Studies</button>
-              <button type="button" class="cat-pill" data-explore-cat="Mentors">Mentors</button>
+              <button type="button" class="cat-pill" data-explore-cat="Social Studies">Mentors / History</button>
             </div>
             <button type="button" class="btn btn-sm" id="scrollCatsBtn" aria-label="Scroll categories">&gt;</button>
           </div>
@@ -543,7 +551,7 @@
             <canvas id="explorePreviewCanvas" class="preview-canvas" aria-hidden="true"></canvas>
             <div style="display:grid; gap:8px;">
               <div class="feed-head">
-                <strong id="previewTitle">60s Demo Clip</strong>
+                <strong id="previewTitle">60s Animated Scene</strong>
                 <span class="badge ok" id="previewClock">0:00 / 1:00</span>
               </div>
               <div class="muted" id="previewMeta"></div>
@@ -564,7 +572,7 @@
       <!-- HOME -->
       <section id="page-welcome" class="plain-wrap" hidden>
         <h1 style="margin:0 0 8px;">Teachers, mentors, and families in one place.</h1>
-        <p class="muted" style="font-size:1rem; margin-bottom:20px;">Browse educators, watch 60-second clips as a guest, sign in, or start a 21-step educator application.</p>
+        <p class="muted" style="font-size:1rem; margin-bottom:20px;">Browse educators, watch animated 60-second scenes as a guest, sign in, or start a 21-step educator application.</p>
         <div class="cta-row">
           <button type="button" class="btn btn-primary" id="guestContinueBtn">Continue as Guest</button>
           <button type="button" class="btn" data-go="login">Sign In</button>
@@ -611,6 +619,7 @@
             </div>
             <select id="reelSubjectSelect" class="reel-select" aria-label="Subject filter">
               <option value="All">All subjects</option>
+              <option value="Parents">Parents</option>
               <option value="English / Language Arts">ELA</option>
               <option value="Mathematics">Math</option>
               <option value="Science">Science</option>
@@ -862,7 +871,7 @@
   <script>
     (() => {
       "use strict";
-      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v15";
+      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v16";
       const PENDING_KEY = "mentorbridge_pending_booking_v1";
       const MAX_CLIP_SECONDS = 60;
 
@@ -905,17 +914,18 @@
         repostedIds: [],
         followedCreators: ["elenavance"],
         comments: {
-          c1: [{ author: "Maya Lin", text: "Great breakdown—using a 2-column T-chart helps kids see the difference fast." }],
+          c1: [{ author: "Claire H.", text: "Love how clear the reading prompt is—my 2nd grader followed along." }],
           c2: [{ author: "Guest", text: "Saved for my 7th grader." }]
         },
         posts: [
           { author: "Ms. Elena Vance, M.Ed.", text: "Weekly reading prompt: pick one paragraph from a chapter book and summarize the main claim in one sentence." }
         ],
         clips: [
-          { id: "c1", handle: "elenavance", initials: "EV", creator: "Ms. Elena Vance, M.Ed.", subject: "English / Language Arts", ageGroup: "Elementary", description: "How to spot whether a sentence is an opinion or text evidence in 60 seconds.", tags: ["#ela", "#writingtips", "#elementary"], verified: true, likes: 48, shares: 9 },
-          { id: "c2", handle: "jordanmorales", initials: "JM", creator: "Jordan Morales", subject: "Mathematics", ageGroup: "Middle", description: "Treat an equation like a scale—whatever you do to one side, mirror it.", tags: ["#algebra", "#mathhelp", "#middleschool"], verified: true, likes: 63, shares: 14 },
-          { id: "c3", handle: "mayalin", initials: "ML", creator: "Maya Lin", subject: "Social Studies", ageGroup: "High School", description: "Who wrote it, when, and who was left out? Three questions for DBQs.", tags: ["#history", "#studytok", "#dbq"], verified: true, likes: 39, shares: 6 },
-          { id: "c4", handle: "samirapatel", initials: "SP", creator: "Dr. Samira Patel", subject: "Science", ageGroup: "High School", description: "Independent = what you change. Dependent = what you measure.", tags: ["#science", "#labprep", "#stem"], verified: false, likes: 27, shares: 4 }
+          { id: "c1", scene: "teacher", handle: "elenavance", initials: "EV", creator: "Ms. Elena Vance, M.Ed.", subject: "English / Language Arts", ageGroup: "Elementary", description: "Teacher walks through text evidence vs. opinion on a live board.", tags: ["#teacher", "#ela", "#classroom"], verified: true, likes: 48, shares: 9 },
+          { id: "c2", scene: "mentor", handle: "jordanmorales", initials: "JM", creator: "Jordan Morales", subject: "Mathematics", ageGroup: "Middle", description: "Mentor breaks down balancing equations step by step at a study desk.", tags: ["#mentor", "#mathhelp", "#middleschool"], verified: true, likes: 63, shares: 14 },
+          { id: "c3", scene: "parent", handle: "claire_parent", initials: "CH", creator: "Claire H. (Parent)", subject: "Parents", ageGroup: "Elementary", description: "Parent compares tutor rates, checks schedules, and books a session.", tags: ["#parent", "#household", "#booking"], verified: true, likes: 54, shares: 11 },
+          { id: "c4", scene: "mentor", handle: "samirapatel", initials: "SP", creator: "Dr. Samira Patel", subject: "Science", ageGroup: "High School", description: "Mentor animates independent vs. dependent variables in a lab walk.", tags: ["#mentor", "#science", "#stem"], verified: false, likes: 27, shares: 4 },
+          { id: "c5", scene: "teacher", handle: "mayalin", initials: "ML", creator: "Maya Lin", subject: "Social Studies", ageGroup: "High School", description: "Teacher & mentor guide primary-source questioning for DBQs.", tags: ["#history", "#studytok", "#dbq"], verified: true, likes: 39, shares: 6 }
         ]
       };
       try { store = { ...store, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; } catch {}
@@ -930,6 +940,7 @@
       let reelTimer = null;
       let reelElapsed = 0;
       let reelPlaying = true;
+      let posterRaf = null;
 
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
       const isEducator = (r) => r && r !== "Parent / Guardian";
@@ -951,63 +962,159 @@
         if (previewTimer) { clearInterval(previewTimer); previewTimer = null; }
       }
 
-      function drawCanvasClip(canvas, clip, sec, clockId = "reelClock", barId = "reelProgressBar") {
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        const w = canvas.width = 420;
-        const h = canvas.height = 540;
-        const clamped = Math.min(MAX_CLIP_SECONDS, Math.max(0, sec));
-        const frame = Math.floor(clamped / 15) % 4;
-        const slides = [
-          clip.description,
-          `Key takeaway: ${clip.tags?.[0] || "#edu"} in 60s`,
-          `Age group: ${clip.ageGroup} • ${clip.subject}`,
-          `Recap: Save or tap @${clip.handle} to view profile.`
-        ];
+      function drawAnimatedCharacter(ctx, x, y, t, color, armAngle = 0) {
+        const bob = Math.sin(t * 4.2) * 4;
+        ctx.save();
+        ctx.translate(x, y + bob);
+        // Legs
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 6;
+        ctx.lineCap = "round";
+        const stride = Math.sin(t * 3.2) * 7;
+        ctx.beginPath();
+        ctx.moveTo(-8, 34); ctx.lineTo(-12 + stride * 0.4, 76);
+        ctx.moveTo(8, 34); ctx.lineTo(12 - stride * 0.4, 76);
+        ctx.stroke();
+        // Torso
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.roundRect(-20, -6, 40, 44, 12);
+        ctx.fill();
+        // Animated gesturing arm
+        ctx.save();
+        ctx.translate(18, 6);
+        ctx.rotate(armAngle);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(24, -14);
+        ctx.stroke();
+        ctx.restore();
+        // Head
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.arc(0, -24, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
 
-        const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, "#1b2836");
+      function renderAnimatedClipFrame(canvas, clip, timeSec, opts = {}) {
+        if (!canvas || !clip) return;
+        const w = opts.width || 420;
+        const h = opts.height || 540;
+        if (canvas.width !== w) canvas.width = w;
+        if (canvas.height !== h) canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        const scale = w / 420;
+
+        ctx.save();
+        ctx.scale(scale, scale);
+
+        const scene = clip.scene || "teacher";
+        const themeColor = scene === "teacher" ? "#1d9bf0" : scene === "mentor" ? "#3d9a37" : "#f28c38";
+
+        // Background + subtle camera pan
+        const panX = Math.sin(timeSec * 0.6) * 10;
+        const grad = ctx.createLinearGradient(0, 0, 0, 540);
+        grad.addColorStop(0, "#172533");
+        grad.addColorStop(0.65, "#101923");
         grad.addColorStop(1, "#090e13");
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillRect(0, 0, 420, 540);
 
-        const accent = ["#1d9bf0", "#3d9a37", "#f28c38", "#f6c945"][frame];
-        ctx.fillStyle = accent;
-        ctx.fillRect(24, 92, 68, 6);
+        // Floor
+        ctx.fillStyle = "#0b1118";
+        ctx.fillRect(0, 390, 420, 150);
 
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "800 22px system-ui, sans-serif";
-        ctx.fillText(`@${clip.handle}`, 24, 140);
-
-        ctx.fillStyle = "#dce3ea";
-        ctx.font = "600 17px system-ui, sans-serif";
-        const words = slides[frame].split(" ");
-        let line = "", y = 185;
-        for (const word of words) {
-          const test = line ? `${line} ${word}` : word;
-          if (ctx.measureText(test).width > w - 48) {
-            ctx.fillText(line, 24, y);
-            line = word;
-            y += 26;
-          } else line = test;
+        if (scene === "teacher") {
+          // Animated classroom board
+          ctx.fillStyle = "#1f3a2e";
+          ctx.strokeStyle = "#d99b52";
+          ctx.lineWidth = 5;
+          ctx.fillRect(36 + panX * 0.4, 78, 232, 132);
+          ctx.strokeRect(36 + panX * 0.4, 78, 232, 132);
+          // Progressing chalk lines
+          const lines = 1 + (Math.floor(timeSec * 0.7) % 4);
+          ctx.fillStyle = "#f8fafc";
+          for (let i = 0; i < lines; i++) {
+            ctx.fillRect(54 + panX * 0.4, 102 + i * 24, 140 + ((i * 29) % 55), 6);
+          }
+          ctx.fillStyle = "#f6c945";
+          ctx.fillRect(54 + panX * 0.4, 184, 72, 6);
+          drawAnimatedCharacter(ctx, 318 + panX * 0.6, 312, timeSec, themeColor, -0.45 + Math.sin(timeSec * 3) * 0.25);
+        } else if (scene === "mentor") {
+          // Study desk + floating knowledge nodes
+          ctx.fillStyle = "#2b3948";
+          ctx.fillRect(36 + panX * 0.3, 336, 348, 16);
+          for (let i = 0; i < 3; i++) {
+            const pulse = 10 + Math.sin(timeSec * 2.5 + i * 1.4) * 4;
+            ctx.fillStyle = i === 0 ? "#1d9bf0" : i === 1 ? "#f6c945" : "#3d9a37";
+            ctx.beginPath();
+            ctx.arc(92 + i * 68 + panX * 0.4, 145 + Math.cos(timeSec * 2 + i) * 14, pulse, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          drawAnimatedCharacter(ctx, 210 + panX * 0.5, 256, timeSec, themeColor, -0.25 + Math.cos(timeSec * 2.6) * 0.2);
+        } else {
+          // Parent using tablet / booking card
+          const cardOffset = Math.sin(timeSec * 1.5) * 8;
+          ctx.fillStyle = "#f8fafc";
+          ctx.beginPath();
+          ctx.roundRect(42 + panX * 0.3, 92 + cardOffset, 196, 128, 12);
+          ctx.fill();
+          ctx.fillStyle = "#16202a";
+          ctx.font = "800 14px system-ui, sans-serif";
+          ctx.fillText("Session Confirmed", 58 + panX * 0.3, 122 + cardOffset);
+          ctx.fillStyle = themeColor;
+          ctx.fillRect(58 + panX * 0.3, 138 + cardOffset, 120, 10);
+          ctx.fillStyle = "#3d9a37";
+          ctx.fillRect(58 + panX * 0.3, 162 + cardOffset, 154, 10);
+          drawAnimatedCharacter(ctx, 315 + panX * 0.5, 312, timeSec, themeColor, 0.2 + Math.sin(timeSec * 2.2) * 0.15);
         }
-        if (line) ctx.fillText(line, 24, y);
 
-        const bar = document.getElementById(barId);
-        const clock = document.getElementById(clockId);
-        if (bar) bar.style.width = `${(clamped / MAX_CLIP_SECONDS) * 100}%`;
-        if (clock) clock.textContent = `0:${String(clamped).padStart(2, "0")} / 1:00`;
+        // Top persona pill
+        ctx.fillStyle = "rgba(22,32,42,0.86)";
+        ctx.fillRect(16, 16, 148, 28);
+        ctx.fillStyle = "#f6c945";
+        ctx.font = "800 12px system-ui, sans-serif";
+        ctx.fillText(`${scene.toUpperCase()} • @${clip.handle}`, 26, 34);
+
+        ctx.restore();
+
+        if (opts.clockId) {
+          const clamped = Math.min(MAX_CLIP_SECONDS, Math.floor(timeSec % (MAX_CLIP_SECONDS + 1)));
+          const clock = document.getElementById(opts.clockId);
+          if (clock) clock.textContent = `0:${String(clamped).padStart(2, "0")} / 1:00`;
+        }
+        if (opts.barId) {
+          const bar = document.getElementById(opts.barId);
+          if (bar) bar.style.width = `${((timeSec % MAX_CLIP_SECONDS) / MAX_CLIP_SECONDS) * 100}%`;
+        }
+      }
+
+      function startPosterAnimationLoop() {
+        if (posterRaf) cancelAnimationFrame(posterRaf);
+        const tick = (nowMs) => {
+          const t = nowMs / 1000;
+          if (!document.getElementById("page-browse").hidden) {
+            document.querySelectorAll("canvas[data-poster-clip]").forEach((cv) => {
+              const clip = (store.clips || []).find((c) => c.id === cv.dataset.posterClip);
+              if (clip) renderAnimatedClipFrame(cv, clip, t, { width: 240, height: 336 });
+            });
+          }
+          posterRaf = requestAnimationFrame(tick);
+        };
+        posterRaf = requestAnimationFrame(tick);
       }
 
       function startReelClock(clip) {
         stopReelClock();
-        drawCanvasClip(document.getElementById("reelCanvas"), clip, reelElapsed);
+        const cv = document.getElementById("reelCanvas");
+        renderAnimatedClipFrame(cv, clip, reelElapsed, { width: 420, height: 540, clockId: "reelClock", barId: "reelProgressBar" });
         if (!reelPlaying) return;
         reelTimer = setInterval(() => {
-          reelElapsed += 1;
-          if (reelElapsed >= MAX_CLIP_SECONDS) reelElapsed = 0;
-          drawCanvasClip(document.getElementById("reelCanvas"), clip, reelElapsed);
-        }, 1000);
+          reelElapsed = (reelElapsed + 0.25) % MAX_CLIP_SECONDS;
+          renderAnimatedClipFrame(cv, clip, reelElapsed, { width: 420, height: 540, clockId: "reelClock", barId: "reelProgressBar" });
+        }, 250);
       }
 
       function openExplorePreview(clipId) {
@@ -1021,11 +1128,12 @@
         document.getElementById("previewMeta").textContent = `${clip.subject} • ${clip.ageGroup} • ${clip.likes} likes`;
         document.getElementById("previewDesc").textContent = clip.description;
         stopPreviewClock();
-        drawCanvasClip(document.getElementById("explorePreviewCanvas"), clip, previewElapsed, "previewClock", "");
+        const cv = document.getElementById("explorePreviewCanvas");
+        renderAnimatedClipFrame(cv, clip, previewElapsed, { width: 420, height: 540, clockId: "previewClock" });
         previewTimer = setInterval(() => {
-          previewElapsed = (previewElapsed + 1) % MAX_CLIP_SECONDS;
-          drawCanvasClip(document.getElementById("explorePreviewCanvas"), clip, previewElapsed, "previewClock", "");
-        }, 1000);
+          previewElapsed = (previewElapsed + 0.25) % MAX_CLIP_SECONDS;
+          renderAnimatedClipFrame(cv, clip, previewElapsed, { width: 420, height: 540, clockId: "previewClock" });
+        }, 250);
       }
 
       function scoreClip(clip) {
@@ -1357,13 +1465,10 @@
         const clipCards = activeExploreCat === "Mentors" ? "" : clips.map((c) => `
           <article class="explore-card">
             <button type="button" class="explore-poster" data-preview-clip="${esc(c.id)}">
-              <div class="poster-top">
-                <span class="badge">${esc(c.ageGroup)}</span>
-                <span class="badge ok">60s</span>
-              </div>
+              <canvas class="poster-canvas" data-poster-clip="${esc(c.id)}" aria-hidden="true"></canvas>
               <div class="poster-overlay">
                 <span>♥ ${c.likes}</span>
-                <span>${esc(c.subject.split(" ")[0])}</span>
+                <span>60s</span>
               </div>
             </button>
             <div class="explore-caption">${esc(c.description)}</div>
@@ -1377,13 +1482,10 @@
         const personCards = people.map((p, i) => `
           <article class="explore-card">
             <button type="button" class="explore-poster" data-open-public="${i}">
-              <div class="poster-top">
-                <span class="badge">${p.isUserPublic ? "Public" : esc(p.role)}</span>
-                <span class="badge ok">Profile</span>
-              </div>
+              <canvas class="poster-canvas" data-poster-clip="c2" aria-hidden="true"></canvas>
               <div class="poster-overlay">
-                <span>${esc(p.name.split(",")[0])}</span>
-                <span>View</span>
+                <span>${p.isUserPublic ? "Public" : esc(p.role)}</span>
+                <span>Profile</span>
               </div>
             </button>
             <div class="explore-caption">${esc(p.detail)}</div>
@@ -1591,7 +1693,7 @@
         const author = store.acct?.name || "Educator";
         const handle = author.toLowerCase().replace(/[^a-z0-9]/g, "") || "educator";
         store.posts.unshift({ author, text: `${title}: ${txt}` });
-        store.clips.unshift({ id: `u_${Date.now()}`, handle, initials: author.slice(0, 2).toUpperCase(), creator: author, subject: subj, ageGroup: store.app.step_4?.ageGroup || "All Ages", description: `${title} — ${txt}`, tags: ["#edu", "#lesson"], verified: true, likes: 1, shares: 0 });
+        store.clips.unshift({ id: `u_${Date.now()}`, scene: "teacher", handle, initials: author.slice(0, 2).toUpperCase(), creator: author, subject: subj, ageGroup: store.app.step_4?.ageGroup || "All Ages", description: `${title} — ${txt}`, tags: ["#edu", "#lesson"], verified: true, likes: 1, shares: 0 });
         document.getElementById("postText").value = ""; document.getElementById("clipTitle").value = "";
         saveStore(); renderFeed();
       });
@@ -1698,6 +1800,7 @@
       syncAcct();
       renderBrowse();
       renderWizard();
+      startPosterAnimationLoop();
     })();
   </script>
 </body>
