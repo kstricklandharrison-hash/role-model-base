@@ -129,7 +129,7 @@
 
     .rate-wrap {
       display: grid;
-      grid-template-columns: 38px minmax(0, 1fr) 115px;
+      grid-template-columns: 38px minmax(0, 1fr) 125px;
       align-items: stretch;
     }
     .rate-prefix {
@@ -346,7 +346,7 @@
   <script>
     (() => {
       "use strict";
-      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v4";
+      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v5";
       const PENDING_KEY = "mentorbridge_pending_booking_v1";
 
       const STEPS = [
@@ -396,37 +396,22 @@
         "American Sign Language (ASL)", "Other"
       ];
 
-      const GRADE_RANGES = [
-        "Pre-K – K", "Grades K–2", "Grades 2–5", "Grades 2–8",
-        "Grades 3–8", "Grades 6–8", "Grades 6–12", "Grades 9–12",
-        "College / University", "K–12 & College"
-      ];
+      const AGE_GROUPS = ["Toddler", "Elementary", "Middle", "High School", "College", "Other"];
 
-      const AGE_RANGES = [
-        "Ages 4–6", "Ages 5–8", "Ages 7–11", "Ages 7–14",
-        "Ages 11–14", "Ages 12–18", "Ages 14–18",
-        "College / Young Adult (18+)", "All Ages (K–College)"
-      ];
-
-      const SUBJECT_OPTIONS = [
-        "Phonics & Early Literacy", "Reading & Language Arts (K–12)", "Creative Writing & Composition",
-        "Elementary Math (K–5)", "Pre-Algebra", "Algebra I & II", "Geometry",
-        "Trigonometry & Pre-Calculus", "Calculus (AP / College)", "Statistics (AP / College)",
-        "Biology (K–12 & College)", "Chemistry (K–12 & College)", "Physics (K–12 & College)",
-        "Earth & Environmental Science", "U.S. History", "World History",
-        "Civics, Government & Politics", "Economics (Micro / Macro)", "Computer Science & Coding",
-        "Spanish", "French", "German / Latin / Mandarin", "Study Skills & Executive Functioning",
-        "Test Prep (SAT / ACT / AP)", "College Essay & Admissions Coaching",
-        "College Humanities & Research", "College STEM & Lab Support", "Music & Band",
-        "Visual Art & Design", "Financial Literacy", "Other"
+      const BASIC_SUBJECTS = [
+        "English / Language Arts",
+        "Mathematics",
+        "Science",
+        "Social Studies",
+        "Other"
       ];
 
       const MONTHS = ["01","02","03","04","05","06","07","08","09","10","11","12"];
       const GRADES = ["Pre-K / K","1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th","11th","12th"];
       const PEOPLE = [
-        { name: "Ms. Elena Vance, M.Ed.", role: "Teacher", detail: "Writing & Homeschooling • Grades 3–8 • $45/hr" },
-        { name: "Maya Lin", role: "Mentor", detail: "Study Routines • Grades 9–12 • Online • $140/wk" },
-        { name: "Jordan Morales", role: "Mentor", detail: "Math Tutoring • Grades 4–8 • $40/hr" }
+        { name: "Ms. Elena Vance, M.Ed.", role: "Teacher", detail: "English / Language Arts • Elementary • $45/hourly" },
+        { name: "Maya Lin", role: "Mentor", detail: "Study Routines • High School • Online • $140/weekly" },
+        { name: "Jordan Morales", role: "Mentor", detail: "Mathematics • Middle • $40/hourly" }
       ];
 
       let store = {
@@ -516,26 +501,32 @@
           case 4: {
             const isOther = d.subjectCode === "Other";
             return `
-              <div class="form-row"><div class="row-label">Grades &amp; Ages:</div><div class="subgrid-2"><div class="subcell"><select name="gradeRange" required><option value="">Select grades</option>${GRADE_RANGES.map((g) => `<option ${sel("gradeRange", g)}>${g}</option>`).join("")}</select><label>${req()} (Grades served)</label></div><div class="subcell"><select name="ageRange" required><option value="">Select ages</option>${AGE_RANGES.map((a) => `<option ${sel("ageRange", a)}>${a}</option>`).join("")}</select><label>${req()} (Ages served)</label></div></div></div>
               <div class="form-row">
-                <div class="row-label">Subject &amp; Rate:</div>
+                <div class="row-label">Age Group:</div>
                 <div class="subgrid-2">
-                  <div class="subcell"><select name="subjectCode" id="subjectCodeSelect" required><option value="">Select subject</option>${SUBJECT_OPTIONS.map((s) => `<option ${sel("subjectCode", s)}>${s}</option>`).join("")}</select><label>${req()} (K–12, College, or Other)</label></div>
-                  <div class="subcell">
-                    <div class="rate-wrap">
-                      <span class="rate-prefix">$</span>
-                      <input type="number" min="1" step="0.01" name="rateAmount" required value="${v("rateAmount")}" placeholder="45" />
-                      <select name="rateUnit" required>
-                        <option value="hr" ${sel("rateUnit","hr")}>hr</option>
-                        <option value="weekly" ${sel("rateUnit","weekly")}>weekly</option>
-                        <option value="monthly" ${sel("rateUnit","monthly")}>monthly</option>
-                      </select>
-                    </div>
-                    <label>${req()} (Target rate)</label>
-                  </div>
+                  <div class="subcell"><select name="ageGroup" required><option value="">Select age group</option>${AGE_GROUPS.map((a) => `<option ${sel("ageGroup", a)}>${a}</option>`).join("")}</select><label>${req()} (Age group)</label></div>
+                  <div class="subcell"><select name="subjectCode" id="subjectCodeSelect" required><option value="">Select subject</option>${BASIC_SUBJECTS.map((s) => `<option ${sel("subjectCode", s)}>${s}</option>`).join("")}</select><label>${req()} (Subject)</label></div>
                 </div>
               </div>
-              <div class="form-row" id="otherSubjectRow" ${isOther ? "" : "hidden"}><div class="row-label">Other Subject:</div><div class="subcell"><input name="otherSubject" id="otherSubjectInput" value="${v("otherSubject")}" placeholder="Enter specialty or niche subject" /><label>${req()} (Specify)</label></div></div>
+              <div class="form-row" id="otherSubjectRow" ${isOther ? "" : "hidden"}>
+                <div class="row-label">Other Subject:</div>
+                <div class="subcell"><input name="otherSubject" id="otherSubjectInput" value="${v("otherSubject")}" placeholder="Enter subject" /><label>${req()} (Specify other subject)</label></div>
+              </div>
+              <div class="form-row">
+                <div class="row-label">Target Rate:</div>
+                <div class="subcell" style="max-width:420px;">
+                  <div class="rate-wrap">
+                    <span class="rate-prefix">$</span>
+                    <input type="number" min="1" step="0.01" name="rateAmount" required value="${v("rateAmount")}" placeholder="45" />
+                    <select name="rateUnit" required>
+                      <option value="hourly" ${sel("rateUnit","hourly")}>hourly</option>
+                      <option value="weekly" ${sel("rateUnit","weekly")}>weekly</option>
+                      <option value="monthly" ${sel("rateUnit","monthly")}>monthly</option>
+                    </select>
+                  </div>
+                  <label>${req()} (Amount &amp; pay frequency)</label>
+                </div>
+              </div>
             `;
           }
           case 5:
@@ -555,7 +546,7 @@
           case 12:
             return `<div class="form-row"><div class="row-label">Mission Statement:</div><div class="subcell"><textarea name="missionStatement" rows="4" required>${v("missionStatement")}</textarea><label>${req()} (Mission statement)</label></div></div><label class="check-box"><input type="checkbox" name="stmtCert" required ${d.stmtCert ? "checked" : ""} /><span>I certify this mission statement is true and complete.${req()}</span></label>`;
           case 13:
-            return `<div class="form-row"><div class="row-label">Languages:</div><div class="subgrid-2"><div class="subcell"><select name="language" required><option value="">Select language</option>${LANGUAGE_OPTIONS.map((l) => `<option ${sel("language", l)}>${l}</option>`).join("")}</select><label>${req()} (Primary language)</label></div><div class="subcell"><input name="proficiency" value="${v("proficiency")}" placeholder="Fluent / Conversational" /><label>(Proficiency — optional)</label></div></div></div>`;
+            return `<div class="form-row"><div class="row-label">Languages:</div><div class="subgrid-2"><div class="subcell"><select name="language" required><option value="">Select language</option>${LANGUAGE_OPTIONS.map((l) => `<option ${sel("language", l)}>${l}</option>`).join("")}</select><label>${req()} (Language)</label></div><div class="subcell"><input name="proficiency" value="${v("proficiency")}" placeholder="Fluent / Conversational" /><label>(Proficiency — optional)</label></div></div></div>`;
           case 14:
             return `<div class="form-row"><div class="row-label">Reference:</div><div class="subgrid-4"><div class="subcell"><input name="refName" required value="${v("refName")}" /><label>${req()} (Name)</label></div><div class="subcell"><input name="refRelation" required value="${v("refRelation")}" /><label>${req()} (Relationship)</label></div><div class="subcell"><input type="tel" name="refPhone" required value="${v("refPhone")}" /><label>${req()} (Phone)</label></div><div class="subcell"><input type="email" name="refEmail" required value="${v("refEmail")}" /><label>${req()} (Email)</label></div></div></div>`;
           case 15:
@@ -574,7 +565,7 @@
               let preview = "";
               if (i === 4 && sec.rateAmount) {
                 const subj = sec.subjectCode === "Other" ? sec.otherSubject : sec.subjectCode;
-                preview = [subj, sec.gradeRange, sec.ageRange, `$${sec.rateAmount}/${sec.rateUnit || "hr"}`].filter(Boolean).join(" • ");
+                preview = [sec.ageGroup, subj, `$${sec.rateAmount} ${sec.rateUnit || "hourly"}`].filter(Boolean).join(" • ");
               } else if (i === 9) preview = (sec.files || []).length ? `${sec.files.length} file(s)` : "No files";
               else if (i === 17) preview = [sec.front?.name && `Front: ${sec.front.name}`, sec.back?.name && `Back: ${sec.back.name}`].filter(Boolean).join(" • ") || "No ID files";
               else preview = Object.values(sec).filter((x) => typeof x === "string" && x.trim()).join(" • ") || "Not entered";
@@ -658,7 +649,7 @@
       function isComplete(idx, d) {
         if (!REQUIRED_STEPS.has(idx)) return true;
         if (!d) return false;
-        if (idx === 4) return Boolean(d.gradeRange && d.ageRange && d.subjectCode && d.rateAmount && d.rateUnit && (d.subjectCode !== "Other" || d.otherSubject));
+        if (idx === 4) return Boolean(d.ageGroup && d.subjectCode && d.rateAmount && d.rateUnit && (d.subjectCode !== "Other" || d.otherSubject));
         if (idx === 9) return Array.isArray(d.files) && d.files.length > 0;
         if (idx === 12) return !!(d.missionStatement && d.stmtCert);
         if (idx === 15) return !!d.suppCert;
@@ -765,7 +756,7 @@
           const s4 = store.app.step_4 || {};
           const subj = s4.subjectCode === "Other" ? s4.otherSubject : s4.subjectCode;
           if (subj) lines.push(`Subject: ${subj}`);
-          if (s4.rateAmount) lines.push(`Target rate: $${s4.rateAmount}/${s4.rateUnit || "hr"}`);
+          if (s4.rateAmount) lines.push(`Target rate: $${s4.rateAmount} ${s4.rateUnit || "hourly"}`);
         }
         const det = document.getElementById("acctDetails");
         det.hidden = !lines.length;
