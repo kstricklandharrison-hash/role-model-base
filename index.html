@@ -346,7 +346,7 @@
   <script>
     (() => {
       "use strict";
-      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v5";
+      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v6";
       const PENDING_KEY = "mentorbridge_pending_booking_v1";
 
       const STEPS = [
@@ -374,6 +374,13 @@
       ];
 
       const REQUIRED_STEPS = new Set([0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 13, 14, 15, 17, 18, 20]);
+
+      const DEGREE_OPTIONS = [
+        "Associate Degree",
+        "Bachelor’s Degree",
+        "Master’s Degree",
+        "Doctoral Degree"
+      ];
 
       const US_STATES = [
         "AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME",
@@ -534,7 +541,7 @@
           case 6:
             return `<div class="form-row"><div class="row-label">Experience:</div><div class="subgrid-2"><div class="subcell"><select name="yearsExp" required><option value="">Select years</option>${YEARS_EXP_OPTIONS.map((y) => `<option ${sel("yearsExp", y)}>${y}</option>`).join("")}</select><label>${req()} (Years)</label></div><div class="subcell"><input name="recentRole" required value="${v("recentRole")}" /><label>${req()} (Most recent role)</label></div></div></div><div class="form-row"><div class="row-label">Summary:</div><div class="subcell"><textarea name="expSummary" rows="4" required>${v("expSummary")}</textarea><label>${req()} (Duties &amp; outcomes)</label></div></div>`;
           case 7:
-            return `<div class="form-row"><div class="row-label">Education:</div><div class="subgrid-3"><div class="subcell"><input name="degree" required value="${v("degree")}" /><label>${req()} (Degree)</label></div><div class="subcell"><input name="institution" required value="${v("institution")}" /><label>${req()} (Institution)</label></div><div class="subcell"><input name="gradYear" value="${v("gradYear")}" /><label>(Year)</label></div></div></div>`;
+            return `<div class="form-row"><div class="row-label">Education:</div><div class="subgrid-3"><div class="subcell"><select name="degree" required><option value="">Select degree</option>${DEGREE_OPTIONS.map((deg) => `<option ${sel("degree", deg)}>${deg}</option>`).join("")}</select><label>${req()} (Degree)</label></div><div class="subcell"><input name="institution" required value="${v("institution")}" /><label>${req()} (Institution)</label></div><div class="subcell"><input name="gradYear" value="${v("gradYear")}" /><label>(Year)</label></div></div></div>`;
           case 8:
             return `<div class="form-row"><div class="row-label">Education (cont.):</div><div class="subcell"><textarea name="eduCont" rows="3">${v("eduCont")}</textarea><label>(Additional coursework or GPA notes)</label></div></div>`;
           case 9:
@@ -550,7 +557,21 @@
           case 14:
             return `<div class="form-row"><div class="row-label">Reference:</div><div class="subgrid-4"><div class="subcell"><input name="refName" required value="${v("refName")}" /><label>${req()} (Name)</label></div><div class="subcell"><input name="refRelation" required value="${v("refRelation")}" /><label>${req()} (Relationship)</label></div><div class="subcell"><input type="tel" name="refPhone" required value="${v("refPhone")}" /><label>${req()} (Phone)</label></div><div class="subcell"><input type="email" name="refEmail" required value="${v("refEmail")}" /><label>${req()} (Email)</label></div></div></div>`;
           case 15:
-            return `<div class="form-row"><div class="row-label">Supplemental Link:</div><div class="subcell"><input name="supplementalUrl" value="${v("supplementalUrl")}" /><label>(Portfolio or resume URL)</label></div></div><label class="check-box"><input type="checkbox" name="suppCert" required ${d.suppCert ? "checked" : ""} /><span>I certify supplemental materials are my own work.${req()}</span></label>`;
+            return `
+              <div class="form-row">
+                <div class="row-label">Supplemental Link:</div>
+                <div class="subcell"><input type="url" name="supplementalUrl" value="${v("supplementalUrl")}" placeholder="https://..." /><label>(Portfolio or resume URL — optional)</label></div>
+              </div>
+              <div class="form-row">
+                <div class="row-label">Supplemental Doc:</div>
+                <div class="upload-box">
+                  <input type="file" id="suppFileInput" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" />
+                  <div id="suppFileList"></div>
+                  <div class="muted">Optional: upload a document instead of (or in addition to) a URL.</div>
+                </div>
+              </div>
+              <label class="check-box"><input type="checkbox" name="suppCert" required ${d.suppCert ? "checked" : ""} /><span>I certify supplemental materials are my own work.${req()}</span></label>
+            `;
           case 16:
             return `<div class="form-row"><div class="row-label">Additional Info:</div><div class="subcell"><textarea name="additionalInfo" rows="3">${v("additionalInfo")}</textarea><label>(Optional)</label></div></div>`;
           case 17:
@@ -567,6 +588,7 @@
                 const subj = sec.subjectCode === "Other" ? sec.otherSubject : sec.subjectCode;
                 preview = [sec.ageGroup, subj, `$${sec.rateAmount} ${sec.rateUnit || "hourly"}`].filter(Boolean).join(" • ");
               } else if (i === 9) preview = (sec.files || []).length ? `${sec.files.length} file(s)` : "No files";
+              else if (i === 15) preview = [sec.supplementalUrl && `URL: ${sec.supplementalUrl}`, sec.file?.name && `Doc: ${sec.file.name}`].filter(Boolean).join(" • ") || "Optional (none provided)";
               else if (i === 17) preview = [sec.front?.name && `Front: ${sec.front.name}`, sec.back?.name && `Back: ${sec.back.name}`].filter(Boolean).join(" • ") || "No ID files";
               else preview = Object.values(sec).filter((x) => typeof x === "string" && x.trim()).join(" • ") || "Not entered";
               return `<div class="review-row"><div><strong>${i + 1}. ${esc(label)}</strong><div class="muted">${esc(preview)}</div></div><button type="button" class="btn btn-sm" data-jump-step="${i}">Edit</button></div>`;
@@ -616,6 +638,16 @@
             saveStore(); renderFileList("credFilesList", next, "step_9", "files"); inp.value = "";
           });
         }
+        if (idx === 15) {
+          const cur = store.app.step_15 || { supplementalUrl: "", file: null, suppCert: false };
+          renderFileList("suppFileList", cur.file ? [cur.file] : [], "step_15", "file");
+          const inp = document.getElementById("suppFileInput");
+          inp?.addEventListener("change", () => {
+            const f = inp.files[0]; if (!f) return;
+            store.app.step_15 = { ...(store.app.step_15 || {}), file: { name: f.name, size: f.size } };
+            saveStore(); renderFileList("suppFileList", [store.app.step_15.file], "step_15", "file"); inp.value = "";
+          });
+        }
         if (idx === 17) {
           const cur = store.app.step_17 || { front: null, back: null };
           renderFileList("idFrontList", cur.front ? [cur.front] : [], "step_17", "front");
@@ -639,6 +671,14 @@
         const form = document.getElementById("stepForm");
         if (idx === 20) return { finalConfirm: !!form.querySelector('[name="finalConfirm"]')?.checked };
         if (idx === 9) return { files: [...(store.app.step_9?.files || [])], certNotes: String(new FormData(form).get("certNotes") || "").trim() };
+        if (idx === 15) {
+          const fd = new FormData(form);
+          return {
+            supplementalUrl: String(fd.get("supplementalUrl") || "").trim(),
+            file: store.app.step_15?.file || null,
+            suppCert: !!form.querySelector('[name="suppCert"]')?.checked
+          };
+        }
         if (idx === 17) return { front: store.app.step_17?.front || null, back: store.app.step_17?.back || null };
         const obj = {};
         new FormData(form).forEach((val, k) => { obj[k] = String(val).trim(); });
@@ -854,6 +894,9 @@
             const files = [...(store.app.step_9?.files || [])]; files.splice(i, 1);
             store.app.step_9 = { ...(store.app.step_9 || {}), files };
             saveStore(); renderFileList("credFilesList", files, "step_9", "files");
+          } else if (b === "step_15") {
+            store.app.step_15 = { ...(store.app.step_15 || {}), file: null };
+            saveStore(); renderFileList("suppFileList", [], "step_15", "file");
           } else {
             store.app.step_17 = { ...(store.app.step_17 || {}), [slot]: null };
             saveStore(); renderFileList(slot === "front" ? "idFrontList" : "idBackList", [], "step_17", slot);
