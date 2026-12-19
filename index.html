@@ -127,20 +127,8 @@
     .subgrid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .subcell label { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
 
-    .rate-wrap {
-      display: grid;
-      grid-template-columns: 38px minmax(0, 1fr) 125px;
-      align-items: stretch;
-    }
-    .rate-prefix {
-      display: grid;
-      place-items: center;
-      background: #e9eff5;
-      border: 1px solid #95a6b8;
-      border-right: 0;
-      font-weight: 800;
-      color: var(--ink);
-    }
+    .rate-wrap { display: grid; grid-template-columns: 38px minmax(0, 1fr) 125px; align-items: stretch; }
+    .rate-prefix { display: grid; place-items: center; background: #e9eff5; border: 1px solid #95a6b8; border-right: 0; font-weight: 800; color: var(--ink); }
     .rate-wrap input { border-right: 0; }
 
     input, select, textarea {
@@ -183,8 +171,66 @@
     .dob-row { display: grid; grid-template-columns: 1fr 0.85fr 1.1fr; gap: 8px; }
     .review-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); background: #f7f9fb; margin-bottom: 8px; font-size: 0.86rem; }
 
+    /* Creator-inspired 3-column educator hub (keeps portal palette) */
+    .hub {
+      display: grid;
+      grid-template-columns: 215px minmax(0, 1fr) 265px;
+      flex: 1;
+      min-height: calc(100vh - 102px);
+    }
+    .hub-nav {
+      background: #f7f9fb;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hub-nav-btn {
+      width: 100%; border: 0; border-bottom: 1px solid #e6ecf2; background: transparent;
+      color: var(--ink); text-align: left; padding: 11px 16px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .hub-nav-btn:hover { background: #e9eff5; }
+    .hub-nav-btn.active { background: #dff0fc; color: #0b3c61; font-weight: 800; box-shadow: inset 3px 0 0 var(--blue); }
+    .hub-me { border-top: 1px solid var(--line); padding: 12px 16px; background: var(--bar); font-size: 0.8rem; }
+
+    .hub-center { padding: 20px 24px 64px; display: grid; gap: 16px; align-content: start; }
+    .story-strip {
+      display: flex; gap: 14px; overflow-x: auto; padding: 12px 14px;
+      border: 1px solid var(--line); background: #f7f9fb;
+    }
+    .story-chip { display: grid; justify-items: center; gap: 4px; font-size: 0.72rem; flex-shrink: 0; }
+    .avatar-ring {
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--blue);
+      background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.82rem;
+    }
+    .avatar-ring.live { border-color: var(--green); }
+
+    .composer { border: 1px solid var(--line); border-left: 4px solid var(--blue); background: #f7f9fb; padding: 14px; display: grid; gap: 10px; }
+    .composer-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .feed-post { border: 1px solid var(--line); background: #fff; padding: 14px; display: grid; gap: 8px; }
+    .feed-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { display: inline-block; padding: 2px 8px; font-size: 0.72rem; font-weight: 800; background: #e7edf2; color: var(--ink); border: 1px solid var(--line); }
+
+    .hub-right {
+      background: #f7f9fb;
+      border-left: 1px solid var(--line);
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+    .side-box { border: 1px solid var(--line); background: #fff; padding: 12px; display: grid; gap: 8px; }
+    .side-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); }
+    .mini-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; }
+    .avatar-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .avatar-sm { width: 32px; height: 32px; border-radius: 50%; background: var(--bar); border: 1px solid var(--line); display: grid; place-items: center; font-size: 0.7rem; font-weight: 800; }
+
+    @media (max-width: 1020px) {
+      .hub { grid-template-columns: 190px minmax(0, 1fr); }
+      .hub-right { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); }
+    }
     @media (max-width: 860px) {
-      .workspace { grid-template-columns: 1fr; }
+      .workspace, .hub { grid-template-columns: 1fr; }
       .rail-list { max-height: 170px; }
       .form-row { grid-template-columns: 1fr; gap: 6px; }
       .subgrid-4, .subgrid-3, .subgrid-2, .dob-row, .rate-wrap { grid-template-columns: 1fr; }
@@ -317,25 +363,118 @@
         <div id="browseMsg" class="ok-box" style="margin-top:14px;" hidden></div>
       </section>
 
-      <!-- ACCOUNT -->
-      <section id="page-account" class="plain-wrap" hidden>
-        <h1 id="acctName" style="margin:0 0 6px;">No account yet</h1>
-        <p class="muted" id="acctMeta" style="margin-bottom:14px;">Sign up or save an application draft.</p>
-
-        <div id="screeningNotice" class="disclaimer-box" hidden></div>
-        <div id="emailSimBox" class="email-box" hidden></div>
-        <div id="acctDetails" class="card" style="margin-bottom:16px;" hidden></div>
-
-        <div class="cta-row" style="margin-bottom:12px;">
-          <button type="button" class="btn btn-primary" id="createPublicAcctBtn" disabled>Create Public Account</button>
-          <button type="button" class="btn" id="editAcctBtn">Edit / Continue</button>
-          <button type="button" class="btn" id="signOutBtn">Sign Out</button>
+      <!-- ACCOUNT (Parent view + Creator-inspired Teacher/Mentor Hub) -->
+      <section id="page-account" hidden>
+        <div id="parentAccountView" class="plain-wrap" hidden>
+          <h1 id="parentAcctName" style="margin:0 0 6px;">Parent / Guardian Account</h1>
+          <p class="muted" id="parentAcctMeta" style="margin-bottom:14px;"></p>
+          <div id="parentAcctDetails" class="card" style="margin-bottom:16px;"></div>
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary" id="parentEditBtn">Edit Household</button>
+            <button type="button" class="btn" data-go="browse">Browse Educators</button>
+            <button type="button" class="btn" id="parentSignOutBtn">Sign Out</button>
+          </div>
         </div>
 
-        <div id="screeningDemoControls" class="dock-group" hidden>
-          <span class="muted">Demo screening outcome:</span>
-          <button type="button" class="btn btn-sm" id="simPassBtn">Simulate: Passed</button>
-          <button type="button" class="btn btn-sm" id="simFailBtn">Simulate: Did Not Pass</button>
+        <div id="educatorHubView" class="hub">
+          <aside class="hub-nav" aria-label="Educator sections">
+            <div>
+              <div class="rail-head">Educator Hub</div>
+              <button type="button" class="hub-nav-btn active" data-hub="feed">Feed &amp; Updates</button>
+              <button type="button" class="hub-nav-btn" data-hub="profile">Public Profile</button>
+              <button type="button" class="hub-nav-btn" data-hub="resources">Lesson Notes</button>
+              <button type="button" class="hub-nav-btn" data-hub="screening">Background Check</button>
+              <button type="button" class="hub-nav-btn" data-hub="application">Application (21 Steps)</button>
+            </div>
+            <div class="hub-me">
+              <strong id="hubMeName">Guest Educator</strong>
+              <div class="muted" id="hubMeStatus">Draft</div>
+              <button type="button" class="btn btn-sm" style="margin-top:8px;" id="signOutBtn">Sign Out</button>
+            </div>
+          </aside>
+
+          <main class="hub-center">
+            <div id="screeningNotice" class="disclaimer-box" hidden></div>
+            <div id="emailSimBox" class="email-box" hidden></div>
+
+            <div class="story-strip" aria-label="Active mentors">
+              <div class="story-chip"><div class="avatar-ring live">EV</div><span>Elena</span></div>
+              <div class="story-chip"><div class="avatar-ring live">ML</div><span>Maya</span></div>
+              <div class="story-chip"><div class="avatar-ring">JM</div><span>Jordan</span></div>
+              <div class="story-chip"><div class="avatar-ring">DK</div><span>Devon</span></div>
+              <div class="story-chip"><div class="avatar-ring">SR</div><span>Samira</span></div>
+            </div>
+
+            <div id="hub-panel-feed">
+              <form id="postForm" class="composer">
+                <div class="feed-head">
+                  <strong>Post Educational Update</strong>
+                  <span class="badge">Public • Educational Purposes</span>
+                </div>
+                <textarea id="postText" rows="3" placeholder="Share a study tip, office hours, or reading list..."></textarea>
+                <div class="composer-foot">
+                  <button type="submit" class="btn btn-primary" id="publishPostBtn" disabled>Publish Post (Locked)</button>
+                  <button type="button" class="btn btn-primary" id="createPublicAcctBtn" disabled>Create Public Account</button>
+                </div>
+              </form>
+              <div id="hubFeedList" style="display:grid; gap:12px; margin-top:14px;"></div>
+            </div>
+
+            <div id="hub-panel-profile" hidden>
+              <div class="card">
+                <strong id="pubProfileName">Pending Public Profile</strong>
+                <div class="muted" id="pubProfileMeta">Complete your application and clear screening to publish.</div>
+                <p id="pubProfileMission" style="margin:10px 0 0; font-size:0.9rem;"></p>
+              </div>
+            </div>
+
+            <div id="hub-panel-resources" hidden>
+              <div class="card">
+                <strong>Uploaded Credentials &amp; Supplemental Materials</strong>
+                <div class="muted" id="hubDocsSummary">No files recorded yet.</div>
+              </div>
+            </div>
+
+            <div id="hub-panel-screening" hidden>
+              <div class="card">
+                <strong>Screening &amp; Email Simulation</strong>
+                <div class="muted" style="margin-bottom:10px;">Test how the email hyperlink and account lock behave.</div>
+                <div class="dock-group">
+                  <button type="button" class="btn btn-sm" id="simPendingBtn">Pending</button>
+                  <button type="button" class="btn btn-sm" id="simPassBtn">Simulate: Passed</button>
+                  <button type="button" class="btn btn-sm" id="simFailBtn">Simulate: Did Not Pass</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="hub-panel-application" hidden>
+              <div class="card">
+                <strong>21-Step Employment Application</strong>
+                <div class="muted" id="hubAppSummary" style="margin-bottom:10px;"></div>
+                <button type="button" class="btn btn-primary" id="editAcctBtn">Open Application Wizard</button>
+              </div>
+            </div>
+          </main>
+
+          <aside class="hub-right">
+            <div class="side-box">
+              <div class="side-title">Online Educators</div>
+              <div class="avatar-grid">
+                <span class="avatar-sm">EV</span><span class="avatar-sm">ML</span><span class="avatar-sm">JM</span>
+                <span class="avatar-sm">DK</span><span class="avatar-sm">SR</span><span class="avatar-sm">AL</span>
+              </div>
+            </div>
+            <div class="side-box">
+              <div class="side-title">Suggested Mentors</div>
+              <div class="mini-row"><span><strong>Ms. Elena Vance</strong><br><span class="muted">English / ELA</span></span><button type="button" class="btn btn-sm" data-go="browse">View</button></div>
+              <div class="mini-row"><span><strong>Maya Lin</strong><br><span class="muted">Study Skills</span></span><button type="button" class="btn btn-sm" data-go="browse">View</button></div>
+              <div class="mini-row"><span><strong>Jordan Morales</strong><br><span class="muted">Mathematics</span></span><button type="button" class="btn btn-sm" data-go="browse">View</button></div>
+            </div>
+            <div class="side-box">
+              <div class="side-title">Account Snapshot</div>
+              <div id="acctDetails" class="muted">Sign up or save an application draft.</div>
+            </div>
+          </aside>
         </div>
       </section>
     </div>
@@ -346,73 +485,23 @@
   <script>
     (() => {
       "use strict";
-      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v6";
+      const STORAGE_KEY = "mentorbridge_applitrack_inspired_v7";
       const PENDING_KEY = "mentorbridge_pending_booking_v1";
 
       const STEPS = [
-        "Personal Info",
-        "Current Employment Status",
-        "Postal Address",
-        "Vacancy Desired",
-        "Position Desired",
-        "Referral Source",
-        "Experience",
-        "Education",
-        "Education (cont.)",
-        "Certifications",
-        "Extracurricular",
-        "License",
-        "Mission Statement [Certified]",
-        "Language Skills",
-        "References",
-        "Supplemental Materials [Certified]",
-        "Additional Information",
-        "ID / Driver's License",
-        "Legal Information",
-        "EEO Form",
-        "Confirmation"
+        "Personal Info","Current Employment Status","Postal Address","Vacancy Desired","Position Desired",
+        "Referral Source","Experience","Education","Education (cont.)","Certifications","Extracurricular",
+        "License","Mission Statement [Certified]","Language Skills","References","Supplemental Materials [Certified]",
+        "Additional Information","ID / Driver's License","Legal Information","EEO Form","Confirmation"
       ];
-
       const REQUIRED_STEPS = new Set([0, 1, 2, 3, 4, 5, 6, 7, 9, 12, 13, 14, 15, 17, 18, 20]);
-
-      const DEGREE_OPTIONS = [
-        "Associate Degree",
-        "Bachelor’s Degree",
-        "Master’s Degree",
-        "Doctoral Degree"
-      ];
-
-      const US_STATES = [
-        "AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME",
-        "MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI",
-        "SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"
-      ];
-
-      const TIME_ZONES = [
-        "EST / EDT (Eastern)", "CST / CDT (Central)", "MST / MDT (Mountain)",
-        "PST / PDT (Pacific)", "AKST / AKDT (Alaska)", "HST (Hawaii-Aleutian)"
-      ];
-
-      const YEARS_EXP_OPTIONS = [
-        "< 1 year", "1–2 years", "3–5 years", "6–10 years", "11–15 years", "15+ years"
-      ];
-
-      const LANGUAGE_OPTIONS = [
-        "English", "Spanish", "French", "Mandarin Chinese", "Cantonese", "Vietnamese",
-        "Tagalog", "Arabic", "Korean", "Hindi", "Portuguese", "Haitian Creole",
-        "American Sign Language (ASL)", "Other"
-      ];
-
-      const AGE_GROUPS = ["Toddler", "Elementary", "Middle", "High School", "College", "Other"];
-
-      const BASIC_SUBJECTS = [
-        "English / Language Arts",
-        "Mathematics",
-        "Science",
-        "Social Studies",
-        "Other"
-      ];
-
+      const DEGREE_OPTIONS = ["Associate Degree","Bachelor’s Degree","Master’s Degree","Doctoral Degree"];
+      const US_STATES = ["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
+      const TIME_ZONES = ["EST / EDT (Eastern)","CST / CDT (Central)","MST / MDT (Mountain)","PST / PDT (Pacific)","AKST / AKDT (Alaska)","HST (Hawaii-Aleutian)"];
+      const YEARS_EXP_OPTIONS = ["< 1 year","1–2 years","3–5 years","6–10 years","11–15 years","15+ years"];
+      const LANGUAGE_OPTIONS = ["English","Spanish","French","Mandarin Chinese","Cantonese","Vietnamese","Tagalog","Arabic","Korean","Hindi","Portuguese","Haitian Creole","American Sign Language (ASL)","Other"];
+      const AGE_GROUPS = ["Toddler","Elementary","Middle","High School","College","Other"];
+      const BASIC_SUBJECTS = ["English / Language Arts","Mathematics","Science","Social Studies","Other"];
       const MONTHS = ["01","02","03","04","05","06","07","08","09","10","11","12"];
       const GRADES = ["Pre-K / K","1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th","11th","12th"];
       const PEOPLE = [
@@ -428,7 +517,10 @@
         completedSteps: [],
         submitted: false,
         screeningStatus: "pending",
-        publicAccountCreated: false
+        publicAccountCreated: false,
+        posts: [
+          { author: "Ms. Elena Vance, M.Ed.", text: "Weekly reading prompt: pick one paragraph from a chapter book and summarize the main claim in one sentence." }
+        ]
       };
       try { store = { ...store, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; } catch {}
       let selectedRole = store.acct?.role || "Independent Teacher / Mentor";
@@ -442,6 +534,7 @@
 
       function setMsg(id, text = "") {
         const el = document.getElementById(id);
+        if (!el) return;
         el.hidden = !text;
         el.textContent = text;
       }
@@ -449,10 +542,7 @@
       function renderFileList(containerId, files = [], bucket, slot) {
         const el = document.getElementById(containerId);
         if (!el) return;
-        if (!files.length) {
-          el.innerHTML = `<div class="muted">No file attached.</div>`;
-          return;
-        }
+        if (!files.length) { el.innerHTML = `<div class="muted">No file attached.</div>`; return; }
         el.innerHTML = files.map((f, i) => `
           <div class="file-pill">
             <span>${esc(f.name)} (${Math.max(1, Math.round((f.size || 0) / 1024))} KB)</span>
@@ -466,82 +556,44 @@
         const sel = (k, o) => (d[k] === o ? "selected" : "");
         switch (idx) {
           case 0:
-            return `
-              <div class="callout">
-                <div class="callout-title">Please enter all required information.</div>
-                <div class="muted">Use your legal name as it appears on transcripts, licenses, and ID.</div>
-              </div>
-              <div class="form-row">
-                <div class="row-label">Legal Name:</div>
-                <div class="subgrid-4">
-                  <div class="subcell"><input name="firstName" required value="${v("firstName")}" /><label>${req()} (First)</label></div>
-                  <div class="subcell"><input name="middleInitial" maxlength="2" value="${v("middleInitial")}" /><label>(Middle Initial)</label></div>
-                  <div class="subcell"><input name="lastName" required value="${v("lastName")}" /><label>${req()} (Last)</label></div>
-                  <div class="subcell"><select name="suffix"><option value="">—</option><option ${sel("suffix","Jr.")}>Jr.</option><option ${sel("suffix","Sr.")}>Sr.</option><option ${sel("suffix","II")}>II</option><option ${sel("suffix","III")}>III</option></select><label>(Suffix)</label></div>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="row-label">Contact Info:</div>
-                <div class="subgrid-2">
-                  <div class="subcell"><input type="email" name="email" required value="${v("email")}" /><label>${req()} (Email)</label></div>
-                  <div class="subcell"><input type="tel" name="phone" required value="${v("phone")}" /><label>${req()} (Phone)</label></div>
-                </div>
-              </div>
-            `;
+            return `<div class="callout"><div class="callout-title">Please enter all required information.</div><div class="muted">Use your legal name as it appears on transcripts, licenses, and ID.</div></div>
+              <div class="form-row"><div class="row-label">Legal Name:</div><div class="subgrid-4">
+                <div class="subcell"><input name="firstName" required value="${v("firstName")}" /><label>${req()} (First)</label></div>
+                <div class="subcell"><input name="middleInitial" maxlength="2" value="${v("middleInitial")}" /><label>(Middle Initial)</label></div>
+                <div class="subcell"><input name="lastName" required value="${v("lastName")}" /><label>${req()} (Last)</label></div>
+                <div class="subcell"><select name="suffix"><option value="">—</option><option ${sel("suffix","Jr.")}>Jr.</option><option ${sel("suffix","Sr.")}>Sr.</option><option ${sel("suffix","II")}>II</option><option ${sel("suffix","III")}>III</option></select><label>(Suffix)</label></div>
+              </div></div>
+              <div class="form-row"><div class="row-label">Contact Info:</div><div class="subgrid-2">
+                <div class="subcell"><input type="email" name="email" required value="${v("email")}" /><label>${req()} (Email)</label></div>
+                <div class="subcell"><input type="tel" name="phone" required value="${v("phone")}" /><label>${req()} (Phone)</label></div>
+              </div></div>`;
           case 1:
             return `<div class="form-row"><div class="row-label">Employment Status:</div><div class="subcell"><select name="empStatus" required><option value="">Select</option><option ${sel("empStatus","Employed full-time")}>Employed full-time</option><option ${sel("empStatus","Employed part-time")}>Employed part-time</option><option ${sel("empStatus","Independent educator / contractor")}>Independent educator / contractor</option><option ${sel("empStatus","Seeking new placement")}>Seeking new placement</option></select><label>${req()} (Current status)</label></div></div><div class="form-row"><div class="row-label">Current Employer:</div><div class="subcell"><input name="currentEmployer" value="${v("currentEmployer")}" /><label>(School, district, or program)</label></div></div>`;
           case 2:
-            return `
-              <div class="form-row"><div class="row-label">Street Address:</div><div class="subcell"><input name="street" required value="${v("street")}" /><label>${req()} (Street)</label></div></div>
-              <div class="form-row">
-                <div class="row-label">City / State / TZ:</div>
-                <div class="subgrid-3">
-                  <div class="subcell"><input name="city" required value="${v("city")}" /><label>${req()} (City)</label></div>
-                  <div class="subcell"><select name="state" required><option value="">Select state</option>${US_STATES.map((st) => `<option ${sel("state", st)}>${st}</option>`).join("")}</select><label>${req()} (State)</label></div>
-                  <div class="subcell"><select name="timeZone" required><option value="">Select time zone</option>${TIME_ZONES.map((tz) => `<option ${sel("timeZone", tz)}>${tz}</option>`).join("")}</select><label>${req()} (Time Zone)</label></div>
-                </div>
-              </div>
-              <div class="form-row"><div class="row-label">Postal Code:</div><div class="subcell" style="max-width:220px;"><input name="zip" required value="${v("zip")}" /><label>${req()} (ZIP)</label></div></div>
-            `;
+            return `<div class="form-row"><div class="row-label">Street Address:</div><div class="subcell"><input name="street" required value="${v("street")}" /><label>${req()} (Street)</label></div></div>
+              <div class="form-row"><div class="row-label">City / State / TZ:</div><div class="subgrid-3">
+                <div class="subcell"><input name="city" required value="${v("city")}" /><label>${req()} (City)</label></div>
+                <div class="subcell"><select name="state" required><option value="">Select state</option>${US_STATES.map((st)=>`<option ${sel("state",st)}>${st}</option>`).join("")}</select><label>${req()} (State)</label></div>
+                <div class="subcell"><select name="timeZone" required><option value="">Select time zone</option>${TIME_ZONES.map((tz)=>`<option ${sel("timeZone",tz)}>${tz}</option>`).join("")}</select><label>${req()} (Time Zone)</label></div>
+              </div></div>
+              <div class="form-row"><div class="row-label">Postal Code:</div><div class="subcell" style="max-width:220px;"><input name="zip" required value="${v("zip")}" /><label>${req()} (ZIP)</label></div></div>`;
           case 3:
             return `<div class="form-row"><div class="row-label">Vacancy Desired:</div><div class="subgrid-2"><div class="subcell"><select name="vacancyType" required><option value="">Select</option><option ${sel("vacancyType","Independent Tutoring")}>Independent Tutoring</option><option ${sel("vacancyType","Homeschool Support")}>Homeschool Support</option><option ${sel("vacancyType","Youth Mentorship")}>Youth Mentorship</option><option ${sel("vacancyType","Both Tutoring & Mentorship")}>Both Tutoring &amp; Mentorship</option></select><label>${req()} (Track)</label></div><div class="subcell"><select name="format" required><option value="">Select</option><option ${sel("format","Online")}>Online</option><option ${sel("format","In person")}>In person</option><option ${sel("format","Both")}>Both</option></select><label>${req()} (Format)</label></div></div></div>`;
           case 4: {
             const isOther = d.subjectCode === "Other";
-            return `
-              <div class="form-row">
-                <div class="row-label">Age Group:</div>
-                <div class="subgrid-2">
-                  <div class="subcell"><select name="ageGroup" required><option value="">Select age group</option>${AGE_GROUPS.map((a) => `<option ${sel("ageGroup", a)}>${a}</option>`).join("")}</select><label>${req()} (Age group)</label></div>
-                  <div class="subcell"><select name="subjectCode" id="subjectCodeSelect" required><option value="">Select subject</option>${BASIC_SUBJECTS.map((s) => `<option ${sel("subjectCode", s)}>${s}</option>`).join("")}</select><label>${req()} (Subject)</label></div>
-                </div>
-              </div>
-              <div class="form-row" id="otherSubjectRow" ${isOther ? "" : "hidden"}>
-                <div class="row-label">Other Subject:</div>
-                <div class="subcell"><input name="otherSubject" id="otherSubjectInput" value="${v("otherSubject")}" placeholder="Enter subject" /><label>${req()} (Specify other subject)</label></div>
-              </div>
-              <div class="form-row">
-                <div class="row-label">Target Rate:</div>
-                <div class="subcell" style="max-width:420px;">
-                  <div class="rate-wrap">
-                    <span class="rate-prefix">$</span>
-                    <input type="number" min="1" step="0.01" name="rateAmount" required value="${v("rateAmount")}" placeholder="45" />
-                    <select name="rateUnit" required>
-                      <option value="hourly" ${sel("rateUnit","hourly")}>hourly</option>
-                      <option value="weekly" ${sel("rateUnit","weekly")}>weekly</option>
-                      <option value="monthly" ${sel("rateUnit","monthly")}>monthly</option>
-                    </select>
-                  </div>
-                  <label>${req()} (Amount &amp; pay frequency)</label>
-                </div>
-              </div>
-            `;
+            return `<div class="form-row"><div class="row-label">Age Group:</div><div class="subgrid-2">
+              <div class="subcell"><select name="ageGroup" required><option value="">Select age group</option>${AGE_GROUPS.map((a)=>`<option ${sel("ageGroup",a)}>${a}</option>`).join("")}</select><label>${req()} (Age group)</label></div>
+              <div class="subcell"><select name="subjectCode" id="subjectCodeSelect" required><option value="">Select subject</option>${BASIC_SUBJECTS.map((s)=>`<option ${sel("subjectCode",s)}>${s}</option>`).join("")}</select><label>${req()} (Subject)</label></div>
+            </div></div>
+            <div class="form-row" id="otherSubjectRow" ${isOther ? "" : "hidden"}><div class="row-label">Other Subject:</div><div class="subcell"><input name="otherSubject" id="otherSubjectInput" value="${v("otherSubject")}" placeholder="Enter subject" /><label>${req()} (Specify other subject)</label></div></div>
+            <div class="form-row"><div class="row-label">Target Rate:</div><div class="subcell" style="max-width:420px;"><div class="rate-wrap"><span class="rate-prefix">$</span><input type="number" min="1" step="0.01" name="rateAmount" required value="${v("rateAmount")}" placeholder="45" /><select name="rateUnit" required><option value="hourly" ${sel("rateUnit","hourly")}>hourly</option><option value="weekly" ${sel("rateUnit","weekly")}>weekly</option><option value="monthly" ${sel("rateUnit","monthly")}>monthly</option></select></div><label>${req()} (Amount &amp; pay frequency)</label></div></div>`;
           }
           case 5:
             return `<div class="form-row"><div class="row-label">Referral Source:</div><div class="subgrid-2"><div class="subcell"><select name="referralSource" required><option value="">Select</option><option ${sel("referralSource","Job Board")}>Job Board</option><option ${sel("referralSource","Educator Referral")}>Educator Referral</option><option ${sel("referralSource","Parent / Family Referral")}>Parent / Family Referral</option><option ${sel("referralSource","Search / Social")}>Search / Social</option></select><label>${req()} (Source)</label></div><div class="subcell"><input name="referrerName" value="${v("referrerName")}" /><label>(Referrer name)</label></div></div></div>`;
           case 6:
-            return `<div class="form-row"><div class="row-label">Experience:</div><div class="subgrid-2"><div class="subcell"><select name="yearsExp" required><option value="">Select years</option>${YEARS_EXP_OPTIONS.map((y) => `<option ${sel("yearsExp", y)}>${y}</option>`).join("")}</select><label>${req()} (Years)</label></div><div class="subcell"><input name="recentRole" required value="${v("recentRole")}" /><label>${req()} (Most recent role)</label></div></div></div><div class="form-row"><div class="row-label">Summary:</div><div class="subcell"><textarea name="expSummary" rows="4" required>${v("expSummary")}</textarea><label>${req()} (Duties &amp; outcomes)</label></div></div>`;
+            return `<div class="form-row"><div class="row-label">Experience:</div><div class="subgrid-2"><div class="subcell"><select name="yearsExp" required><option value="">Select years</option>${YEARS_EXP_OPTIONS.map((y)=>`<option ${sel("yearsExp",y)}>${y}</option>`).join("")}</select><label>${req()} (Years)</label></div><div class="subcell"><input name="recentRole" required value="${v("recentRole")}" /><label>${req()} (Most recent role)</label></div></div></div><div class="form-row"><div class="row-label">Summary:</div><div class="subcell"><textarea name="expSummary" rows="4" required>${v("expSummary")}</textarea><label>${req()} (Duties &amp; outcomes)</label></div></div>`;
           case 7:
-            return `<div class="form-row"><div class="row-label">Education:</div><div class="subgrid-3"><div class="subcell"><select name="degree" required><option value="">Select degree</option>${DEGREE_OPTIONS.map((deg) => `<option ${sel("degree", deg)}>${deg}</option>`).join("")}</select><label>${req()} (Degree)</label></div><div class="subcell"><input name="institution" required value="${v("institution")}" /><label>${req()} (Institution)</label></div><div class="subcell"><input name="gradYear" value="${v("gradYear")}" /><label>(Year)</label></div></div></div>`;
+            return `<div class="form-row"><div class="row-label">Education:</div><div class="subgrid-3"><div class="subcell"><select name="degree" required><option value="">Select degree</option>${DEGREE_OPTIONS.map((deg)=>`<option ${sel("degree",deg)}>${deg}</option>`).join("")}</select><label>${req()} (Degree)</label></div><div class="subcell"><input name="institution" required value="${v("institution")}" /><label>${req()} (Institution)</label></div><div class="subcell"><input name="gradYear" value="${v("gradYear")}" /><label>(Year)</label></div></div></div>`;
           case 8:
             return `<div class="form-row"><div class="row-label">Education (cont.):</div><div class="subcell"><textarea name="eduCont" rows="3">${v("eduCont")}</textarea><label>(Additional coursework or GPA notes)</label></div></div>`;
           case 9:
@@ -549,29 +601,17 @@
           case 10:
             return `<div class="form-row"><div class="row-label">Extracurricular:</div><div class="subcell"><textarea name="extracurricular" rows="3">${v("extracurricular")}</textarea><label>(Clubs, coaching, youth leadership)</label></div></div>`;
           case 11:
-            return `<div class="form-row"><div class="row-label">License:</div><div class="subgrid-2"><div class="subcell"><select name="licenseState"><option value="">State (optional)</option>${US_STATES.map((st) => `<option ${sel("licenseState", st)}>${st}</option>`).join("")}</select><label>(State)</label></div><div class="subcell"><input name="licenseStatus" value="${v("licenseStatus")}" /><label>(Number / Status)</label></div></div></div>`;
+            return `<div class="form-row"><div class="row-label">License:</div><div class="subgrid-2"><div class="subcell"><select name="licenseState"><option value="">State (optional)</option>${US_STATES.map((st)=>`<option ${sel("licenseState",st)}>${st}</option>`).join("")}</select><label>(State)</label></div><div class="subcell"><input name="licenseStatus" value="${v("licenseStatus")}" /><label>(Number / Status)</label></div></div></div>`;
           case 12:
             return `<div class="form-row"><div class="row-label">Mission Statement:</div><div class="subcell"><textarea name="missionStatement" rows="4" required>${v("missionStatement")}</textarea><label>${req()} (Mission statement)</label></div></div><label class="check-box"><input type="checkbox" name="stmtCert" required ${d.stmtCert ? "checked" : ""} /><span>I certify this mission statement is true and complete.${req()}</span></label>`;
           case 13:
-            return `<div class="form-row"><div class="row-label">Languages:</div><div class="subgrid-2"><div class="subcell"><select name="language" required><option value="">Select language</option>${LANGUAGE_OPTIONS.map((l) => `<option ${sel("language", l)}>${l}</option>`).join("")}</select><label>${req()} (Language)</label></div><div class="subcell"><input name="proficiency" value="${v("proficiency")}" placeholder="Fluent / Conversational" /><label>(Proficiency — optional)</label></div></div></div>`;
+            return `<div class="form-row"><div class="row-label">Languages:</div><div class="subgrid-2"><div class="subcell"><select name="language" required><option value="">Select language</option>${LANGUAGE_OPTIONS.map((l)=>`<option ${sel("language",l)}>${l}</option>`).join("")}</select><label>${req()} (Language)</label></div><div class="subcell"><input name="proficiency" value="${v("proficiency")}" placeholder="Fluent / Conversational" /><label>(Proficiency — optional)</label></div></div></div>`;
           case 14:
             return `<div class="form-row"><div class="row-label">Reference:</div><div class="subgrid-4"><div class="subcell"><input name="refName" required value="${v("refName")}" /><label>${req()} (Name)</label></div><div class="subcell"><input name="refRelation" required value="${v("refRelation")}" /><label>${req()} (Relationship)</label></div><div class="subcell"><input type="tel" name="refPhone" required value="${v("refPhone")}" /><label>${req()} (Phone)</label></div><div class="subcell"><input type="email" name="refEmail" required value="${v("refEmail")}" /><label>${req()} (Email)</label></div></div></div>`;
           case 15:
-            return `
-              <div class="form-row">
-                <div class="row-label">Supplemental Link:</div>
-                <div class="subcell"><input type="url" name="supplementalUrl" value="${v("supplementalUrl")}" placeholder="https://..." /><label>(Portfolio or resume URL — optional)</label></div>
-              </div>
-              <div class="form-row">
-                <div class="row-label">Supplemental Doc:</div>
-                <div class="upload-box">
-                  <input type="file" id="suppFileInput" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" />
-                  <div id="suppFileList"></div>
-                  <div class="muted">Optional: upload a document instead of (or in addition to) a URL.</div>
-                </div>
-              </div>
-              <label class="check-box"><input type="checkbox" name="suppCert" required ${d.suppCert ? "checked" : ""} /><span>I certify supplemental materials are my own work.${req()}</span></label>
-            `;
+            return `<div class="form-row"><div class="row-label">Supplemental Link:</div><div class="subcell"><input type="url" name="supplementalUrl" value="${v("supplementalUrl")}" placeholder="https://..." /><label>(Portfolio or resume URL — optional)</label></div></div>
+              <div class="form-row"><div class="row-label">Supplemental Doc:</div><div class="upload-box"><input type="file" id="suppFileInput" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" /><div id="suppFileList"></div><div class="muted">Optional: upload a document instead of (or in addition to) a URL.</div></div></div>
+              <label class="check-box"><input type="checkbox" name="suppCert" required ${d.suppCert ? "checked" : ""} /><span>I certify supplemental materials are my own work.${req()}</span></label>`;
           case 16:
             return `<div class="form-row"><div class="row-label">Additional Info:</div><div class="subcell"><textarea name="additionalInfo" rows="3">${v("additionalInfo")}</textarea><label>(Optional)</label></div></div>`;
           case 17:
@@ -584,20 +624,14 @@
             const rows = STEPS.slice(0, 20).map((label, i) => {
               const sec = d[`step_${i}`] || {};
               let preview = "";
-              if (i === 4 && sec.rateAmount) {
-                const subj = sec.subjectCode === "Other" ? sec.otherSubject : sec.subjectCode;
-                preview = [sec.ageGroup, subj, `$${sec.rateAmount} ${sec.rateUnit || "hourly"}`].filter(Boolean).join(" • ");
-              } else if (i === 9) preview = (sec.files || []).length ? `${sec.files.length} file(s)` : "No files";
+              if (i === 4 && sec.rateAmount) preview = [sec.ageGroup, sec.subjectCode === "Other" ? sec.otherSubject : sec.subjectCode, `$${sec.rateAmount} ${sec.rateUnit || "hourly"}`].filter(Boolean).join(" • ");
+              else if (i === 9) preview = (sec.files || []).length ? `${sec.files.length} file(s)` : "No files";
               else if (i === 15) preview = [sec.supplementalUrl && `URL: ${sec.supplementalUrl}`, sec.file?.name && `Doc: ${sec.file.name}`].filter(Boolean).join(" • ") || "Optional (none provided)";
               else if (i === 17) preview = [sec.front?.name && `Front: ${sec.front.name}`, sec.back?.name && `Back: ${sec.back.name}`].filter(Boolean).join(" • ") || "No ID files";
               else preview = Object.values(sec).filter((x) => typeof x === "string" && x.trim()).join(" • ") || "Not entered";
               return `<div class="review-row"><div><strong>${i + 1}. ${esc(label)}</strong><div class="muted">${esc(preview)}</div></div><button type="button" class="btn btn-sm" data-jump-step="${i}">Edit</button></div>`;
             }).join("");
-            return `
-              <div class="callout">
-                <div class="callout-title">21. Confirmation &amp; End-of-Application Disclaimer</div>
-                <div class="muted">Review your sections below, then read and accept the disclaimer to submit.</div>
-              </div>
+            return `<div class="callout"><div class="callout-title">21. Confirmation &amp; End-of-Application Disclaimer</div><div class="muted">Review your sections below, then read and accept the disclaimer to submit.</div></div>
               ${rows}
               <div class="disclaimer-box" id="endDisclaimerBox">
                 <h3>Important Disclaimer — Official Account &amp; Background Check</h3>
@@ -608,11 +642,7 @@
                   <li>If you do not pass, you will receive an email saying that you <strong>did not pass and cannot move forward</strong>.</li>
                 </ul>
               </div>
-              <label class="check-box">
-                <input type="checkbox" name="finalConfirm" required ${d.finalConfirm ? "checked" : ""} />
-                <span>I understand that I cannot create an official account or public page until my background check clears, all accounts are public for educational purposes, and I confirm all required sections are accurate.${req()}</span>
-              </label>
-            `;
+              <label class="check-box"><input type="checkbox" name="finalConfirm" required ${d.finalConfirm ? "checked" : ""} /><span>I understand that I cannot create an official account or public page until my background check clears, all accounts are public for educational purposes, and I confirm all required sections are accurate.${req()}</span></label>`;
           }
           default: return "";
         }
@@ -620,13 +650,8 @@
 
       function bindWidgets(idx) {
         if (idx === 4) {
-          const sel = document.getElementById("subjectCodeSelect");
-          const row = document.getElementById("otherSubjectRow");
-          const inp = document.getElementById("otherSubjectInput");
-          if (sel && row && inp) {
-            const sync = () => { row.hidden = sel.value !== "Other"; inp.required = sel.value === "Other"; };
-            sync(); sel.addEventListener("change", sync);
-          }
+          const sel = document.getElementById("subjectCodeSelect"), row = document.getElementById("otherSubjectRow"), inp = document.getElementById("otherSubjectInput");
+          if (sel && row && inp) { const sync = () => { row.hidden = sel.value !== "Other"; inp.required = sel.value === "Other"; }; sync(); sel.addEventListener("change", sync); }
         }
         if (idx === 9) {
           const cur = store.app.step_9 || { files: [], certNotes: "" };
@@ -634,8 +659,7 @@
           const inp = document.getElementById("credFilesInput");
           inp?.addEventListener("change", () => {
             const next = [...(store.app.step_9?.files || []), ...[...inp.files].map((f) => ({ name: f.name, size: f.size }))];
-            store.app.step_9 = { ...(store.app.step_9 || {}), files: next };
-            saveStore(); renderFileList("credFilesList", next, "step_9", "files"); inp.value = "";
+            store.app.step_9 = { ...(store.app.step_9 || {}), files: next }; saveStore(); renderFileList("credFilesList", next, "step_9", "files"); inp.value = "";
           });
         }
         if (idx === 15) {
@@ -644,26 +668,16 @@
           const inp = document.getElementById("suppFileInput");
           inp?.addEventListener("change", () => {
             const f = inp.files[0]; if (!f) return;
-            store.app.step_15 = { ...(store.app.step_15 || {}), file: { name: f.name, size: f.size } };
-            saveStore(); renderFileList("suppFileList", [store.app.step_15.file], "step_15", "file"); inp.value = "";
+            store.app.step_15 = { ...(store.app.step_15 || {}), file: { name: f.name, size: f.size } }; saveStore(); renderFileList("suppFileList", [store.app.step_15.file], "step_15", "file"); inp.value = "";
           });
         }
         if (idx === 17) {
           const cur = store.app.step_17 || { front: null, back: null };
           renderFileList("idFrontList", cur.front ? [cur.front] : [], "step_17", "front");
           renderFileList("idBackList", cur.back ? [cur.back] : [], "step_17", "back");
-          const fInp = document.getElementById("idFrontInput");
-          const bInp = document.getElementById("idBackInput");
-          fInp?.addEventListener("change", () => {
-            const f = fInp.files[0]; if (!f) return;
-            store.app.step_17 = { ...(store.app.step_17 || {}), front: { name: f.name, size: f.size } };
-            saveStore(); renderFileList("idFrontList", [store.app.step_17.front], "step_17", "front"); fInp.value = "";
-          });
-          bInp?.addEventListener("change", () => {
-            const f = bInp.files[0]; if (!f) return;
-            store.app.step_17 = { ...(store.app.step_17 || {}), back: { name: f.name, size: f.size } };
-            saveStore(); renderFileList("idBackList", [store.app.step_17.back], "step_17", "back"); bInp.value = "";
-          });
+          const fInp = document.getElementById("idFrontInput"), bInp = document.getElementById("idBackInput");
+          fInp?.addEventListener("change", () => { const f = fInp.files[0]; if (!f) return; store.app.step_17 = { ...(store.app.step_17 || {}), front: { name: f.name, size: f.size } }; saveStore(); renderFileList("idFrontList", [store.app.step_17.front], "step_17", "front"); fInp.value = ""; });
+          bInp?.addEventListener("change", () => { const f = bInp.files[0]; if (!f) return; store.app.step_17 = { ...(store.app.step_17 || {}), back: { name: f.name, size: f.size } }; saveStore(); renderFileList("idBackList", [store.app.step_17.back], "step_17", "back"); bInp.value = ""; });
         }
       }
 
@@ -671,14 +685,7 @@
         const form = document.getElementById("stepForm");
         if (idx === 20) return { finalConfirm: !!form.querySelector('[name="finalConfirm"]')?.checked };
         if (idx === 9) return { files: [...(store.app.step_9?.files || [])], certNotes: String(new FormData(form).get("certNotes") || "").trim() };
-        if (idx === 15) {
-          const fd = new FormData(form);
-          return {
-            supplementalUrl: String(fd.get("supplementalUrl") || "").trim(),
-            file: store.app.step_15?.file || null,
-            suppCert: !!form.querySelector('[name="suppCert"]')?.checked
-          };
-        }
+        if (idx === 15) return { supplementalUrl: String(new FormData(form).get("supplementalUrl") || "").trim(), file: store.app.step_15?.file || null, suppCert: !!form.querySelector('[name="suppCert"]')?.checked };
         if (idx === 17) return { front: store.app.step_17?.front || null, back: store.app.step_17?.back || null };
         const obj = {};
         new FormData(form).forEach((val, k) => { obj[k] = String(val).trim(); });
@@ -696,11 +703,7 @@
         if (idx === 17) return Boolean(d.front && d.back);
         if (idx === 18) return !!(d.legalAuth && d.legalConsent);
         if (idx === 20) return !!d.finalConfirm;
-        const keys = {
-          0:["firstName","lastName","email","phone"], 1:["empStatus"], 2:["street","city","state","timeZone","zip"],
-          3:["vacancyType","format"], 5:["referralSource"], 6:["yearsExp","recentRole","expSummary"],
-          7:["degree","institution"], 13:["language"], 14:["refName","refRelation","refPhone","refEmail"]
-        }[idx] || [];
+        const keys = { 0:["firstName","lastName","email","phone"],1:["empStatus"],2:["street","city","state","timeZone","zip"],3:["vacancyType","format"],5:["referralSource"],6:["yearsExp","recentRole","expSummary"],7:["degree","institution"],13:["language"],14:["refName","refRelation","refPhone","refEmail"] }[idx] || [];
         return keys.every((k) => Boolean(d[k]));
       }
 
@@ -723,90 +726,75 @@
         document.getElementById("nextPageBtn").textContent = idx === STEPS.length - 1 ? "Submit" : "Next Page >";
       }
 
+      function renderFeed() {
+        document.getElementById("hubFeedList").innerHTML = (store.posts || []).map((p) => `
+          <article class="feed-post">
+            <div class="feed-head"><strong>${esc(p.author)}</strong><span class="badge">Educational Post</span></div>
+            <div style="font-size:0.9rem;">${esc(p.text)}</div>
+          </article>
+        `).join("");
+      }
+
       function syncAcct() {
-        const acct = store.acct;
-        const s0 = store.app.step_0 || {};
+        const acct = store.acct, s0 = store.app.step_0 || {};
         const label = acct?.name || [s0.lastName, s0.firstName].filter(Boolean).join(", ") || "Guest";
         document.getElementById("bannerUser").textContent = label;
         document.getElementById("bannerActionBtn").textContent = acct ? "Account" : "Join / Sign In";
-        document.getElementById("acctName").textContent = acct ? acct.name : "No account yet";
 
-        const edu = isEducator(acct?.role);
-        const statusText = !edu
-          ? (acct ? "Active" : "Draft")
-          : store.publicAccountCreated
-            ? "Public Account Active (Educational Purposes)"
-            : store.screeningStatus === "cleared"
-              ? "Cleared — Ready for Public Account"
-              : store.screeningStatus === "failed"
-                ? "Did Not Pass — Cannot Move Forward"
-                : store.submitted
-                  ? "Background Check Pending"
-                  : "Draft";
+        const isParent = acct?.role === "Parent / Guardian";
+        document.getElementById("parentAccountView").hidden = !isParent;
+        document.getElementById("educatorHubView").hidden = isParent;
 
-        document.getElementById("acctMeta").textContent = acct
-          ? `${acct.role} • ${acct.email} • ${statusText}`
-          : "Sign up or save an application draft.";
+        if (isParent) {
+          document.getElementById("parentAcctName").textContent = acct.name;
+          document.getElementById("parentAcctMeta").textContent = `${acct.role} • ${acct.email}`;
+          document.getElementById("parentAcctDetails").innerHTML = `
+            <div class="muted">Kids: ${(acct.kids || []).map((k) => `${k.name} (${k.grade})`).join(", ") || "None"}</div>
+            <div class="muted">Support: ${acct.supportType} • Format: ${acct.meetingFormat} • Budget: ${acct.budget}</div>
+            <div class="muted">Address: ${acct.homeAddress}</div>
+          `;
+          return;
+        }
 
-        const notice = document.getElementById("screeningNotice");
-        const emailBox = document.getElementById("emailSimBox");
-        const demoCtrl = document.getElementById("screeningDemoControls");
-        const pubBtn = document.getElementById("createPublicAcctBtn");
-        const editBtn = document.getElementById("editAcctBtn");
+        const canPublish = store.submitted && store.screeningStatus === "cleared" && store.publicAccountCreated;
+        const statusText = store.publicAccountCreated ? "Public Account Active (Educational)" : store.screeningStatus === "cleared" ? "Cleared — Ready for Public Account" : store.screeningStatus === "failed" ? "Did Not Pass — Cannot Move Forward" : store.submitted ? "Background Check Pending" : "Draft";
+        document.getElementById("hubMeName").textContent = label;
+        document.getElementById("hubMeStatus").textContent = statusText;
 
-        if (edu && store.submitted) {
-          notice.hidden = false;
-          demoCtrl.hidden = false;
+        const notice = document.getElementById("screeningNotice"), emailBox = document.getElementById("emailSimBox"), pubBtn = document.getElementById("createPublicAcctBtn"), pubPost = document.getElementById("publishPostBtn");
+        if (store.submitted) {
+          notice.hidden = false; emailBox.hidden = false;
           notice.innerHTML = `<strong>Public Account Policy:</strong> All accounts on MentorBridge are public for educational purposes. Official public account/page creation is locked until your background check clears.`;
-
           if (store.screeningStatus === "cleared") {
-            emailBox.hidden = false;
             emailBox.innerHTML = `<strong>Email Received:</strong> <a href="#make-public-account" id="emailPublicLink">You can now make your public account</a>`;
             pubBtn.disabled = store.publicAccountCreated;
             pubBtn.textContent = store.publicAccountCreated ? "Public Account Created" : "Create Public Account";
-            editBtn.disabled = false;
           } else if (store.screeningStatus === "failed") {
-            emailBox.hidden = false;
             emailBox.innerHTML = `<strong>Email Received:</strong> Your background check did not pass and you cannot move forward with an account or public page on MentorBridge.`;
-            pubBtn.disabled = true;
-            pubBtn.textContent = "Public Account Blocked";
-            editBtn.disabled = true;
+            pubBtn.disabled = true; pubBtn.textContent = "Public Account Blocked";
           } else {
-            emailBox.hidden = false;
             emailBox.innerHTML = `<strong>Screening Status:</strong> Background check in progress. No official account or public page can be created yet.`;
-            pubBtn.disabled = true;
-            pubBtn.textContent = "Create Public Account (Locked)";
-            editBtn.disabled = false;
+            pubBtn.disabled = true; pubBtn.textContent = "Create Public Account (Locked)";
           }
         } else {
-          notice.hidden = true;
-          emailBox.hidden = true;
-          demoCtrl.hidden = true;
-          pubBtn.disabled = !acct || acct.role !== "Parent / Guardian";
-          pubBtn.textContent = acct?.role === "Parent / Guardian" ? "Account Active" : "Create Public Account";
-          editBtn.disabled = false;
+          notice.hidden = true; emailBox.hidden = true; pubBtn.disabled = true; pubBtn.textContent = "Create Public Account";
         }
+        pubPost.disabled = !canPublish;
+        pubPost.textContent = canPublish ? "Publish Post" : "Publish Post (Locked)";
 
-        const lines = [];
-        if (acct?.role === "Parent / Guardian") {
-          lines.push(`Support: ${acct.supportType} • Format: ${acct.meetingFormat} • Budget: ${acct.budget}`);
-          lines.push(`Address: ${acct.homeAddress}`);
-        } else if (acct) {
-          lines.push(`Completed required steps: ${[...REQUIRED_STEPS].filter((i) => i < 20 && store.completedSteps.includes(i)).length} / 15`);
-          const s4 = store.app.step_4 || {};
-          const subj = s4.subjectCode === "Other" ? s4.otherSubject : s4.subjectCode;
-          if (subj) lines.push(`Subject: ${subj}`);
-          if (s4.rateAmount) lines.push(`Target rate: $${s4.rateAmount} ${s4.rateUnit || "hourly"}`);
-        }
-        const det = document.getElementById("acctDetails");
-        det.hidden = !lines.length;
-        det.innerHTML = lines.map((l) => `<div class="muted">${esc(l)}</div>`).join("");
+        const s4 = store.app.step_4 || {}, s12 = store.app.step_12 || {}, s13 = store.app.step_13 || {};
+        const subj = s4.subjectCode === "Other" ? s4.otherSubject : s4.subjectCode;
+        document.getElementById("pubProfileName").textContent = label;
+        document.getElementById("pubProfileMeta").textContent = [subj, s4.ageGroup, s4.rateAmount && `$${s4.rateAmount} ${s4.rateUnit || "hourly"}`, s13.language].filter(Boolean).join(" • ") || "Complete your application to populate your public profile.";
+        document.getElementById("pubProfileMission").textContent = s12.missionStatement || "No mission statement saved yet.";
+        document.getElementById("hubDocsSummary").textContent = `Credentials: ${(store.app.step_9?.files || []).length} file(s) • Supplemental URL: ${store.app.step_15?.supplementalUrl || "None"} • ID: ${[store.app.step_17?.front && "Front", store.app.step_17?.back && "Back"].filter(Boolean).join(" + ") || "None"}`;
+        document.getElementById("hubAppSummary").textContent = `Completed required steps: ${[...REQUIRED_STEPS].filter((i) => i < 20 && store.completedSteps.includes(i)).length} / 15`;
+        document.getElementById("acctDetails").innerHTML = `Role: ${selectedRole}<br>Status: ${statusText}<br>Rate: ${s4.rateAmount ? `$${s4.rateAmount} ${s4.rateUnit || "hourly"}` : "Not set"}`;
+        renderFeed();
       }
 
       function go(page) {
-        ["welcome","signup","parent-setup","educator-setup","browse","account"].forEach((id) => {
-          document.getElementById(`page-${id}`).hidden = id !== page;
-        });
+        ["welcome","signup","parent-setup","educator-setup","browse","account"].forEach((id) => { document.getElementById(`page-${id}`).hidden = id !== page; });
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.go === page));
         if (page === "educator-setup") { setMsg("stepError", ""); renderWizard(); }
         if (page === "browse") renderBrowse();
@@ -814,108 +802,73 @@
       }
 
       function saveDraft(advance = false) {
-        const idx = store.currentStep;
-        const data = collectStep(idx);
-        if (advance && !isComplete(idx, data)) {
-          setMsg("stepError", `Please fill all required (*) fields in "${STEPS[idx]}".`);
-          setMsg("stepSavedNote", "");
-          return false;
-        }
-        setMsg("stepError", "");
-        store.app[`step_${idx}`] = data;
+        const idx = store.currentStep, data = collectStep(idx);
+        if (advance && !isComplete(idx, data)) { setMsg("stepError", `Please fill all required (*) fields in "${STEPS[idx]}".`); setMsg("stepSavedNote", ""); return false; }
+        setMsg("stepError", ""); store.app[`step_${idx}`] = data;
         if (isComplete(idx, data) && !store.completedSteps.includes(idx)) store.completedSteps.push(idx);
-        const s0 = store.app.step_0 || {};
-        const full = [s0.firstName, s0.lastName].filter(Boolean).join(" ");
-        if (full || s0.email) {
-          store.acct = { role: selectedRole, name: full || selectedRole, email: s0.email || "applicant@mentorbridge.local" };
-        }
+        const s0 = store.app.step_0 || {}, full = [s0.firstName, s0.lastName].filter(Boolean).join(" ");
+        if (full || s0.email) store.acct = { role: selectedRole, name: full || selectedRole, email: s0.email || "applicant@mentorbridge.local" };
         if (advance && idx < STEPS.length - 1) store.currentStep += 1;
-        saveStore(); syncAcct(); renderWizard();
-        setMsg("stepSavedNote", `Saved "${STEPS[idx]}" as draft.`);
-        return true;
+        saveStore(); syncAcct(); renderWizard(); setMsg("stepSavedNote", `Saved "${STEPS[idx]}" as draft.`); return true;
       }
 
       function submitApp() {
-        if (store.currentStep !== 20) {
-          store.currentStep = 20;
-          renderWizard();
-          setMsg("stepError", "Please review the end-of-application disclaimer on Step 21 (Confirmation) and check the box before submitting.");
-          document.getElementById("endDisclaimerBox")?.scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
+        if (store.currentStep !== 20) { store.currentStep = 20; renderWizard(); setMsg("stepError", "Please review the end-of-application disclaimer on Step 21 (Confirmation) and check the box before submitting."); document.getElementById("endDisclaimerBox")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
         const missing = [...REQUIRED_STEPS].filter((i) => i < 20 && !store.completedSteps.includes(i));
-        if (missing.length) {
-          setMsg("stepError", `Complete required steps first: ${missing.map((i) => `${i + 1} (${STEPS[i]})`).join(", ")}.`);
-          return;
-        }
+        if (missing.length) { setMsg("stepError", `Complete required steps first: ${missing.map((i) => `${i + 1} (${STEPS[i]})`).join(", ")}.`); return; }
         const conf = collectStep(20);
-        if (!conf.finalConfirm) {
-          setMsg("stepError", "Acknowledge the background check & public account disclaimer before submitting.");
-          return;
-        }
-        store.app.step_20 = conf;
-        if (!store.completedSteps.includes(20)) store.completedSteps.push(20);
-        store.submitted = true;
-        store.screeningStatus = "pending";
-        store.publicAccountCreated = false;
+        if (!conf.finalConfirm) { setMsg("stepError", "Acknowledge the background check & public account disclaimer before submitting."); return; }
+        store.app.step_20 = conf; if (!store.completedSteps.includes(20)) store.completedSteps.push(20);
+        store.submitted = true; store.screeningStatus = "pending"; store.publicAccountCreated = false;
         const s0 = store.app.step_0 || {};
         store.acct = { role: selectedRole, name: [s0.firstName, s0.lastName].filter(Boolean).join(" ") || selectedRole, email: s0.email || "applicant@mentorbridge.local" };
         saveStore(); syncAcct(); go("account");
       }
 
       document.getElementById("saveDraftBtn").addEventListener("click", () => saveDraft(false));
-      document.getElementById("nextPageBtn").addEventListener("click", () => {
-        if (store.currentStep === STEPS.length - 1) submitApp();
-        else saveDraft(true);
-      });
-      document.getElementById("prevPageBtn").addEventListener("click", () => {
-        if (store.currentStep === 0) return;
-        store.app[`step_${store.currentStep}`] = collectStep(store.currentStep);
-        store.currentStep -= 1;
-        setMsg("stepError", ""); saveStore(); renderWizard();
-      });
+      document.getElementById("nextPageBtn").addEventListener("click", () => (store.currentStep === STEPS.length - 1 ? submitApp() : saveDraft(true)));
+      document.getElementById("prevPageBtn").addEventListener("click", () => { if (store.currentStep === 0) return; store.app[`step_${store.currentStep}`] = collectStep(store.currentStep); store.currentStep -= 1; setMsg("stepError", ""); saveStore(); renderWizard(); });
       document.getElementById("finishSubmitBtn").addEventListener("click", submitApp);
 
-      document.getElementById("simPassBtn").addEventListener("click", () => { store.screeningStatus = "cleared"; saveStore(); syncAcct(); });
-      document.getElementById("simFailBtn").addEventListener("click", () => { store.screeningStatus = "failed"; store.publicAccountCreated = false; saveStore(); syncAcct(); });
-      document.getElementById("createPublicAcctBtn").addEventListener("click", () => {
-        if (store.screeningStatus !== "cleared") return;
-        store.publicAccountCreated = true; saveStore(); syncAcct();
+      document.querySelectorAll("[data-hub]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const panel = btn.dataset.hub;
+          document.querySelectorAll("[data-hub]").forEach((b) => b.classList.toggle("active", b === btn));
+          ["feed","profile","resources","screening","application"].forEach((k) => { document.getElementById(`hub-panel-${k}`).hidden = k !== panel; });
+        });
       });
 
+      document.getElementById("postForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!(store.submitted && store.screeningStatus === "cleared" && store.publicAccountCreated)) return;
+        const txt = document.getElementById("postText").value.trim();
+        if (!txt) return;
+        store.posts.unshift({ author: store.acct?.name || "Educator", text: txt });
+        document.getElementById("postText").value = "";
+        saveStore(); renderFeed();
+      });
+
+      document.getElementById("simPendingBtn").addEventListener("click", () => { store.screeningStatus = "pending"; store.publicAccountCreated = false; saveStore(); syncAcct(); });
+      document.getElementById("simPassBtn").addEventListener("click", () => { store.screeningStatus = "cleared"; saveStore(); syncAcct(); });
+      document.getElementById("simFailBtn").addEventListener("click", () => { store.screeningStatus = "failed"; store.publicAccountCreated = false; saveStore(); syncAcct(); });
+      document.getElementById("createPublicAcctBtn").addEventListener("click", () => { if (store.screeningStatus !== "cleared") return; store.publicAccountCreated = true; saveStore(); syncAcct(); });
+
       document.addEventListener("click", (e) => {
-        if (e.target.id === "emailPublicLink") {
-          e.preventDefault(); store.publicAccountCreated = true; saveStore(); syncAcct(); return;
-        }
+        if (e.target.id === "emailPublicLink") { e.preventDefault(); store.publicAccountCreated = true; saveStore(); syncAcct(); return; }
         const rmF = e.target.closest("[data-rm-file]");
         if (rmF) {
           const b = rmF.dataset.rmFile, slot = rmF.dataset.slot, i = Number(rmF.dataset.index);
-          if (b === "step_9") {
-            const files = [...(store.app.step_9?.files || [])]; files.splice(i, 1);
-            store.app.step_9 = { ...(store.app.step_9 || {}), files };
-            saveStore(); renderFileList("credFilesList", files, "step_9", "files");
-          } else if (b === "step_15") {
-            store.app.step_15 = { ...(store.app.step_15 || {}), file: null };
-            saveStore(); renderFileList("suppFileList", [], "step_15", "file");
-          } else {
-            store.app.step_17 = { ...(store.app.step_17 || {}), [slot]: null };
-            saveStore(); renderFileList(slot === "front" ? "idFrontList" : "idBackList", [], "step_17", slot);
-          }
+          if (b === "step_9") { const files = [...(store.app.step_9?.files || [])]; files.splice(i, 1); store.app.step_9 = { ...(store.app.step_9 || {}), files }; saveStore(); renderFileList("credFilesList", files, "step_9", "files"); }
+          else if (b === "step_15") { store.app.step_15 = { ...(store.app.step_15 || {}), file: null }; saveStore(); renderFileList("suppFileList", [], "step_15", "file"); }
+          else { store.app.step_17 = { ...(store.app.step_17 || {}), [slot]: null }; saveStore(); renderFileList(slot === "front" ? "idFrontList" : "idBackList", [], "step_17", slot); }
           return;
         }
         const jump = e.target.closest("[data-jump-step]");
         if (jump) {
           const target = Number(jump.dataset.jumpStep), cur = store.currentStep;
-          if (target > cur) {
-            const d = collectStep(cur);
-            if (!isComplete(cur, d)) { setMsg("stepError", `Finish required (*) fields in "${STEPS[cur]}" before jumping ahead.`); return; }
-            store.app[`step_${cur}`] = d;
-            if (!store.completedSteps.includes(cur)) store.completedSteps.push(cur);
-          } else {
-            store.app[`step_${cur}`] = collectStep(cur);
-          }
-          store.currentStep = target;
-          setMsg("stepError", ""); saveStore(); renderWizard(); return;
+          if (target > cur) { const d = collectStep(cur); if (!isComplete(cur, d)) { setMsg("stepError", `Finish required (*) fields in "${STEPS[cur]}" before jumping ahead.`); return; } store.app[`step_${cur}`] = d; if (!store.completedSteps.includes(cur)) store.completedSteps.push(cur); }
+          else store.app[`step_${cur}`] = collectStep(cur);
+          store.currentStep = target; setMsg("stepError", ""); saveStore(); renderWizard(); return;
         }
         const rmK = e.target.closest("[data-remove-kid]");
         if (rmK) { rmK.closest("[data-kid-row]")?.remove(); renumberKids(); return; }
@@ -923,98 +876,58 @@
         if (nav) { e.preventDefault(); go(nav.dataset.go); return; }
         const book = e.target.closest("[data-book]");
         if (book) {
-          if (!store.acct) {
-            pendingProvider = book.dataset.book; selectedRole = "Parent / Guardian";
-            try { localStorage.setItem(PENDING_KEY, pendingProvider); } catch {}
-            setMsg("pendingBanner", `Complete parent setup to request a session with ${pendingProvider}.`);
-            go("signup"); return;
-          }
+          if (!store.acct) { pendingProvider = book.dataset.book; selectedRole = "Parent / Guardian"; try { localStorage.setItem(PENDING_KEY, pendingProvider); } catch {} setMsg("pendingBanner", `Complete parent setup to request a session with ${pendingProvider}.`); go("signup"); return; }
           setMsg("browseMsg", `Booking started for ${book.dataset.book} under ${store.acct.name}.`);
         }
       });
 
       document.getElementById("bannerActionBtn").addEventListener("click", () => go(store.acct ? "account" : "signup"));
-      document.getElementById("roleForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        selectedRole = document.getElementById("roleSelect").value;
-        go(selectedRole === "Parent / Guardian" ? "parent-setup" : "educator-setup");
-      });
+      document.getElementById("roleForm").addEventListener("submit", (e) => { e.preventDefault(); selectedRole = document.getElementById("roleSelect").value; go(selectedRole === "Parent / Guardian" ? "parent-setup" : "educator-setup"); });
 
       function renderKids(kids = []) {
-        const list = document.getElementById("kidsList");
-        list.innerHTML = "";
+        const list = document.getElementById("kidsList"); list.innerHTML = "";
         (kids.length ? kids : [{ name:"", dob:"", grade:"" }]).forEach((k, i) => {
-          const div = document.createElement("div");
-          div.className = "kid-box"; div.dataset.kidRow = "1";
+          const div = document.createElement("div"); div.className = "kid-box"; div.dataset.kidRow = "1";
           div.innerHTML = `<div class="kid-head"><span>Child ${i+1}</span><button type="button" class="btn btn-sm" data-remove-kid>Remove</button></div>
-            <div class="subgrid-2"><div class="subcell"><input class="kid-name" required value="${esc(k.name)}" /><label>${req()} (Name)</label></div>
-            <div class="subcell"><select class="kid-grade" required><option value="">Select</option>${GRADES.map((g)=>`<option ${k.grade===g?"selected":""}>${g}</option>`).join("")}</select><label>${req()} (Grade)</label></div></div>
-            <div class="dob-row"><select class="kid-m" required><option value="">MM</option>${MONTHS.map((m)=>`<option ${k.dob?.startsWith(m+"/")?"selected":""}>${m}</option>`).join("")}</select>
-            <input class="kid-d" required placeholder="DD" maxlength="2" value="${esc(k.dob?.split("/")[1]||"")}" />
-            <input class="kid-y" required placeholder="YYYY" maxlength="4" value="${esc(k.dob?.split("/")[2]||"")}" /></div>`;
+            <div class="subgrid-2"><div class="subcell"><input class="kid-name" required value="${esc(k.name)}" /><label>${req()} (Name)</label></div><div class="subcell"><select class="kid-grade" required><option value="">Select</option>${GRADES.map((g)=>`<option ${k.grade===g?"selected":""}>${g}</option>`).join("")}</select><label>${req()} (Grade)</label></div></div>
+            <div class="dob-row"><select class="kid-m" required><option value="">MM</option>${MONTHS.map((m)=>`<option ${k.dob?.startsWith(m+"/")?"selected":""}>${m}</option>`).join("")}</select><input class="kid-d" required placeholder="DD" maxlength="2" value="${esc(k.dob?.split("/")[1]||"")}" /><input class="kid-y" required placeholder="YYYY" maxlength="4" value="${esc(k.dob?.split("/")[2]||"")}" /></div>`;
           list.appendChild(div);
         });
         renumberKids();
       }
-      function renumberKids() {
-        const rows = [...document.querySelectorAll("#kidsList [data-kid-row]")];
-        rows.forEach((r, i) => { r.querySelector(".kid-head span").textContent = `Child ${i+1}`; r.querySelector("[data-remove-kid]").hidden = rows.length === 1; });
-      }
+      function renumberKids() { const rows = [...document.querySelectorAll("#kidsList [data-kid-row]")]; rows.forEach((r, i) => { r.querySelector(".kid-head span").textContent = `Child ${i+1}`; r.querySelector("[data-remove-kid]").hidden = rows.length === 1; }); }
       document.getElementById("addKidBtn").addEventListener("click", () => {
-        const list = document.getElementById("kidsList");
-        const cur = [...list.querySelectorAll("[data-kid-row]")].map((r) => ({
-          name: r.querySelector(".kid-name").value,
-          grade: r.querySelector(".kid-grade").value,
-          dob: `${r.querySelector(".kid-m").value}/${r.querySelector(".kid-d").value}/${r.querySelector(".kid-y").value}`
-        }));
+        const cur = [...document.querySelectorAll("#kidsList [data-kid-row]")].map((r) => ({ name: r.querySelector(".kid-name").value, grade: r.querySelector(".kid-grade").value, dob: `${r.querySelector(".kid-m").value}/${r.querySelector(".kid-d").value}/${r.querySelector(".kid-y").value}` }));
         renderKids([...cur, { name:"", dob:"", grade:"" }]);
       });
 
       document.getElementById("parentForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const kids = [...document.querySelectorAll("#kidsList [data-kid-row]")].map((r) => ({
-          name: r.querySelector(".kid-name").value.trim(),
-          grade: r.querySelector(".kid-grade").value,
-          dob: `${r.querySelector(".kid-m").value}/${r.querySelector(".kid-d").value}/${r.querySelector(".kid-y").value}`
-        }));
-        store.acct = {
-          role: "Parent / Guardian",
-          name: document.getElementById("parentName").value.trim(),
-          email: document.getElementById("parentEmail").value.trim(),
-          kids,
-          supportType: document.getElementById("supportType").value,
-          meetingFormat: document.getElementById("meetingFormat").value,
-          homeAddress: document.getElementById("homeAddress").value.trim(),
-          budget: document.getElementById("budgetOption").value
-        };
+        const kids = [...document.querySelectorAll("#kidsList [data-kid-row]")].map((r) => ({ name: r.querySelector(".kid-name").value.trim(), grade: r.querySelector(".kid-grade").value, dob: `${r.querySelector(".kid-m").value}/${r.querySelector(".kid-d").value}/${r.querySelector(".kid-y").value}` }));
+        store.acct = { role: "Parent / Guardian", name: document.getElementById("parentName").value.trim(), email: document.getElementById("parentEmail").value.trim(), kids, supportType: document.getElementById("supportType").value, meetingFormat: document.getElementById("meetingFormat").value, homeAddress: document.getElementById("homeAddress").value.trim(), budget: document.getElementById("budgetOption").value };
         store.submitted = false; saveStore(); syncAcct(); go("account");
       });
 
-      document.getElementById("editAcctBtn").addEventListener("click", () => {
+      const openEdit = () => {
         if (!store.acct) { go("signup"); return; }
         if (store.acct.role === "Parent / Guardian") {
           document.getElementById("parentName").value = store.acct.name || "";
           document.getElementById("parentEmail").value = store.acct.email || "";
           document.getElementById("homeAddress").value = store.acct.homeAddress || "";
-          renderKids(store.acct.kids || []);
-          go("parent-setup");
-        } else {
-          go("educator-setup");
-        }
-      });
+          renderKids(store.acct.kids || []); go("parent-setup");
+        } else go("educator-setup");
+      };
+      document.getElementById("editAcctBtn").addEventListener("click", openEdit);
+      document.getElementById("parentEditBtn").addEventListener("click", openEdit);
 
-      document.getElementById("signOutBtn").addEventListener("click", () => {
-        store.acct = null; store.submitted = false; store.screeningStatus = "pending"; store.publicAccountCreated = false;
-        saveStore(); syncAcct(); go("welcome");
-      });
+      const signOut = () => { store.acct = null; store.submitted = false; store.screeningStatus = "pending"; store.publicAccountCreated = false; saveStore(); syncAcct(); go("welcome"); };
+      document.getElementById("signOutBtn").addEventListener("click", signOut);
+      document.getElementById("parentSignOutBtn").addEventListener("click", signOut);
 
       function renderBrowse() {
         const q = document.getElementById("searchInput").value.trim().toLowerCase();
         const rows = PEOPLE.filter((p) => !q || `${p.name} ${p.role} ${p.detail}`.toLowerCase().includes(q));
-        document.getElementById("browseList").innerHTML = rows.map((p) => `
-          <article class="card"><strong>${esc(p.name)}</strong><div class="muted">${esc(p.role)}</div><div class="muted">${esc(p.detail)}</div>
-          <button type="button" class="btn btn-sm" style="margin-top:10px;" data-book="${esc(p.name)}">Book</button></article>
-        `).join("");
+        document.getElementById("browseList").innerHTML = rows.map((p) => `<article class="card"><strong>${esc(p.name)}</strong><div class="muted">${esc(p.role)}</div><div class="muted">${esc(p.detail)}</div><button type="button" class="btn btn-sm" style="margin-top:10px;" data-book="${esc(p.name)}">Book</button></article>`).join("");
       }
       document.getElementById("searchInput").addEventListener("input", renderBrowse);
 
