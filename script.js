@@ -96,7 +96,7 @@
         "Weekly skill targets shared with families"
       ],
       recordingOption: "Online class recordings available with parent consent",
-      introVideoUrl: "https://www.youtube.com/embed/ysz5S6PUM-U",
+      introVideoUrl: "./media/c1.mp4",
       introVideoLabel: "Welcome & teaching walkthrough video"
     }
   ];
@@ -118,6 +118,16 @@
     return String(zip ?? "").replace(/[^0-9]/g, "").slice(0, 5);
   }
 
+  function isLocalVideoUrl(url) {
+    const trimmed = String(url ?? "").trim();
+    if (!trimmed) return false;
+    return (
+      trimmed.startsWith("./media/") ||
+      trimmed.startsWith("/media/") ||
+      /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(trimmed)
+    );
+  }
+
   function toEmbedUrl(url) {
     const trimmed = String(url ?? "").trim();
     if (!trimmed) return "";
@@ -126,6 +136,19 @@
       trimmed.match(/^https?:\/\/(?:www\.)?youtube\.com\/watch\?.*[?&]v=([A-Za-z0-9_-]{6,})/) ||
       trimmed.match(/^https?:\/\/youtu\.be\/([A-Za-z0-9_-]{6,})/);
     return m ? `https://www.youtube.com/embed/${m[1]}` : "";
+  }
+
+  function renderVideoMarkup(url, title) {
+    const trimmed = String(url ?? "").trim();
+    if (!trimmed) return "";
+    if (isLocalVideoUrl(trimmed)) {
+      return `<video class="video-frame" src="${escapeHtml(trimmed)}" controls autoplay loop muted playsinline></video>`;
+    }
+    const embed = toEmbedUrl(trimmed);
+    if (embed) {
+      return `<iframe class="video-frame" src="${escapeHtml(embed)}" title="${escapeHtml(title)}" allowfullscreen></iframe>`;
+    }
+    return "";
   }
 
   function getInitials(name) {
@@ -334,11 +357,11 @@
     if (listEl) listEl.innerHTML = (profile.howHelpSucceed || []).map((i) => `<li>${escapeHtml(i)}</li>`).join("");
 
     const previewEl = document.getElementById("detailVideoPreview");
-    const embed = toEmbedUrl(profile.introVideoUrl);
+    const mediaHtml = renderVideoMarkup(profile.introVideoUrl, "Intro video");
     if (previewEl) {
-      if (embed) {
+      if (mediaHtml) {
         previewEl.hidden = false;
-        previewEl.innerHTML = `<iframe class="video-frame" src="${escapeHtml(embed)}" title="Intro video" allowfullscreen></iframe>`;
+        previewEl.innerHTML = mediaHtml;
       } else {
         previewEl.hidden = true;
         previewEl.innerHTML = "";
@@ -381,7 +404,7 @@
     contactLine: "North Carolina & Online • Recordings & weekly recaps with family consent",
     statsBadge: "4.9★",
     bio: "I care deeply about your child’s long-term confidence, habits, and future growth—not just today’s assignment.",
-    videoUrl: "https://www.youtube.com/embed/ysz5S6PUM-U",
+    videoUrl: "./media/c1.mp4",
     recordingPolicy: "Online class recordings available with parent consent",
     accent: TEACHER_DEFAULT_ACCENT,
     avatarDataUrl: "",
@@ -473,11 +496,9 @@
     }
 
     const videoBox = document.getElementById("teacherVideoBox");
-    const embed = toEmbedUrl(account.videoUrl || "");
+    const mediaHtml = renderVideoMarkup(account.videoUrl || "", "Teacher intro video");
     if (videoBox) {
-      videoBox.innerHTML = embed
-        ? `<iframe class="video-frame" src="${escapeHtml(embed)}" title="Teacher intro video" allowfullscreen></iframe>`
-        : "<p class='muted'>No intro video set.</p>";
+      videoBox.innerHTML = mediaHtml || "<p class='muted'>No intro video set.</p>";
     }
 
     const setVal = (id, v) => {
